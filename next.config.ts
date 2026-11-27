@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Não gerar arquivos de regras para ferramentas externas na raiz do projeto.
+  agentRules: false,
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {
