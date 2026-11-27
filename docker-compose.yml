@@ -14,6 +14,7 @@ services:
       - "5433:5432"
     volumes:
       - girax-dados:/var/lib/postgresql/data
+      - ./infra/banco:/docker-entrypoint-initdb.d:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U girax -d girax"]
       interval: 5s
