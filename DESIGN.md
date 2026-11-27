@@ -1,6 +1,8 @@
 # DESIGN.md · regras visuais da Girax
 
-> **Status: proposta, aguardando aval.** Nenhuma tela foi construída. Este arquivo é a lei do visual: depois de aprovado, toda tela o obedece, e qualquer mudança passa por aqui antes de passar pelo código.
+> **Status: aprovado em 27/11/2026.** Este arquivo é a lei do visual: toda tela o obedece, e qualquer mudança passa por aqui antes de passar pelo código.
+>
+> Base já aplicada: fontes em `src/app/layout.tsx` e tokens em `src/app/globals.css`. A paleta padrão do Tailwind foi zerada, então só existem as cores da seção 4. A pilha de fontes padrão do Tailwind (`Roboto`, `Arial`...) foi substituída pelas nossas, e isso foi verificado no navegador.
 >
 > Origem: o capítulo 17 do documento da tese (identidade) e a auditoria do repositório feita em 27/11/2026. Todo número de contraste abaixo foi **calculado**, não estimado.
 
@@ -234,10 +236,12 @@ Toda tela com dado é entregue **com todos** estes estados, não só o caminho f
 5. **Verificação com captura de tela:** compara-se com a referência, lista-se o diff por **espaçamento, hierarquia, tamanho e alinhamento**, corrige-se só o que difere e mostra-se **antes e depois**. Nunca "ficou bom" sem imagem.
 6. Cada peça é um commit curto.
 
-## 12. Decisões que dependem de você
+## 12. Decisões em vigor
 
-1. **Escala 12 / 16 / 48 / 144.** Mantenho assim, ou aceito um degrau de 24 px para títulos de seção em telas densas?
-2. **Tema inicial.** Seguir o sistema, com troca manual (minha proposta), ou fixar o claro, que rende melhor no celular do mecânico ao sol?
-3. **Instalar o shadcn/ui** como base (seção 8.2), ou prefere componentes próprios sobre Radix?
-4. **Qual é a primeira tela?** Minha sugestão é o **relatório de receita perdida** (o diagnóstico de venda da Sprint 1), porque é o que mais exige a identidade: um número grande, uma tabela e todos os estados.
-5. **Marca de canto em L:** mantenho como assinatura de um bloco por tela, ou corto de vez?
+Estas cinco decisões ficaram em aberto na aprovação. Seguem as propostas deste documento, e qualquer uma pode ser revista.
+
+1. **Escala 12 / 16 / 48 / 144**, sem degrau intermediário. Um degrau de 24 px só entra se um caso real pedir, e antes de entrar no código.
+2. **Tema** segue o sistema (`prefers-color-scheme`) e aceita `data-theme` para troca manual. A tela de troca ainda não existe.
+3. **shadcn/ui** como base, instalado só quando a primeira tela exigir o primeiro primitivo.
+4. **Primeira tela:** o relatório de receita perdida (diagnóstico de venda, Sprint 1).
+5. **Marca de canto em L:** assinatura de um bloco por tela, no máximo.
