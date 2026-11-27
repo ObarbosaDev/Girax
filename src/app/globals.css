@@ -1,72 +1,67 @@
 @import "tailwindcss";
 
 /*
- * Tokens da Girax. Fonte da verdade: DESIGN.md.
- * Mudou aqui, mudou lá: nenhum valor visual nasce só no código.
+ * Tokens da Girax, direção v3. Fonte da verdade: DESIGN.md.
+ * Paleta: preto, grafite, prata, dourado e branco. Nada colorido.
+ * Os NOMES dos tokens são estáveis; os valores mudam por tema.
  */
 
-/* ---------- Valores por tema (DESIGN.md, seção 4.1) ---------- */
-:root {
-  --fundo: #eef0f1;
-  --superficie: #ffffff;
-  --superficie-2: #e4e7e9;
-  --tinta: #14171a;
-  --tinta-muda: #565d63;
-  --tinta-fraca: #636a71;
-  --linha: #cbd0d3;
-  --linha-controle: #7c838a;
-  --acento: #a8631a;
-  --acento-texto: #8a4f13;
-  --acento-suave: #f1e3d0;
-  --sobre-acento: #ffffff;
-  --bom: #1a7049;
-  --ruim: #b23b2e;
-  color-scheme: light;
-}
-
-/* Tema escuro: segue o sistema, a menos que o usuário tenha fixado o claro. */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --fundo: #0c0e10;
-    --superficie: #15181b;
-    --superficie-2: #1c2023;
-    --tinta: #edeeec;
-    --tinta-muda: #a2a9ae;
-    --tinta-fraca: #767d83;
-    --linha: #2b3034;
-    --linha-controle: #767d83;
-    --acento: #e2a24a;
-    --acento-texto: #e2a24a;
-    --acento-suave: #2e2314;
-    --sobre-acento: #0c0e10;
-    --bom: #4fbe8b;
-    --ruim: #e27364;
-    color-scheme: dark;
-  }
-}
-
-/* Tema escuro fixado manualmente. */
-:root[data-theme="dark"] {
-  --fundo: #0c0e10;
-  --superficie: #15181b;
-  --superficie-2: #1c2023;
-  --tinta: #edeeec;
-  --tinta-muda: #a2a9ae;
-  --tinta-fraca: #767d83;
-  --linha: #2b3034;
-  --linha-controle: #767d83;
-  --acento: #e2a24a;
-  --acento-texto: #e2a24a;
-  --acento-suave: #2e2314;
-  --sobre-acento: #0c0e10;
-  --bom: #4fbe8b;
-  --ruim: #e27364;
+/* ---------- Escuro (padrão) ---------- */
+:root,
+[data-tema="escuro"] {
+  --fundo: #0a0b0e;
+  --superficie: #14171c;
+  --superficie-2: #1b1f25;
+  --superficie-3: #242932;
+  --tinta: #f5f6f7;
+  --tinta-muda: #c3cad2;
+  --tinta-fraca: #8b94a0;
+  --linha: rgba(255, 255, 255, 0.08);
+  --linha-forte: rgba(255, 255, 255, 0.16);
+  --linha-controle: #6b7683;
+  --acento: #d8b24a;
+  --acento-texto: #e3c46a;
+  --acento-suave: rgba(216, 178, 74, 0.12);
+  --sobre-acento: #0a0b0d;
+  --bom: #e3c46a; /* realizado: dourado */
+  --ruim: #f5f6f7; /* recusado: branco, sempre com ícone e texto */
+  --vidro: rgba(255, 255, 255, 0.04);
+  --sombra-painel: 0 24px 50px -22px rgba(0, 0, 0, 0.9), 0 1px 0 rgba(255, 255, 255, 0.06) inset;
+  --pagina:
+    radial-gradient(1100px 520px at 82% -10%, rgba(216, 178, 74, 0.1), transparent 62%),
+    radial-gradient(900px 420px at 0% 0%, rgba(195, 202, 210, 0.06), transparent 60%),
+    linear-gradient(180deg, #0e1014 0%, #0a0b0e 100%);
   color-scheme: dark;
+}
+
+/* ---------- Claro ---------- */
+[data-tema="claro"] {
+  --fundo: #eef0f2;
+  --superficie: #ffffff;
+  --superficie-2: #f5f6f8;
+  --superficie-3: #e9ecef;
+  --tinta: #0b0d10;
+  --tinta-muda: #4a5260;
+  --tinta-fraca: #5c6670;
+  --linha: rgba(11, 13, 16, 0.1);
+  --linha-forte: rgba(11, 13, 16, 0.2);
+  --linha-controle: #8a929c;
+  --acento: #b8932f;
+  --acento-texto: #7a5a0b;
+  --acento-suave: rgba(184, 147, 47, 0.14);
+  --sobre-acento: #0a0b0d;
+  --bom: #7a5a0b;
+  --ruim: #0b0d10;
+  --vidro: rgba(255, 255, 255, 0.7);
+  --sombra-painel: 0 18px 40px -20px rgba(11, 13, 16, 0.28), 0 1px 0 rgba(255, 255, 255, 0.9) inset;
+  --pagina:
+    radial-gradient(1100px 520px at 82% -10%, rgba(216, 178, 74, 0.14), transparent 62%),
+    linear-gradient(180deg, #f4f5f7 0%, #eef0f2 40%, #e4e7ea 100%);
+  color-scheme: light;
 }
 
 /* ---------- Tema do Tailwind ---------- */
 @theme {
-  /* Zera a paleta padrão: só existem as cores da Girax. */
   --color-*: initial;
   --color-transparent: transparent;
   --color-current: currentColor;
@@ -74,10 +69,12 @@
   --color-fundo: var(--fundo);
   --color-superficie: var(--superficie);
   --color-superficie-2: var(--superficie-2);
+  --color-superficie-3: var(--superficie-3);
   --color-tinta: var(--tinta);
   --color-tinta-muda: var(--tinta-muda);
   --color-tinta-fraca: var(--tinta-fraca);
   --color-linha: var(--linha);
+  --color-linha-forte: var(--linha-forte);
   --color-linha-controle: var(--linha-controle);
   --color-acento: var(--acento);
   --color-acento-texto: var(--acento-texto);
@@ -85,44 +82,42 @@
   --color-sobre-acento: var(--sobre-acento);
   --color-bom: var(--bom);
   --color-ruim: var(--ruim);
+  --color-vidro: var(--vidro);
 
-  /* Famílias (carregadas em layout.tsx). */
-  --font-display: var(--fonte-display), serif;
-  --font-corpo: var(--fonte-corpo), Georgia, serif;
-  --font-mono: var(--fonte-mono), monospace;
-
-  /*
-   * Troca a pilha padrão do Tailwind (-apple-system, Roboto, Arial...) pelas nossas fontes,
-   * para nenhuma fonte proibida (DESIGN.md, seção 3.2) vazar para elementos fora do body.
-   */
+  /* Duas famílias. Mono e serifa saíram (DESIGN.md, seção 3). */
+  --font-display: var(--fonte-display), sans-serif;
+  --font-corpo: var(--fonte-ui), sans-serif;
+  --font-mono: var(--fonte-ui), sans-serif;
   --font-sans: initial;
-  --default-font-family: var(--fonte-corpo), Georgia, serif;
-  --default-mono-font-family: var(--fonte-mono), monospace;
+  --default-font-family: var(--fonte-ui), sans-serif;
+  --default-mono-font-family: var(--fonte-ui), sans-serif;
 
-  /* Escala tipográfica: saltos de ~3x (DESIGN.md, seção 3.3). */
-  --text-rotulo: 12px;
-  --text-rotulo--line-height: 16px;
-  --text-corpo: 16px;
+  --text-rotulo: 13px;
+  --text-rotulo--line-height: 20px;
+  --text-corpo: 15px;
   --text-corpo--line-height: 24px;
   --text-metrica: 48px;
   --text-metrica--line-height: 48px;
-  --text-display: 144px;
-  --text-display--line-height: 144px;
+  --text-display: 128px;
+  --text-display--line-height: 128px;
 
-  /* Ritmo de 8 px: p-1 = 8px, p-2 = 16px, p-3 = 24px, p-4 = 32px. */
   --spacing: 8px;
 
-  /* Cantos vivos: nenhum raio passa de 2px. */
-  --radius-xs: 2px;
-  --radius-sm: 2px;
-  --radius-md: 2px;
-  --radius-lg: 2px;
-  --radius-xl: 2px;
-  --radius-2xl: 2px;
-  --radius-3xl: 2px;
+  /* Raios por hierarquia: controles 12, painéis 22, painel de instrumentos 28. */
+  --radius-xs: 6px;
+  --radius-sm: 12px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-xl: 28px;
+  --radius-2xl: 28px;
+  --radius-3xl: 28px;
 
-  /* Sem sombras por padrão. */
   --shadow-*: initial;
+  --shadow-painel: var(--sombra-painel);
+  --shadow-ouro: 0 1px 0 rgba(255, 255, 255, 0.55) inset, 0 -2px 0 rgba(0, 0, 0, 0.18) inset,
+    0 8px 20px -8px rgba(216, 178, 74, 0.55);
+  --shadow-ouro-alto: 0 1px 0 rgba(255, 255, 255, 0.6) inset, 0 -2px 0 rgba(0, 0, 0, 0.18) inset,
+    0 14px 28px -10px rgba(216, 178, 74, 0.75);
 }
 
 /* ---------- Base ---------- */
@@ -132,10 +127,11 @@ html {
 }
 
 body {
-  background: var(--fundo);
+  background: var(--pagina);
+  background-attachment: fixed;
   color: var(--tinta);
   font-family: var(--font-corpo);
-  font-size: 16px;
+  font-size: 15px;
   line-height: 24px;
   -webkit-font-smoothing: antialiased;
 }
@@ -145,29 +141,27 @@ body {
   color: var(--sobre-acento);
 }
 
-/* Foco sempre visível (DESIGN.md, seção 10). */
 :focus-visible {
-  outline: 2px solid var(--acento);
+  outline: 3px solid var(--acento);
   outline-offset: 2px;
+  border-radius: 6px;
 }
 
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
-    animation-duration: 0.001ms !important;
+    animation: none !important;
     transition-duration: 0.001ms !important;
   }
 }
 
 /* ---------- Níveis tipográficos prontos ---------- */
+/* Rótulo: minúsculas, sem caixa alta e sem mono (DESIGN.md, seção 3). */
 @utility rotulo {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  line-height: 16px;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 600;
 }
 
 @utility metrica {
@@ -180,13 +174,81 @@ body {
 
 @utility display {
   font-family: var(--font-display);
-  font-size: 144px;
-  line-height: 144px;
+  font-size: 128px;
+  line-height: 128px;
   font-weight: 800;
-  text-transform: uppercase;
 }
 
-/* Todo número monetário usa algarismos tabulares. */
 @utility numeral {
   font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Dourado e vidro ---------- */
+@utility fundo-ouro {
+  background: linear-gradient(180deg, #f1d27a 0%, #d8b24a 55%, #c29a33 100%);
+}
+
+@utility texto-ouro {
+  background: linear-gradient(180deg, #f6e3a1 0%, #d8b24a 55%, #a8801f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility texto-prata {
+  background: linear-gradient(180deg, #ffffff, #c3cad2);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Vidro líquido: borda de prata em degradê (DESIGN.md, seção 4). */
+@utility vidro {
+  position: relative;
+  background: var(--vidro);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 1px 1px rgba(255, 255, 255, 0.1) inset;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1.2px;
+    pointer-events: none;
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.5),
+      rgba(255, 255, 255, 0.12) 22%,
+      rgba(255, 255, 255, 0) 42%,
+      rgba(255, 255, 255, 0) 60%,
+      rgba(255, 255, 255, 0.14) 82%,
+      rgba(255, 255, 255, 0.4)
+    );
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+  }
+}
+
+/* No tema claro, a borda do vidro passa a ser escura. Menu e painel de instrumentos são sempre escuros. */
+[data-tema="claro"] .vidro::before {
+  background: linear-gradient(
+    180deg,
+    rgba(11, 13, 16, 0.28),
+    rgba(11, 13, 16, 0.06) 30%,
+    rgba(11, 13, 16, 0.06) 70%,
+    rgba(11, 13, 16, 0.24)
+  );
+}
+[data-tema="claro"] [data-tema="escuro"] .vidro::before {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.5),
+    rgba(255, 255, 255, 0.12) 22%,
+    rgba(255, 255, 255, 0) 42%,
+    rgba(255, 255, 255, 0) 60%,
+    rgba(255, 255, 255, 0.14) 82%,
+    rgba(255, 255, 255, 0.4)
+  );
 }
