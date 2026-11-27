@@ -4,6 +4,16 @@ O diagnóstico é a ferramenta de venda da Girax (cap. 15 da tese): a oficina en
 
 As regras estão em `docs/REGRAS.md` (RN-80 a RN-89). Este documento descreve o fluxo, o formato do arquivo e as decisões.
 
+## Estado atual
+
+Funcionando em `/diagnostico`: leitura do CSV, relatório, conferência da leitura, dados de exemplo e todos os estados (inicial, carregando, erro, vazio, texto longo, celular, tema claro e escuro).
+
+- **Motor:** `src/modules/diagnostico` (leitura, regras e cálculo, tudo puro e testado).
+- **Tela:** `src/app/diagnostico`.
+- **Dados de exemplo:** `exemplo.ts`, claramente fictícios, com os casos que importam: recusado já recuperado, aprovado e recusado no mesmo dia, nome de cliente muito longo, linhas rejeitadas e uma duplicada.
+
+Ainda não existe: guardar ou compartilhar o relatório (de propósito, ver Privacidade) e importar planilhas `.xlsx` (só CSV).
+
 ## Fluxo
 
 1. **Escolher o arquivo** (ou usar dados de exemplo, claramente marcados como fictícios).
