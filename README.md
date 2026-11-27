@@ -20,7 +20,17 @@ A Girax é uma camada de inteligência que se instala sobre o sistema que a ofic
 
 ## Estado atual
 
-Fase 0, de fundação. Já existem a documentação do negócio e das regras, o módulo de dinheiro com testes e a base do projeto. O roteiro completo das fases está em [Metodologia](docs/METODOLOGIA.md).
+Fase 0, de fundação, com a primeira fatia do app funcionando de ponta a ponta. O roteiro completo das fases está em [Metodologia](docs/METODOLOGIA.md).
+
+| Rota | O que é |
+|---|---|
+| `/cadastrar`, `/entrar`, `/comecar` | Criar conta, entrar e abrir a oficina (cria a organização e a unidade, e você vira dono) |
+| `/app` | Painel da unidade |
+| `/app/veiculos` e `/app/veiculos/novo` | Lista com busca por placa ou cliente, e registro de veículo (com cliente opcional) |
+| `/diagnostico` | Relatório de receita perdida a partir de um CSV, lido no navegador |
+| `/design` | Referência viva dos componentes |
+
+Ainda não existe: orçamento, aprovação pelo cliente, fila de oportunidades, convite de membros pela tela, verificação de e-mail e recuperação de senha.
 
 ## Princípios
 
