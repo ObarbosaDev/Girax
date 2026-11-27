@@ -165,7 +165,29 @@ Escala: **8, 16, 24, 32, 48, 64, 96, 128**. O passo de 4 px só aparece dentro d
 ## 8. Componentes
 
 ### 8.1 O que existe hoje
-**Nenhum componente.** O inventário está vazio.
+
+Referência viva em `/design`. Antes de criar qualquer componente, confira esta lista.
+
+| Componente | Caminho |
+|---|---|
+| Botão (primário, secundário, texto) e `BotaoLink` | `@/components/ui/button` |
+| Botão de envio de formulário, com estado de espera | `@/components/ui/botao-de-envio` |
+| Cartão (`Cartao`, `TituloDoCartao`, `CorpoDoCartao`, `AcoesDoCartao`) | `@/components/ui/card` |
+| Selo | `@/components/ui/badge` |
+| Aviso em linha | `@/components/ui/alert` |
+| Campo de texto e área de texto | `@/components/ui/input` |
+| Campo com rótulo, dica e erro (`Campo`) | `@/components/ui/field` |
+| Seleção nativa | `@/components/ui/select` |
+| Caixa de marcar | `@/components/ui/checkbox` |
+| Tabela | `@/components/ui/table` |
+| Esqueleto | `@/components/ui/skeleton` |
+| `Dinheiro`, `Metrica`, `Marca`, `Pagina`, `CabecalhoDaPagina` | `@/components/girax/*` |
+| `EstadoVazio` e `EstadoErro` | `@/components/girax/estados` |
+
+Ainda não existem: diálogo, gaveta, abas, dica e menu suspenso. Entram com Radix quando uma tela exigir.
+
+### 8.1.1 Histórico: o inventário inicial
+O inventário estava vazio no início da fase visual.
 
 ### 8.2 O que será instalado, e só quando a primeira tela precisar
 Base: **shadcn/ui** sobre Radix, com Tailwind 4, **reestilizado pelos tokens acima** (raio de 2 px, sem sombra, sem anel azul). Dependências novas: `radix-ui`, `class-variance-authority`, `clsx`, `tailwind-merge` e `lucide-react`.
@@ -242,6 +264,10 @@ Dois pontos em que a prática pediu algo diferente do que este documento previa.
 
 1. **shadcn/ui sem o CLI.** O CLI escreveria classes como `bg-primary`, que não existem na nossa paleta zerada, e traria tokens próprios por cima dos nossos. Os componentes seguem o mesmo padrão (`cva` + `cn`, em `@/components/ui/*`), mas são escritos sobre os nossos tokens. Primitivos de interação mais complexa, como diálogo e menu, usarão Radix quando forem necessários.
 2. **O número em Display encolhe para caber.** O valor principal do relatório (144 px) não cabia na coluna e invadia a vizinha. Agora o tamanho é `min(144 px, largura disponível ÷ nº de caracteres)`, então **nunca passa de 144 px**, mas diminui em valores longos. É o componente `Metrica`, com a propriedade `caracteres`.
+
+3. **Cartão existe, com regra.** O `Cartao` (`@/components/ui/card`) agrupa **um** bloco: formulário, painel de detalhe, resumo. Raio de 2 px, um filete, sem sombra. A marca em L (`destaque`) fica em no máximo um por tela. Continua proibida a fileira de cartões iguais.
+4. **Marca com o nome (wordmark) em 24 px.** O lockup `MarcaComNome` é um ativo de marca, não texto de interface, então não segue a escala de 12 / 16 / 48 / 144.
+5. **Navegação do app.** Menu lateral de 240 px no computador (item ativo com filete âmbar) e barra fixa inferior de 64 px no celular, com alvos de 48 px. Só texto em mono, sem ícones: a identidade é tipográfica.
 
 A verificação por captura de tela, no processo da seção 11, achou mais três defeitos na primeira tela: o estouro acima, o selo "dados de exemplo" repetido no cabeçalho e o botão "Analisar outro arquivo" duplicado no estado vazio. Os três foram corrigidos.
 
