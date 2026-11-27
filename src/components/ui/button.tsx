@@ -1,4 +1,5 @@
 import { cva, type VariantProps } from "class-variance-authority";
+import Link from "next/link";
 import type { ComponentProps } from "react";
 import { cn } from "@/lib/utils";
 
@@ -24,4 +25,13 @@ export type PropriedadesDoBotao = ComponentProps<"button"> & VariantProps<typeof
 
 export function Botao({ variante, className, type = "button", ...resto }: PropriedadesDoBotao) {
   return <button type={type} className={cn(estilos({ variante }), className)} {...resto} />;
+}
+
+/** Link com a aparência do botão: para navegar, não para agir. Mesmos estilos, nenhum estilo novo. */
+export function BotaoLink({
+  variante,
+  className,
+  ...resto
+}: ComponentProps<typeof Link> & VariantProps<typeof estilos>) {
+  return <Link className={cn(estilos({ variante }), className)} {...resto} />;
 }
