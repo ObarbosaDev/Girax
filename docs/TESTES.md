@@ -42,9 +42,9 @@ Esta é a estratégia-alvo. Situação atual:
 
 | Camada | Situação |
 |---|---|
-| Unitários | Montada (`npm test`): 231 testes. Dinheiro, validação de ambiente, permissões por papel (cada célula da RN-95), convites e o diagnóstico inteiro (leitura, regras RN-84 a RN-89 e dados de exemplo). O motor de análise foi submetido a teste de mutação: 4 bugs injetados de propósito foram todos pegos |
-| Integração e isolamento | Montada (`npm run test:integracao`): 58 testes contra PostgreSQL real. Cobrem o isolamento entre unidades, as restrições de integridade, os privilégios do papel da aplicação, as funções seguras de cadastro e convite, o login com sessão e o serviço de acesso |
+| Unitários | Montada (`npm test`): 271 testes. Inclui a validação do cadastro de veículo e a leitura de cookies. Resumo do que havia antes: Dinheiro, validação de ambiente, permissões por papel (cada célula da RN-95), convites e o diagnóstico inteiro (leitura, regras RN-84 a RN-89 e dados de exemplo). O motor de análise foi submetido a teste de mutação: 4 bugs injetados de propósito foram todos pegos |
+| Integração e isolamento | Montada (`npm run test:integracao`): 75 testes contra PostgreSQL real, incluindo o serviço de veículos (a transação desfaz o cliente quando a placa é recusada, e a busca não trata `%` como curinga). Os 58 anteriores cobrem: Cobrem o isolamento entre unidades, as restrições de integridade, os privilégios do papel da aplicação, as funções seguras de cadastro e convite, o login com sessão e o serviço de acesso |
 | Propriedades | Pendente |
-| Ponta a ponta | Pendente, entra junto com as telas |
+| Ponta a ponta | **Pendente, e é a maior lacuna.** O fluxo cadastro, oficina, veículo e lista foi verificado à mão no navegador, não por teste automatizado. Playwright entra a seguir |
 | Importação | Pendente, entra com o analisador de CSV |
 | CI | Pendente: hoje as verificações rodam à mão antes de cada commit |
