@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { Big_Shoulders, IBM_Plex_Mono, Source_Serif_4 } from "next/font/google";
+import { Big_Shoulders, Instrument_Sans } from "next/font/google";
 import "./globals.css";
+import "./instrumentos.css";
 
 // Famílias definidas em DESIGN.md, seção 3. Nenhuma sans-serif de sistema entra no fallback.
 const display = Big_Shoulders({
@@ -8,24 +9,15 @@ const display = Big_Shoulders({
   subsets: ["latin"],
   axes: ["opsz"],
   display: "swap",
-  fallback: ["serif"],
+  fallback: ["sans-serif"],
 });
 
-const corpo = Source_Serif_4({
-  variable: "--fonte-corpo",
+const interface_ = Instrument_Sans({
+  variable: "--fonte-ui",
   subsets: ["latin"],
-  style: ["normal", "italic"],
-  axes: ["opsz"],
+  axes: ["wdth"],
   display: "swap",
-  fallback: ["Georgia", "serif"],
-});
-
-const mono = IBM_Plex_Mono({
-  variable: "--fonte-mono",
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  display: "swap",
-  fallback: ["monospace"],
+  fallback: ["sans-serif"],
 });
 
 export const metadata: Metadata = {
@@ -33,9 +25,20 @@ export const metadata: Metadata = {
   description: "Infraestrutura de receita para o aftermarket automotivo.",
 };
 
+/** Aplica o tema salvo antes da primeira pintura, para a página não piscar. O padrão é o escuro. */
+const SCRIPT_DO_TEMA = `try{var t=localStorage.getItem("girax-tema");if(t==="claro"||t==="escuro")document.documentElement.dataset.tema=t}catch(e){}`;
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="pt-BR" className={`${display.variable} ${corpo.variable} ${mono.variable} h-full`}>
+    <html
+      lang="pt-BR"
+      data-tema="escuro"
+      suppressHydrationWarning
+      className={`${display.variable} ${interface_.variable} h-full`}
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: SCRIPT_DO_TEMA }} />
+      </head>
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
   );
