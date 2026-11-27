@@ -28,6 +28,20 @@ export interface ContextoDoApp {
   unidade: UnidadeDoUsuario;
 }
 
+/**
+ * Guarda a unidade escolhida como preferência. Só grava o cookie: quem chama deve ter conferido
+ * o vínculo, e o servidor confere de novo em toda requisição (RN-94). Não é uma ação do servidor.
+ */
+export async function guardarUnidadeAtiva(unidadeId: string): Promise<void> {
+  (await cookies()).set(COOKIE_DA_UNIDADE, unidadeId, {
+    httpOnly: true,
+    sameSite: "lax",
+    secure: process.env.NODE_ENV === "production",
+    path: "/",
+    maxAge: 60 * 60 * 24 * 365,
+  });
+}
+
 /** Usuário da sessão atual, ou `null`. Lê cookies, então só funciona atrás de um <Suspense> ou em ações. */
 export async function obterUsuario(): Promise<UsuarioLogado | null> {
   const sessao = await getAuth().api.getSession({ headers: await headers() });
