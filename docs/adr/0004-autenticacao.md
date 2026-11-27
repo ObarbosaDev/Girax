@@ -18,6 +18,16 @@ O sistema precisa de login seguro para donos, gerentes, consultores e mecânicos
 - **Convites guardam só o hash do token.** Quem lê o banco não consegue usar um convite.
 - **Permissões por papel** ficam num módulo puro e testado (`src/modules/acesso`), seguindo `docs/REGRAS.md`, seção 11.
 
+## Como foi implementado
+- `src/lib/auth`: configuração do Better Auth com o mapeamento para as tabelas em português e IDs em UUID.
+- `src/app/api/auth/[...todos]`: rota que expõe cadastro, login e logout. A autenticação é criada sob demanda, então o build não exige variáveis de ambiente.
+- `src/modules/acesso`: permissões por papel (`permissoes.ts`), token e expiração de convite (`convite.ts`) e o serviço de cadastro, unidade ativa e convites (`servico.ts`).
+- Migração `0004`: as funções seguras e o RLS de `convites`. `convites` usa `ENABLE` sem `FORCE`, porque as funções, que rodam como dono, precisam localizar o convite pelo token antes de conhecer a unidade.
+- Testes: 13 de login contra o PostgreSQL real, 15 das funções seguras e 15 do serviço, mais 40 unitários de permissões e convites.
+
+## Ainda não existe
+Telas de cadastro, login e convite (entram na fase visual), alteração e remoção de membros (RN-91), verificação de e-mail e recuperação de senha.
+
 ## Alternativas consideradas
 - **Supabase Auth:** boa, mas prenderia a identidade a um fornecedor e separaria os usuários do nosso banco, complicando o RLS.
 - **Auth.js (next-auth v4):** sem evolução recente.
