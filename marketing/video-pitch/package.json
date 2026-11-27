@@ -1,0 +1,30 @@
+{
+  "name": "girax-pitch",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Video-pitch GIRAX em Remotion",
+  "scripts": {
+    "dev": "remotion studio",
+    "studio": "remotion studio",
+    "build": "remotion render GiraxPitch out/GiraxPitch.mp4 --codec=h264",
+    "render": "remotion render GiraxPitch out/GiraxPitch.mp4 --codec=h264",
+    "render:acts": "node scripts/render-acts.mjs",
+    "storyboard": "node scripts/storyboard.mjs",
+    "typecheck": "tsc --noEmit",
+    "narration": "node scripts/treat-narration.mjs",
+    "cues": "node scripts/build-narration-cues.mjs",
+    "render:audio": "remotion render GiraxPitch out/GiraxPitch-audio.wav --codec=wav"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.374",
+    "@remotion/google-fonts": "4.0.374",
+    "@remotion/media": "4.0.374",
+    "react": "19.0.0",
+    "react-dom": "19.0.0",
+    "remotion": "4.0.374"
+  },
+  "devDependencies": {
+    "@types/react": "19.0.0",
+    "typescript": "5.6.3"
+  }
+}
