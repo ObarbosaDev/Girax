@@ -37,8 +37,14 @@ describe("lerAmbiente", () => {
   });
 
   it("falha quando o segredo de autenticação está ausente", () => {
-    const { BETTER_AUTH_SECRET: _omitido, ...semSegredo } = valido;
+    const semSegredo = Object.fromEntries(
+      Object.entries(valido).filter(([chave]) => chave !== "BETTER_AUTH_SECRET"),
+    );
     expect(() => lerAmbiente(semSegredo)).toThrow(/BETTER_AUTH_SECRET/);
+  });
+
+  it("recusa segredo vazio, como no .env.example", () => {
+    expect(() => lerAmbiente({ ...valido, BETTER_AUTH_SECRET: "" })).toThrow(/BETTER_AUTH_SECRET/);
   });
 
   it("recusa segredo de autenticação curto demais", () => {
