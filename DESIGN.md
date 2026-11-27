@@ -236,12 +236,21 @@ Toda tela com dado é entregue **com todos** estes estados, não só o caminho f
 5. **Verificação com captura de tela:** compara-se com a referência, lista-se o diff por **espaçamento, hierarquia, tamanho e alinhamento**, corrige-se só o que difere e mostra-se **antes e depois**. Nunca "ficou bom" sem imagem.
 6. Cada peça é um commit curto.
 
+## 11.1 Ajustes feitos durante a construção
+
+Dois pontos em que a prática pediu algo diferente do que este documento previa. Ficam registrados aqui para o texto continuar sendo a lei.
+
+1. **shadcn/ui sem o CLI.** O CLI escreveria classes como `bg-primary`, que não existem na nossa paleta zerada, e traria tokens próprios por cima dos nossos. Os componentes seguem o mesmo padrão (`cva` + `cn`, em `@/components/ui/*`), mas são escritos sobre os nossos tokens. Primitivos de interação mais complexa, como diálogo e menu, usarão Radix quando forem necessários.
+2. **O número em Display encolhe para caber.** O valor principal do relatório (144 px) não cabia na coluna e invadia a vizinha. Agora o tamanho é `min(144 px, largura disponível ÷ nº de caracteres)`, então **nunca passa de 144 px**, mas diminui em valores longos. É o componente `Metrica`, com a propriedade `caracteres`.
+
+A verificação por captura de tela, no processo da seção 11, achou mais três defeitos na primeira tela: o estouro acima, o selo "dados de exemplo" repetido no cabeçalho e o botão "Analisar outro arquivo" duplicado no estado vazio. Os três foram corrigidos.
+
 ## 12. Decisões em vigor
 
 Estas cinco decisões ficaram em aberto na aprovação. Seguem as propostas deste documento, e qualquer uma pode ser revista.
 
 1. **Escala 12 / 16 / 48 / 144**, sem degrau intermediário. Um degrau de 24 px só entra se um caso real pedir, e antes de entrar no código.
 2. **Tema** segue o sistema (`prefers-color-scheme`) e aceita `data-theme` para troca manual. A tela de troca ainda não existe.
-3. **shadcn/ui** como base, instalado só quando a primeira tela exigir o primeiro primitivo.
+3. **Componentes no padrão shadcn/ui**, escritos sobre os nossos tokens (ver 11.1).
 4. **Primeira tela:** o relatório de receita perdida (diagnóstico de venda, Sprint 1).
 5. **Marca de canto em L:** assinatura de um bloco por tela, no máximo.
