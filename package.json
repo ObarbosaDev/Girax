@@ -15,6 +15,7 @@
     "test:integracao": "vitest run --config vitest.integracao.config.mts"
   },
   "dependencies": {
+    "better-auth": "^1.7.28",
     "drizzle-orm": "^0.45.4",
     "next": "16.4.6",
     "pg": "^8.23.1",
