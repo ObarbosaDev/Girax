@@ -8,6 +8,13 @@
       "when": 1795801548170,
       "tag": "0000_base_multi_unidade",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1795801563933,
+      "tag": "0001_rls_isolamento_unidades",
+      "breakpoints": true
     }
   ]
 }
