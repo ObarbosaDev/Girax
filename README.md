@@ -1,36 +1,75 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Girax
 
-## Getting Started
+Infraestrutura de receita para o aftermarket automotivo.
 
-First, run the development server:
+A Girax é uma camada de inteligência que se instala sobre o sistema que a oficina ou a concessionária já usa e mostra, em reais, onde o dinheiro está escapando entre o diagnóstico e o pagamento: orçamentos não aprovados, clientes que não voltam, margem perdida e retrabalho.
+
+## Documentação
+
+| Documento | Para quê |
+|---|---|
+| [Modelo de negócio](docs/NEGOCIO.md) | Quem paga, como cobramos e a economia da unidade |
+| [Regras de negócio](docs/REGRAS.md) | As regras do produto, com código (RN-xx) |
+| [Escopo](docs/ESCOPO.md) | O que está dentro e fora do produto |
+| [Metodologia](docs/METODOLOGIA.md) | Fases, definição de pronto e uso do git |
+| [Estratégia de testes](docs/TESTES.md) | Como garantimos que as regras de dinheiro estão certas |
+| [Infraestrutura](docs/INFRA.md) | Ambientes, banco, deploy, backup, segurança e monitoramento |
+| [Decisões técnicas](docs/adr) | Por que cada escolha foi feita |
+
+## Estado atual
+
+Fase 0, de fundação. Já existem a documentação do negócio e das regras, o módulo de dinheiro com testes e a base do projeto. O roteiro completo das fases está em [Metodologia](docs/METODOLOGIA.md).
+
+## Princípios
+
+- **Honestidade do funil:** valor detectado nunca é receita. Só o realizado conta.
+- **Dinheiro sempre em centavos inteiros**, nunca em ponto flutuante.
+- **Isolamento entre unidades** garantido no banco de dados.
+- **Escopo protegido:** a Girax não é um ERP.
+
+## Tecnologia
+
+TypeScript, Next.js, React, Tailwind, PostgreSQL e Drizzle. Testes com Vitest.
+
+## Como rodar
+
+Requisitos: Node.js 22 ou superior.
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abra `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Comandos
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Comando | O que faz |
+|---|---|
+| `npm run dev` | Servidor de desenvolvimento |
+| `npm run build` | Build de produção |
+| `npm run lint` | Análise de código |
+| `npm run typecheck` | Checagem de tipos |
+| `npm test` | Testes |
 
-## Learn More
+## Pastas
 
-To learn more about Next.js, take a look at the following resources:
+```
+src/app/        telas e rotas
+src/modules/    domínios do negócio
+src/db/         banco de dados
+src/lib/        utilitários compartilhados
+docs/           documentação
+marketing/      vídeo-pitch e material de divulgação
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Contribuindo
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- Um commit por coisa feita, curto, em português, no formato `tipo: descrição`. Tipos: `feat`, `fix`, `chore`, `docs`, `test`, `refactor`.
+- Antes de commitar, rode `npm run lint`, `npm run typecheck`, `npm test` e `npm run build`.
+- Regra de negócio nova ou alterada exige atualizar [Regras de negócio](docs/REGRAS.md) e ter teste.
+- Nunca versionar segredos. Variáveis de ambiente ficam em `.env.local`, que é ignorado pelo git.
 
-## Deploy on Vercel
+## Licença
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Software proprietário. Todos os direitos reservados.
