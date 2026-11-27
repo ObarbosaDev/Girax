@@ -1,0 +1,24 @@
+# Banco de dados local para desenvolvimento.
+# As credenciais abaixo valem só para a sua máquina. Nunca use em produção.
+services:
+  banco:
+    image: postgres:17-alpine
+    container_name: girax-banco
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: girax
+      POSTGRES_PASSWORD: girax_dev
+      POSTGRES_DB: girax
+    ports:
+      # Porta 5433 no seu computador para não colidir com outro Postgres local.
+      - "5433:5432"
+    volumes:
+      - girax-dados:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U girax -d girax"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  girax-dados:
