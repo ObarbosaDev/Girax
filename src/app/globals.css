@@ -1,26 +1,192 @@
 @import "tailwindcss";
 
+/*
+ * Tokens da Girax. Fonte da verdade: DESIGN.md.
+ * Mudou aqui, mudou lá: nenhum valor visual nasce só no código.
+ */
+
+/* ---------- Valores por tema (DESIGN.md, seção 4.1) ---------- */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --fundo: #eef0f1;
+  --superficie: #ffffff;
+  --superficie-2: #e4e7e9;
+  --tinta: #14171a;
+  --tinta-muda: #565d63;
+  --tinta-fraca: #636a71;
+  --linha: #cbd0d3;
+  --linha-controle: #7c838a;
+  --acento: #a8631a;
+  --acento-texto: #8a4f13;
+  --acento-suave: #f1e3d0;
+  --sobre-acento: #ffffff;
+  --bom: #1a7049;
+  --ruim: #b23b2e;
+  color-scheme: light;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
+/* Tema escuro: segue o sistema, a menos que o usuário tenha fixado o claro. */
 @media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  :root:not([data-theme="light"]) {
+    --fundo: #0c0e10;
+    --superficie: #15181b;
+    --superficie-2: #1c2023;
+    --tinta: #edeeec;
+    --tinta-muda: #a2a9ae;
+    --tinta-fraca: #767d83;
+    --linha: #2b3034;
+    --linha-controle: #767d83;
+    --acento: #e2a24a;
+    --acento-texto: #e2a24a;
+    --acento-suave: #2e2314;
+    --sobre-acento: #0c0e10;
+    --bom: #4fbe8b;
+    --ruim: #e27364;
+    color-scheme: dark;
   }
 }
 
+/* Tema escuro fixado manualmente. */
+:root[data-theme="dark"] {
+  --fundo: #0c0e10;
+  --superficie: #15181b;
+  --superficie-2: #1c2023;
+  --tinta: #edeeec;
+  --tinta-muda: #a2a9ae;
+  --tinta-fraca: #767d83;
+  --linha: #2b3034;
+  --linha-controle: #767d83;
+  --acento: #e2a24a;
+  --acento-texto: #e2a24a;
+  --acento-suave: #2e2314;
+  --sobre-acento: #0c0e10;
+  --bom: #4fbe8b;
+  --ruim: #e27364;
+  color-scheme: dark;
+}
+
+/* ---------- Tema do Tailwind ---------- */
+@theme {
+  /* Zera a paleta padrão: só existem as cores da Girax. */
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --color-fundo: var(--fundo);
+  --color-superficie: var(--superficie);
+  --color-superficie-2: var(--superficie-2);
+  --color-tinta: var(--tinta);
+  --color-tinta-muda: var(--tinta-muda);
+  --color-tinta-fraca: var(--tinta-fraca);
+  --color-linha: var(--linha);
+  --color-linha-controle: var(--linha-controle);
+  --color-acento: var(--acento);
+  --color-acento-texto: var(--acento-texto);
+  --color-acento-suave: var(--acento-suave);
+  --color-sobre-acento: var(--sobre-acento);
+  --color-bom: var(--bom);
+  --color-ruim: var(--ruim);
+
+  /* Famílias (carregadas em layout.tsx). */
+  --font-display: var(--fonte-display), serif;
+  --font-corpo: var(--fonte-corpo), Georgia, serif;
+  --font-mono: var(--fonte-mono), monospace;
+
+  /*
+   * Troca a pilha padrão do Tailwind (-apple-system, Roboto, Arial...) pelas nossas fontes,
+   * para nenhuma fonte proibida (DESIGN.md, seção 3.2) vazar para elementos fora do body.
+   */
+  --font-sans: initial;
+  --default-font-family: var(--fonte-corpo), Georgia, serif;
+  --default-mono-font-family: var(--fonte-mono), monospace;
+
+  /* Escala tipográfica: saltos de ~3x (DESIGN.md, seção 3.3). */
+  --text-rotulo: 12px;
+  --text-rotulo--line-height: 16px;
+  --text-corpo: 16px;
+  --text-corpo--line-height: 24px;
+  --text-metrica: 48px;
+  --text-metrica--line-height: 48px;
+  --text-display: 144px;
+  --text-display--line-height: 144px;
+
+  /* Ritmo de 8 px: p-1 = 8px, p-2 = 16px, p-3 = 24px, p-4 = 32px. */
+  --spacing: 8px;
+
+  /* Cantos vivos: nenhum raio passa de 2px. */
+  --radius-xs: 2px;
+  --radius-sm: 2px;
+  --radius-md: 2px;
+  --radius-lg: 2px;
+  --radius-xl: 2px;
+  --radius-2xl: 2px;
+  --radius-3xl: 2px;
+
+  /* Sem sombras por padrão. */
+  --shadow-*: initial;
+}
+
+/* ---------- Base ---------- */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--fundo);
+  color: var(--tinta);
+  font-family: var(--font-corpo);
+  font-size: 16px;
+  line-height: 24px;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--acento);
+  color: var(--sobre-acento);
+}
+
+/* Foco sempre visível (DESIGN.md, seção 10). */
+:focus-visible {
+  outline: 2px solid var(--acento);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ---------- Níveis tipográficos prontos ---------- */
+@utility rotulo {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+@utility metrica {
+  font-family: var(--font-display);
+  font-size: 48px;
+  line-height: 48px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+@utility display {
+  font-family: var(--font-display);
+  font-size: 144px;
+  line-height: 144px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+/* Todo número monetário usa algarismos tabulares. */
+@utility numeral {
+  font-variant-numeric: tabular-nums;
 }
