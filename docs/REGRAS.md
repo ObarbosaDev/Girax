@@ -85,6 +85,13 @@ Estados: `detectado → qualificado → trabalhado → aprovado → realizado`, 
 - **RN-80** Importação nunca altera dados em silêncio. Mostra uma prévia com linhas aceitas, rejeitadas e o motivo.
 - **RN-81** Linhas duplicadas (mesma placa, data e valor) são sinalizadas, não descartadas.
 - **RN-82** O diagnóstico gratuito usa os mesmos motores do produto, e seus valores seguem RN-02: tudo é "detectado", nunca "garantido".
+- **RN-83 · Processamento no navegador.** No diagnóstico, o arquivo é lido e calculado no próprio navegador. Nada é enviado ao servidor nem gravado.
+- **RN-84 · Colunas.** São obrigatórias data, placa, valor e status. São opcionais cliente, telefone, serviço e quilometragem. O cabeçalho é reconhecido por sinônimos, sem diferenciar maiúsculas, minúsculas e acentos.
+- **RN-85 · Status.** O status é normalizado em três valores: aprovado, recusado e pendente. Um status que não se reconhece **rejeita a linha**, com o motivo. O sistema nunca presume.
+- **RN-86 · Orçamento perdido.** É o orçamento recusado, ou pendente há mais de 15 dias (RN-12). Pendente com até 15 dias é "em aberto" e **não** entra como perdido.
+- **RN-87 · Não conta o que já foi recuperado.** Se o mesmo veículo teve um orçamento aprovado depois da data do orçamento perdido, e o mesmo serviço quando a coluna existe, o item não é contado. Na dúvida, não conta: o erro vai sempre para baixo.
+- **RN-88 · Retorno vencido.** É o veículo cujo último serviço aprovado tem mais de 180 dias **[param]** (RN-40). O valor é **estimado** pela mediana dos serviços aprovados desse veículo, e aparece sempre rotulado como estimativa.
+- **RN-89 · Sem dupla contagem (RN-33).** Um veículo com orçamento perdido contado não entra também como retorno vencido.
 
 ## 11. Contas, membros e convites
 
