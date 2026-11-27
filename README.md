@@ -11,6 +11,8 @@ A Girax é uma camada de inteligência que se instala sobre o sistema que a ofic
 | [Modelo de negócio](docs/NEGOCIO.md) | Quem paga, como cobramos e a economia da unidade |
 | [Regras de negócio](docs/REGRAS.md) | As regras do produto, com código (RN-xx) |
 | [Escopo](docs/ESCOPO.md) | O que está dentro e fora do produto |
+| [Diagnóstico](docs/DIAGNOSTICO.md) | A ferramenta de venda: relatório de receita perdida a partir de um CSV |
+| [Design](DESIGN.md) | Regras visuais: tipografia, cor, espaço, componentes e estados |
 | [Metodologia](docs/METODOLOGIA.md) | Fases, definição de pronto e uso do git |
 | [Estratégia de testes](docs/TESTES.md) | Como garantimos que as regras de dinheiro estão certas |
 | [Infraestrutura](docs/INFRA.md) | Ambientes, banco, deploy, backup, segurança e monitoramento |
