@@ -24,7 +24,8 @@ Os dados de uma oficina não podem aparecer para outra. Um grupo pode ter vária
 - 16 testes de integração provam o comportamento contra um PostgreSQL real.
 
 ## Limitações conhecidas
-- As tabelas de identidade (`organizacoes`, `unidades`, `usuarios`, `membros`) ainda não têm RLS: a aplicação só lê essas tabelas, e as grava o dono do banco. Isso será revisto junto com o login, que precisa consultar os vínculos de um usuário antes de saber a unidade.
+- `organizacoes`, `unidades` e `membros` não têm RLS, porque o login precisa consultar os vínculos de um usuário antes de saber a unidade. Em compensação, a aplicação **só lê** essas tabelas. Toda gravação passa pelas funções `cadastrar_organizacao` e `aceitar_convite` (ADR 0004). Alterar ou remover membros ainda não existe e seguirá o mesmo padrão.
+- `usuarios`, `sessoes`, `contas` e `verificacoes` são lidas e gravadas pela biblioteca de autenticação, sem RLS, porque pertencem à identidade e não a uma unidade.
 - O Passport do veículo, portável entre oficinas (RN-61), exigirá um desenho próprio. Hoje o veículo pertence a uma unidade.
 - Em produção, o dono das tabelas **não deve ser superusuário**, porque superusuário ignora RLS mesmo com `FORCE`.
 
