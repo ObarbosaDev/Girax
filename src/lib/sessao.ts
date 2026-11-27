@@ -3,6 +3,7 @@ import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { obterBanco } from "@/db/app";
 import { getAuth } from "@/lib/auth";
+import { extrairCookie } from "@/lib/cookies";
 import type { Papel } from "@/modules/acesso/permissoes";
 import { unidadesDoUsuario } from "@/modules/acesso/servico";
 
@@ -68,7 +69,8 @@ export async function exigirContexto(): Promise<ContextoDoApp> {
   if (unidades.length === 0) {
     redirect("/comecar");
   }
-  const preferida = (await cookies()).get(COOKIE_DA_UNIDADE)?.value;
+  // Lê o cabeçalho em vez de cookies(): ver src/lib/cookies.ts.
+  const preferida = extrairCookie((await headers()).get("cookie"), COOKIE_DA_UNIDADE);
   const unidade = unidades.find((u) => u.unidadeId === preferida) ?? unidades[0];
   return { usuario, unidades, unidade };
 }
