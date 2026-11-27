@@ -5,5 +5,6 @@ export * from "./sessoes";
 export * from "./contas";
 export * from "./verificacoes";
 export * from "./membros";
+export * from "./convites";
 export * from "./clientes";
 export * from "./veiculos";
