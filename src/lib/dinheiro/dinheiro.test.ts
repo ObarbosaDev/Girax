@@ -3,6 +3,7 @@ import {
   aplicarPercentual,
   deTexto,
   formatar,
+  formatarPontosBase,
   margemEmPontosBase,
   somar,
   subtrair,
@@ -124,6 +125,23 @@ describe("deTexto", () => {
     expect(() => deTexto("abc")).toThrow(RangeError);
     expect(() => deTexto("")).toThrow(RangeError);
     expect(() => deTexto("1,2,3")).toThrow(RangeError);
+  });
+});
+
+describe("formatarPontosBase", () => {
+  it("formata como percentual com uma casa decimal", () => {
+    expect(formatarPontosBase(7500)).toBe("75,0%");
+    expect(formatarPontosBase(3333)).toBe("33,3%");
+    expect(formatarPontosBase(10000)).toBe("100,0%");
+    expect(formatarPontosBase(0)).toBe("0,0%");
+  });
+
+  it("formata valor negativo", () => {
+    expect(formatarPontosBase(-500)).toMatch(/5,0%$/);
+  });
+
+  it("recusa valor que não é inteiro", () => {
+    expect(() => formatarPontosBase(10.5)).toThrow(RangeError);
   });
 });
 

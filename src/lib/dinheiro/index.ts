@@ -95,6 +95,16 @@ export function deTexto(texto: string): Centavos {
   return paraCentavos(sinal === "-" ? -total : total);
 }
 
+/** Formata pontos-base como percentual para exibição: 7500 vira "75,0%". */
+export function formatarPontosBase(pontosBase: number, idioma = "pt-BR"): string {
+  validar(pontosBase, "pontosBase");
+  return new Intl.NumberFormat(idioma, {
+    style: "percent",
+    minimumFractionDigits: 1,
+    maximumFractionDigits: 1,
+  }).format(pontosBase / 10_000);
+}
+
 /**
  * Formata para exibição. Use só na borda da tela (ADR 0003).
  * A moeda e o idioma vêm da unidade; o padrão é BRL em português do Brasil.
