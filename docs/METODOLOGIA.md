@@ -10,13 +10,17 @@
 
 ## Ritmo
 
-- Sprint de **1 semana**.
-- Início: escolher uma fatia e escrever o critério de avanço.
-- Fim: demonstrar funcionando (idealmente a um dono de oficina) e registrar o que aprendeu.
+O ritmo é definido pela **qualidade**, não pelo calendário.
 
-## Roadmap de sprints
+- Cada fase dura o tempo necessário: dias ou semanas. Não existe prazo fixo.
+- Uma fase só termina quando **todos** os critérios da definição de pronto estão cumpridos.
+- Início: escrever o objetivo, o que está dentro e fora da fase e o critério de avanço.
+- Fim: demonstrar funcionando (idealmente a um dono de oficina) e registrar o que foi aprendido.
+- Cada fase cobre ponta a ponta: ideia, base, construção, testes e infraestrutura. Nenhuma dessas partes fica "para depois".
 
-| Sprint | Entrega | Critério de avanço |
+## Roadmap de fases
+
+| Fase | Entrega | Critério de avanço |
 |---|---|---|
 | 0 | Fundação: identidade visual, layout, CI, banco, login por unidade, dinheiro, testes de isolamento | Duas oficinas de teste que não enxergam os dados uma da outra |
 | 1 | Analisador de CSV e relatório de receita perdida | Relatório gerado com dado real de uma oficina |
