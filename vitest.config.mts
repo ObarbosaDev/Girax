@@ -8,5 +8,7 @@ export default defineConfig({
   test: {
     environment: "node",
     include: ["src/**/*.test.ts"],
+    // Testes de integração precisam do banco e rodam à parte (npm run test:integracao).
+    exclude: ["**/node_modules/**", "**/*.integ.test.ts"],
   },
 });
