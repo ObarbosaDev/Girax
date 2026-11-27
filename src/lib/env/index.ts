@@ -7,6 +7,10 @@ const esquema = z.object({
   DATABASE_URL: urlPostgres,
   /** Conexão das migrações. Usa o dono do banco e só é necessária ao migrar. */
   DATABASE_MIGRATION_URL: urlPostgres.optional(),
+  /** Segredo que assina as sessões. Mínimo de 32 caracteres, aleatório e único por ambiente. */
+  BETTER_AUTH_SECRET: z.string().min(32),
+  /** Endereço público do aplicativo, usado nos cookies e links de convite. */
+  BETTER_AUTH_URL: z.url({ protocol: /^https?$/ }),
 });
 
 export type Ambiente = z.infer<typeof esquema>;

@@ -3,6 +3,8 @@ import { lerAmbiente } from "./index";
 
 const valido = {
   DATABASE_URL: "postgres://girax_app:senha@localhost:5433/girax",
+  BETTER_AUTH_SECRET: "s".repeat(32),
+  BETTER_AUTH_URL: "http://localhost:3000",
 };
 
 describe("lerAmbiente", () => {
@@ -12,7 +14,7 @@ describe("lerAmbiente", () => {
   });
 
   it("aceita o esquema postgresql", () => {
-    const env = lerAmbiente({ DATABASE_URL: "postgresql://u:s@host:5432/db" });
+    const env = lerAmbiente({ ...valido, DATABASE_URL: "postgresql://u:s@host:5432/db" });
     expect(env.DATABASE_URL).toContain("postgresql://");
   });
 
@@ -30,8 +32,30 @@ describe("lerAmbiente", () => {
   });
 
   it("falha quando DATABASE_URL não é uma URL de Postgres", () => {
-    expect(() => lerAmbiente({ DATABASE_URL: "mysql://u:s@host/db" })).toThrow(/DATABASE_URL/);
-    expect(() => lerAmbiente({ DATABASE_URL: "não é url" })).toThrow(/DATABASE_URL/);
+    expect(() => lerAmbiente({ ...valido, DATABASE_URL: "mysql://u:s@host/db" })).toThrow(/DATABASE_URL/);
+    expect(() => lerAmbiente({ ...valido, DATABASE_URL: "não é url" })).toThrow(/DATABASE_URL/);
+  });
+
+  it("falha quando o segredo de autenticação está ausente", () => {
+    const { BETTER_AUTH_SECRET: _omitido, ...semSegredo } = valido;
+    expect(() => lerAmbiente(semSegredo)).toThrow(/BETTER_AUTH_SECRET/);
+  });
+
+  it("recusa segredo de autenticação curto demais", () => {
+    expect(() => lerAmbiente({ ...valido, BETTER_AUTH_SECRET: "curto" })).toThrow(/BETTER_AUTH_SECRET/);
+  });
+
+  it("falha quando a URL pública do app é inválida", () => {
+    expect(() => lerAmbiente({ ...valido, BETTER_AUTH_URL: "localhost" })).toThrow(/BETTER_AUTH_URL/);
+  });
+
+  it("não vaza o segredo de autenticação na mensagem de erro", () => {
+    try {
+      lerAmbiente({ ...valido, BETTER_AUTH_SECRET: "muito-curto-e-secreto", DATABASE_URL: "x" });
+      expect.unreachable("deveria ter falhado");
+    } catch (erro) {
+      expect((erro as Error).message).not.toContain("muito-curto-e-secreto");
+    }
   });
 
   it("não vaza o valor da senha na mensagem de erro", () => {
