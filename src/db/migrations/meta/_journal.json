@@ -15,6 +15,13 @@
       "when": 1795801563933,
       "tag": "0001_rls_isolamento_unidades",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1795802203978,
+      "tag": "0002_identidade_autenticacao",
+      "breakpoints": true
     }
   ]
 }
