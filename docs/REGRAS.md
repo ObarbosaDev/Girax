@@ -66,7 +66,8 @@ Estados: `detectado → qualificado → trabalhado → aprovado → realizado`, 
 
 | Papel | Pode |
 |---|---|
-| **Dono / gerente** | Tudo da unidade, incluindo margem, resultados e cobrança |
+| **Dono** | Tudo da unidade, incluindo margem, resultados, membros e cobrança |
+| **Gerente** | Tudo da unidade, incluindo margem e resultados, exceto cobrança. Gerencia consultores e mecânicos (RN-92) |
 | **Consultor** | Orçamentos, clientes, fila de oportunidades |
 | **Mecânico** | Veículo, diagnóstico, fotos. Sem valores de custo e margem |
 | **Grupo (organização)** | Visão consolidada das unidades do grupo |
@@ -84,3 +85,23 @@ Estados: `detectado → qualificado → trabalhado → aprovado → realizado`, 
 - **RN-80** Importação nunca altera dados em silêncio. Mostra uma prévia com linhas aceitas, rejeitadas e o motivo.
 - **RN-81** Linhas duplicadas (mesma placa, data e valor) são sinalizadas, não descartadas.
 - **RN-82** O diagnóstico gratuito usa os mesmos motores do produto, e seus valores seguem RN-02: tudo é "detectado", nunca "garantido".
+
+## 11. Contas, membros e convites
+
+- **RN-90 · Cadastro.** Quem se cadastra cria uma organização e uma unidade e passa a ser **dono** delas.
+- **RN-91 · Última pessoa dona.** Toda unidade tem pelo menos um dono. O último dono não pode ser removido nem rebaixado.
+- **RN-92 · Quem convida quem.** O dono pode convidar para qualquer papel. O gerente só convida consultores e mecânicos. Consultor e mecânico não convidam.
+- **RN-93 · Convite.** O convite tem papel definido, vale uma única vez e expira em 7 dias **[param]**. O token é guardado só como hash.
+- **RN-94 · Unidade ativa.** O usuário só age na unidade em que é membro. O servidor confere o vínculo em toda requisição, sem confiar no que o navegador informa.
+- **RN-95 · Permissões por papel**, conforme a matriz abaixo.
+
+| Ação | Dono | Gerente | Consultor | Mecânico |
+|---|:-:|:-:|:-:|:-:|
+| Registrar veículo, diagnóstico e fotos | sim | sim | sim | sim |
+| Criar e enviar orçamento | sim | sim | sim | não |
+| Trabalhar a fila de oportunidades | sim | sim | sim | não |
+| Editar dados de cliente | sim | sim | sim | não |
+| Ver custos e margem (RN-54) | sim | sim | não | não |
+| Ver resultados e dinheiro recuperado | sim | sim | não | não |
+| Gerir membros e convites | sim | sim (RN-92) | não | não |
+| Gerir cobrança da unidade | sim | não | não | não |
