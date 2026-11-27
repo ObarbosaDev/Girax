@@ -38,4 +38,13 @@ O produto trabalha com dinheiro de terceiros. Um valor errado na tela destrói a
 
 ## O que ainda não está montado
 
-Esta é a estratégia-alvo. O que existe hoje é a camada de unitários com Vitest, aplicada ao módulo de dinheiro. As demais camadas entram junto com o banco (Fase 0) e com as telas (fases seguintes).
+Esta é a estratégia-alvo. Situação atual:
+
+| Camada | Situação |
+|---|---|
+| Unitários | Montada (`npm test`): módulo de dinheiro e validação de ambiente |
+| Integração e isolamento | Montada (`npm run test:integracao`): 16 testes contra PostgreSQL real, cobrindo o isolamento entre unidades, as restrições de integridade e os privilégios do papel da aplicação |
+| Propriedades | Pendente |
+| Ponta a ponta | Pendente, entra junto com as telas |
+| Importação | Pendente, entra com o analisador de CSV |
+| CI | Pendente: hoje as verificações rodam à mão antes de cada commit |
