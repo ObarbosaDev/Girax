@@ -33,14 +33,19 @@ TypeScript, Next.js, React, Tailwind, PostgreSQL e Drizzle. Testes com Vitest.
 
 ## Como rodar
 
-Requisitos: Node.js 22 ou superior.
+Requisitos: Node.js 22 ou superior e Docker.
 
 ```bash
 npm install
+cp .env.example .env.local      # variáveis de ambiente (o .env.local não vai para o git)
+docker compose up -d            # banco PostgreSQL local, na porta 5433
+npm run db:migrar               # cria as tabelas
 npm run dev
 ```
 
 Abra `http://localhost:3000`.
+
+O banco local cria dois papéis: `girax` (dono, usado só nas migrações) e `girax_app` (usado pelo aplicativo, que obedece ao isolamento por unidade). Também cria o banco `girax_teste`, recriado do zero a cada rodada de testes de integração.
 
 ### Comandos
 
@@ -50,7 +55,10 @@ Abra `http://localhost:3000`.
 | `npm run build` | Build de produção |
 | `npm run lint` | Análise de código |
 | `npm run typecheck` | Checagem de tipos |
-| `npm test` | Testes |
+| `npm test` | Testes unitários |
+| `npm run test:integracao` | Testes de integração, contra o banco `girax_teste` |
+| `npm run db:generate` | Gera uma migração a partir do schema |
+| `npm run db:migrar` | Aplica as migrações no banco local |
 
 ## Pastas
 
