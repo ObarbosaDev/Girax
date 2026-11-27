@@ -42,8 +42,8 @@ Esta é a estratégia-alvo. Situação atual:
 
 | Camada | Situação |
 |---|---|
-| Unitários | Montada (`npm test`): módulo de dinheiro e validação de ambiente |
-| Integração e isolamento | Montada (`npm run test:integracao`): 16 testes contra PostgreSQL real, cobrindo o isolamento entre unidades, as restrições de integridade e os privilégios do papel da aplicação |
+| Unitários | Montada (`npm test`): 111 testes. Dinheiro, validação de ambiente, permissões por papel (cada célula da RN-95) e convites |
+| Integração e isolamento | Montada (`npm run test:integracao`): 58 testes contra PostgreSQL real. Cobrem o isolamento entre unidades, as restrições de integridade, os privilégios do papel da aplicação, as funções seguras de cadastro e convite, o login com sessão e o serviço de acesso |
 | Propriedades | Pendente |
 | Ponta a ponta | Pendente, entra junto com as telas |
 | Importação | Pendente, entra com o analisador de CSV |
