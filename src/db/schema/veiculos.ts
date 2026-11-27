@@ -2,6 +2,7 @@ import { sql } from "drizzle-orm";
 import {
   bigint,
   check,
+  foreignKey,
   index,
   integer,
   pgTable,
@@ -24,7 +25,7 @@ export const veiculos = pgTable(
     unidadeId: uuid("unidade_id")
       .notNull()
       .references(() => unidades.id, { onDelete: "restrict" }),
-    clienteId: uuid("cliente_id").references(() => clientes.id, { onDelete: "set null" }),
+    clienteId: uuid("cliente_id"),
     placa: text("placa").notNull(),
     marca: text("marca"),
     modelo: text("modelo"),
@@ -35,6 +36,12 @@ export const veiculos = pgTable(
     atualizadoEm: timestamp("atualizado_em", { withTimezone: true }).notNull().defaultNow(),
   },
   (tabela) => [
+    // O cliente precisa ser da mesma unidade do veículo. Cliente não é apagado (RN-73).
+    foreignKey({
+      name: "veiculos_cliente_mesma_unidade_fk",
+      columns: [tabela.clienteId, tabela.unidadeId],
+      foreignColumns: [clientes.id, clientes.unidadeId],
+    }).onDelete("restrict"),
     unique("veiculos_unidade_placa_unico").on(tabela.unidadeId, tabela.placa),
     check("veiculos_placa_formato", sql`${tabela.placa} ~ '^[A-Z0-9]{7}$'`),
     check("veiculos_km_nao_negativo", sql`${tabela.kmAtual} is null or ${tabela.kmAtual} >= 0`),
