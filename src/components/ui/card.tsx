@@ -2,38 +2,29 @@ import type { ComponentProps } from "react";
 import { cn } from "@/lib/utils";
 
 /**
- * Cartão: uma superfície para agrupar UM bloco (formulário, painel de detalhe, resumo).
- * Nunca use como fileira de cartões iguais: DESIGN.md, seção 6.1.
- * `destaque` acrescenta a marca de canto em L, a assinatura do sistema. No máximo um por tela.
+ * Cartão: um painel elevado para agrupar UM bloco (formulário, resumo, lista). Raio de 22 px, filete
+ * e sombra de camada. Nunca use como fileira de cartões iguais (DESIGN.md, seção 8).
+ * `destaque` ilumina a borda em dourado: no máximo um por tela.
  */
 export function Cartao({
   destaque = false,
   className,
-  children,
   ...resto
 }: ComponentProps<"section"> & { destaque?: boolean }) {
   return (
     <section
       className={cn(
-        "relative rounded-sm border border-linha bg-superficie p-3 md:p-4",
-        destaque && "border-linha-controle",
+        "relative rounded-lg border border-linha bg-superficie p-3 md:p-4",
+        destaque && "border-acento/45",
         className,
       )}
       {...resto}
-    >
-      {destaque ? (
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-px -left-px h-2 w-2 border-t-2 border-l-2 border-acento"
-        />
-      ) : null}
-      {children}
-    </section>
+    />
   );
 }
 
 export function TituloDoCartao({ className, ...resto }: ComponentProps<"h2">) {
-  return <h2 className={cn("rotulo text-tinta-muda", className)} {...resto} />;
+  return <h2 className={cn("flex items-center gap-1 text-[18px] leading-6 font-semibold text-tinta", className)} {...resto} />;
 }
 
 export function CorpoDoCartao({ className, ...resto }: ComponentProps<"div">) {
