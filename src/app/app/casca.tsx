@@ -1,14 +1,17 @@
 import type { ReactNode } from "react";
 import { AlternarTema } from "@/components/girax/alternar-tema";
 import { Marca, MarcaComNome } from "@/components/girax/marca";
-import { Botao } from "@/components/ui/button";
+import Link from "next/link";
+import { Botao, BotaoLink } from "@/components/ui/button";
 import { Icone } from "@/components/ui/icone";
 import { Esqueleto } from "@/components/ui/skeleton";
 import { exigirContexto } from "@/lib/sessao";
+import { podeExecutar } from "@/modules/acesso/permissoes";
 import type { Papel } from "@/modules/acesso/permissoes";
 import { sair } from "./acoes";
 import { Navegacao, type ItemDeNavegacao } from "./navegacao";
-import { BarraSuperior } from "./barra-superior";
+import { BuscaGlobal } from "./barra-superior";
+import { MenuDaConta } from "./menu-da-conta";
 import { SeletorDeUnidade } from "./seletor-de-unidade";
 
 const ITENS: readonly ItemDeNavegacao[] = [
@@ -49,47 +52,44 @@ export async function CascaDoApp({ children }: { children: ReactNode }) {
     </form>
   );
 
-  return (
-    <div className="flex min-h-full flex-1 flex-col lg:flex-row">
-      {/* Computador: menu lateral */}
-      <aside
-        data-tema="escuro"
-        className="sticky top-0 hidden h-screen w-[276px] shrink-0 flex-col justify-between border-r border-linha bg-superficie px-2 py-3 text-tinta lg:flex"
-      >
-        <div className="flex flex-col gap-3">
-          <div className="px-1">
-            <MarcaComNome />
-          </div>
-          <div>
-            <p className="mb-1 px-1 text-rotulo font-medium text-tinta-fraca">Unidade</p>
-            {unidades.length > 1 ? (
-              <SeletorDeUnidade unidades={unidades} ativa={unidade.unidadeId} />
-            ) : (
-              <p className="vidro flex h-6 items-center gap-1 rounded-sm px-2 font-semibold" title={unidade.nome}>
-                <Icone nome="cofre" className="text-acento-texto" />
-                <span className="truncate">{unidade.nome}</span>
-              </p>
-            )}
-          </div>
-          <Navegacao itens={ITENS} variante="lateral" />
-        </div>
+  const podeRegistrar = podeExecutar(unidade.papel, "registrar_veiculo_diagnostico");
 
-        <div className="flex items-center gap-1 border-t border-linha pt-2">
-          <span className="fundo-ouro tecla grid size-5 shrink-0 place-items-center font-bold text-sobre-acento [--chanfro:8px]">
-            {iniciais(usuario.nome)}
-          </span>
-          <div className="min-w-0 flex-1">
-            <p className="truncate text-corpo font-semibold" title={usuario.nome}>
-              {usuario.nome}
+  return (
+    <div className="flex min-h-full flex-1 flex-col">
+      {/* Computador: barra de navegação no topo. Marca e links juntos à esquerda; busca, unidade, ação e conta à direita. */}
+      <header
+        data-tema="escuro"
+        className="sticky top-0 z-20 hidden h-[68px] items-stretch justify-between gap-3 bg-superficie px-5 text-tinta lg:flex xl:px-7"
+      >
+        <div className="flex items-stretch gap-5 xl:gap-8">
+          <Link href="/app" className="flex items-center" aria-label="Girax, ir para o painel">
+            <MarcaComNome />
+          </Link>
+          <Navegacao itens={ITENS} variante="superior" />
+        </div>
+        <div className="flex items-center gap-2">
+          <BuscaGlobal />
+          {unidades.length > 1 ? (
+            <div className="w-[170px]">
+              <SeletorDeUnidade unidades={unidades} ativa={unidade.unidadeId} />
+            </div>
+          ) : (
+            <p className="hidden h-5 items-center gap-1 text-tinta-muda 2xl:flex" title={unidade.nome}>
+              <Icone nome="cofre" className="size-[18px] text-acento-texto" />
+              <span className="max-w-[140px] truncate">{unidade.nome}</span>
             </p>
-            <p className="text-rotulo text-tinta-fraca">{ROTULO_DO_PAPEL[unidade.papel]}</p>
-          </div>
+          )}
+          {podeRegistrar ? (
+            <BotaoLink href="/app/veiculos/novo" variante="secundario" tamanho="pequeno">
+              Registrar veículo
+            </BotaoLink>
+          ) : null}
+          <MenuDaConta iniciais={iniciais(usuario.nome)} nome={usuario.nome} papel={ROTULO_DO_PAPEL[unidade.papel]}>
+            <AlternarTema />
+            {botaoSair}
+          </MenuDaConta>
         </div>
-        <div className="mt-1 flex items-center justify-between">
-          <AlternarTema />
-          {botaoSair}
-        </div>
-      </aside>
+      </header>
 
       {/* Celular: barra superior */}
       <header className="flex h-7 items-center justify-between gap-2 border-b border-linha bg-superficie px-2 md:px-4 lg:hidden">
@@ -105,10 +105,7 @@ export async function CascaDoApp({ children }: { children: ReactNode }) {
         </span>
       </header>
 
-      <div className="min-w-0 flex-1 pb-10 lg:pb-0">
-        <BarraSuperior />
-        {children}
-      </div>
+      <div className="min-w-0 flex-1 pb-10 lg:pb-0">{children}</div>
 
       {/* Celular: barra inferior de vidro, ao alcance do polegar */}
       <div className="fixed inset-x-0 bottom-0 z-10 border-t border-linha bg-superficie lg:hidden">
