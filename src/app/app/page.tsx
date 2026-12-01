@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Hodometro, Mostrador } from "@/components/girax/hodometro";
-import { CabecalhoDaPagina, Pagina } from "@/components/girax/pagina";
+import { Pagina } from "@/components/girax/pagina";
 import { BotaoLink } from "@/components/ui/button";
 import { Icone, type NomeDeIcone } from "@/components/ui/icone";
 import { obterBanco } from "@/db/app";
@@ -66,22 +66,25 @@ export default async function PaginaDoPainel() {
 
   return (
     <Pagina className="max-w-[1440px]">
-      <CabecalhoDaPagina
-        rotulo={unidade.nome}
-        titulo={`${saudacao}, ${primeiroNome}`}
-        acao={
-          <div className="flex flex-wrap gap-1">
-            <BotaoLink href="/diagnostico" variante="secundario">
-              Importar CSV
-            </BotaoLink>
-            {podeRegistrar ? (
-              <BotaoLink href="/app/veiculos/novo">
-                Registrar veículo
-              </BotaoLink>
-            ) : null}
-          </div>
-        }
-      />
+      {/* Abertura centralizada: etiqueta, título com uma palavra em dourado, subtítulo e uma única chamada */}
+      <header className="mx-auto flex max-w-[760px] flex-col items-center pt-4 text-center md:pt-6">
+        <p className="mb-2 inline-flex items-center gap-1 bg-superficie-3 py-[6px] pr-2 pl-[6px] text-rotulo font-medium text-tinta-muda tecla [--chanfro:8px]">
+          <span className="fundo-ouro px-1 font-bold text-sobre-acento">Hoje</span>
+          {unidade.nome}, {saudacao.toLowerCase()}, {primeiroNome}
+        </p>
+        <h1 className="font-display text-[56px] leading-[56px] font-extrabold text-tinta md:text-[88px] md:leading-[88px]">
+          Veja o que está <span className="text-acento-texto">parado</span> e quanto vale
+        </h1>
+        <p className="mt-2 mb-3 max-w-[56ch] text-[17px] leading-[26px] text-tinta-muda">
+          O Girax cruza os orçamentos e os retornos da oficina e mostra, em reais, quem chamar hoje.
+        </p>
+        <div className="flex flex-wrap items-center justify-center gap-2">
+          <BotaoLink href="/app/oportunidades">Chamar quem está esperando</BotaoLink>
+          <BotaoLink href="/diagnostico" variante="secundario">
+            Importar CSV
+          </BotaoLink>
+        </div>
+      </header>
 
       {/* O momento memorável: o número gira ao carregar */}
       <section
