@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { PalavraMinuscula, SimboloBloco, type TomDoBloco } from "@/components/girax/logo/familia-bloco";
+import { PalavraMinuscula, PalavraMinusculaChanfrada, SimboloBloco, type TomDoBloco } from "@/components/girax/logo/familia-bloco";
 import { PalavraGirax } from "@/components/girax/logo/palavra";
 import {
   SimboloDisco,
@@ -132,6 +132,64 @@ function FamiliaBloco() {
   );
 }
 
+
+function OpcaoDeNome({ rotulo, nota, children }: { rotulo: string; nota: string; children: ReactNode }) {
+  return (
+    <figure className="flex flex-col gap-1">
+      <div data-tema="claro" className="painel flex min-h-[130px] items-center bg-superficie px-3 py-2 text-tinta [--chanfro:18px]">
+        {children}
+      </div>
+      <div data-tema="escuro" className="painel flex min-h-[130px] items-center bg-superficie px-3 py-2 text-tinta [--chanfro:18px]">
+        {children}
+      </div>
+      <figcaption className="px-1">
+        <span className="font-semibold text-tinta">{rotulo}</span>
+        <span className="block text-rotulo font-normal text-tinta-fraca">{nota}</span>
+      </figcaption>
+    </figure>
+  );
+}
+
+/** Big Shoulders em minúsculas, com ı sem pingo e o pingo quadrado dourado por cima. */
+function NomeEmBigShoulders() {
+  return (
+    <span className="font-display text-[84px] leading-[84px] font-extrabold tracking-[0.01em]">
+      g
+      <span className="relative inline-block">
+        ı<span className="absolute -top-[2px] left-1/2 size-[14px] -translate-x-1/2 bg-acento" style={{ width: 14, height: 14 }} />
+      </span>
+      rax
+    </span>
+  );
+}
+
+function OpcoesDeNome() {
+  return (
+    <section className="flex flex-col gap-2" aria-label="Nome">
+      <div className="border-b-[3px] border-tinta pb-1">
+        <h2 className="font-display text-[34px] leading-[36px] font-extrabold">
+          <span className="text-acento-texto">7</span> O nome: três jeitos
+        </h2>
+        <p className="max-w-[72ch] text-tinta-muda">
+          O nome da direção 6 é um traço uniforme de pontas redondas: limpo, mas genérico, de qualquer aplicativo. Estas duas alternativas trazem a
+          linguagem do Girax para a própria letra.
+        </p>
+      </div>
+      <div className="grid gap-3 md:grid-cols-3">
+        <OpcaoDeNome rotulo="A. Traço redondo (o atual)" nota="Amigável e neutro. Não diz nada sobre o Girax.">
+          <PalavraMinuscula className="w-[200px]" titulo="girax" />
+        </OpcaoDeNome>
+        <OpcaoDeNome rotulo="B. Chanfrado" nota="Curvas viram octógonos, pontas cortadas retas, pingo quadrado e o x com o ponteiro dourado. Mesma forma da tecla do painel.">
+          <PalavraMinusculaChanfrada className="w-[200px]" titulo="girax" />
+        </OpcaoDeNome>
+        <OpcaoDeNome rotulo="C. Big Shoulders" nota="A fonte condensada dos títulos do app, em minúsculas, com o pingo dourado. Forte, industrial e coerente com as telas.">
+          <NomeEmBigShoulders />
+        </OpcaoDeNome>
+      </div>
+    </section>
+  );
+}
+
 export default function PaginaDeLogos() {
   return (
     <main className="mx-auto flex max-w-[1100px] flex-col gap-5 px-3 py-5">
@@ -176,6 +234,7 @@ export default function PaginaDeLogos() {
         agulha
       />
       <FamiliaBloco />
+      <OpcoesDeNome />
     </main>
   );
 }
