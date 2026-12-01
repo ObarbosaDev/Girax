@@ -90,7 +90,9 @@ export function gerarDesempenhoDeExemplo(hoje: Date): Desempenho {
   const diasDoMesAnterior = new Date(Date.UTC(ano, mes, 0)).getUTCDate();
 
   const mesAnterior = mesDeExemplo(ano, mes - 1, diasDoMesAnterior, aleatorio);
-  const corrente = mesDeExemplo(ano, mes, hoje.getUTCDate(), aleatorio);
+  // No exemplo, o mês nunca mostra menos de 18 dias: no dia 1 o gráfico ficaria vazio e não demonstraria nada.
+  const diasDoMes = new Date(Date.UTC(ano, mes + 1, 0)).getUTCDate();
+  const corrente = mesDeExemplo(ano, mes, Math.min(diasDoMes, Math.max(hoje.getUTCDate(), 18)), aleatorio);
   const totalDoMes = corrente.reduce((t, v) => t + v, 0);
 
   const orcados = 120;

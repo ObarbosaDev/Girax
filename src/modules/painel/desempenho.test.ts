@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { acumular, caminhoDaLinha, gerarDesempenhoDeExemplo, taxaEntreEtapas, variacaoEmPontosBase } from "./desempenho";
 
-const HOJE = new Date(Date.UTC(2026, 11, 15)); // 15 de dezembro de 2026
+const HOJE = new Date(Date.UTC(2026, 11, 20)); // 20 de dezembro de 2026
 
 describe("gerarDesempenhoDeExemplo", () => {
   const d = gerarDesempenhoDeExemplo(HOJE);
@@ -11,7 +11,7 @@ describe("gerarDesempenhoDeExemplo", () => {
   });
 
   it("a série do mês vai até hoje e a do mês anterior fecha o mês inteiro", () => {
-    expect(d.mes).toHaveLength(15);
+    expect(d.mes).toHaveLength(20);
     expect(d.mesAnterior).toHaveLength(30); // novembro
   });
 
@@ -20,6 +20,10 @@ describe("gerarDesempenhoDeExemplo", () => {
       expect(Number.isInteger(v)).toBe(true);
       expect(v).toBeGreaterThanOrEqual(0);
     }
+  });
+
+  it("no começo do mês, o exemplo ainda mostra pelo menos 18 dias", () => {
+    expect(gerarDesempenhoDeExemplo(new Date(Date.UTC(2026, 11, 1))).mes).toHaveLength(18);
   });
 
   it("domingo não fatura", () => {
