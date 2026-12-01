@@ -6,6 +6,7 @@ import { Aviso } from "@/components/ui/alert";
 import { BotaoDeEnvio } from "@/components/ui/botao-de-envio";
 import { Cartao, TituloDoCartao } from "@/components/ui/card";
 import { Campo } from "@/components/ui/field";
+import { Icone } from "@/components/ui/icone";
 import { Entrada } from "@/components/ui/input";
 import type { EstadoDoFormulario } from "@/modules/acesso/formularios";
 import { cadastrar, comecar, entrar } from "./acoes";
@@ -24,7 +25,10 @@ export function FormularioEntrar() {
   const [estado, acao] = useActionState(entrar, ESTADO_INICIAL);
   return (
     <Cartao destaque>
-      <TituloDoCartao>Entrar</TituloDoCartao>
+      <TituloDoCartao>
+        <Icone nome="usuario" className="text-acento-texto" />
+        Entrar
+      </TituloDoCartao>
       <form action={acao} noValidate className="mt-3 flex flex-col gap-3">
         <ErroGeral estado={estado} />
         <Campo rotulo="E-mail" erro={estado.erros?.email}>
@@ -36,6 +40,7 @@ export function FormularioEntrar() {
           {(p) => <Entrada {...p} name="senha" type="password" autoComplete="current-password" required />}
         </Campo>
         <BotaoDeEnvio textoEnviando="Entrando…" className="w-full">
+          <Icone nome="painel" />
           Entrar no painel
         </BotaoDeEnvio>
       </form>
@@ -53,7 +58,10 @@ export function FormularioCadastrar() {
   const [estado, acao] = useActionState(cadastrar, ESTADO_INICIAL);
   return (
     <Cartao destaque>
-      <TituloDoCartao>Criar conta</TituloDoCartao>
+      <TituloDoCartao>
+        <Icone nome="usuario" className="text-acento-texto" />
+        Criar conta
+      </TituloDoCartao>
       <form action={acao} noValidate className="mt-3 flex flex-col gap-3">
         <ErroGeral estado={estado} />
         <Campo rotulo="Seu nome" erro={estado.erros?.nome}>
@@ -68,6 +76,7 @@ export function FormularioCadastrar() {
           {(p) => <Entrada {...p} name="senha" type="password" autoComplete="new-password" required />}
         </Campo>
         <BotaoDeEnvio textoEnviando="Criando…" className="w-full">
+          <Icone nome="check" />
           Criar minha conta
         </BotaoDeEnvio>
       </form>
@@ -85,7 +94,10 @@ export function FormularioComecar() {
   const [estado, acao] = useActionState(comecar, ESTADO_INICIAL);
   return (
     <Cartao destaque>
-      <TituloDoCartao>Sua oficina</TituloDoCartao>
+      <TituloDoCartao>
+        <Icone nome="cofre" className="text-acento-texto" />
+        Sua oficina
+      </TituloDoCartao>
       <p className="mt-2 text-tinta-muda">
         Falta só isto. Você será o dono da unidade e poderá convidar sua equipe depois.
       </p>
@@ -98,6 +110,7 @@ export function FormularioComecar() {
           {(p) => <Entrada {...p} name="unidade" defaultValue={estado.valores?.unidade} required />}
         </Campo>
         <BotaoDeEnvio textoEnviando="Abrindo…" className="w-full">
+          <Icone nome="painel" />
           Abrir o painel da unidade
         </BotaoDeEnvio>
       </form>
