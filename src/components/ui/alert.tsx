@@ -1,29 +1,30 @@
 import { cva, type VariantProps } from "class-variance-authority";
 import type { ComponentProps } from "react";
 import { cn } from "@/lib/utils";
+import { Icone, type NomeDeIcone } from "./icone";
 
 /**
- * Aviso em linha. O tom nunca é a única pista: o título sempre diz o que é (DESIGN.md, seção 10).
- * `erro` usa role="alert" (anunciado na hora); os demais usam role="status".
+ * Aviso em linha: painel com ícone, título e texto. O tom nunca é só cor: o ícone e o título dizem o que é
+ * (DESIGN.md, seção 2). `erro` usa role="alert"; os demais, role="status".
  */
-const estilos = cva("border-l-2 pl-3", {
+const estilos = cva("grid grid-cols-[auto_1fr] gap-2 rounded-md border p-2", {
   variants: {
     tom: {
-      informacao: "border-linha-controle",
-      atencao: "border-acento-texto",
-      erro: "border-ruim",
-      sucesso: "border-bom",
+      informacao: "border-linha-forte bg-superficie-2",
+      atencao: "border-acento/40 bg-acento-suave",
+      erro: "border-tinta-fraca bg-superficie-2",
+      sucesso: "border-acento/40 bg-acento-suave",
     },
   },
   defaultVariants: { tom: "informacao" },
 });
 
-const COR_DO_TITULO = {
-  informacao: "text-tinta",
-  atencao: "text-acento-texto",
-  erro: "text-ruim",
-  sucesso: "text-bom",
-} as const;
+const ICONE: Record<NonNullable<VariantProps<typeof estilos>["tom"]>, NomeDeIcone> = {
+  informacao: "info",
+  atencao: "alerta",
+  erro: "alerta",
+  sucesso: "check",
+};
 
 export type PropriedadesDoAviso = Omit<ComponentProps<"div">, "title"> &
   VariantProps<typeof estilos> & { titulo: string };
@@ -32,8 +33,11 @@ export function Aviso({ tom = "informacao", titulo, className, children, ...rest
   const tomFinal = tom ?? "informacao";
   return (
     <div role={tomFinal === "erro" ? "alert" : "status"} className={cn(estilos({ tom: tomFinal }), className)} {...resto}>
-      <p className={cn("rotulo", COR_DO_TITULO[tomFinal])}>{titulo}</p>
-      {children ? <div className="mt-1 text-tinta-muda">{children}</div> : null}
+      <Icone nome={ICONE[tomFinal]} className="mt-[2px] text-acento-texto" />
+      <div>
+        <p className="font-semibold text-tinta">{titulo}</p>
+        {children ? <div className="mt-[2px] text-tinta-muda">{children}</div> : null}
+      </div>
     </div>
   );
 }
