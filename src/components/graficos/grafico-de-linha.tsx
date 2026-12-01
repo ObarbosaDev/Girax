@@ -4,9 +4,9 @@ import { useId, useState } from "react";
 import { caminhoDaLinha } from "@/modules/painel/desempenho";
 import { dinheiroCompacto } from "./formato";
 
-const L = 640;
-const A = 240;
-const MARGEM = { esquerda: 64, direita: 12, topo: 12, base: 26 };
+const L = 1000;
+const A = 290;
+const MARGEM = { esquerda: 76, direita: 12, topo: 12, base: 26 };
 
 /**
  * Faturamento diário do mês contra o mês anterior. Ao passar o mouse (ou tocar), uma mira mostra os dois valores
@@ -67,13 +67,13 @@ export function GraficoDeLinha({
         {grade.map((v) => (
           <g key={v}>
             <line x1={MARGEM.esquerda} x2={L - MARGEM.direita} y1={y(v)} y2={y(v)} className="stroke-linha" strokeWidth="1" />
-            <text x={MARGEM.esquerda - 8} y={y(v) + 4} textAnchor="end" className="fill-tinta-fraca" fontSize="11">
+            <text x={MARGEM.esquerda - 8} y={y(v) + 4} textAnchor="end" className="fill-tinta-fraca" fontSize="13">
               {dinheiroCompacto(v)}
             </text>
           </g>
         ))}
         {rotulosX.map((d) => (
-          <text key={d} x={x(d - 1)} y={A - 6} textAnchor="middle" className="fill-tinta-fraca" fontSize="11">
+          <text key={d} x={x(d - 1)} y={A - 6} textAnchor="middle" className="fill-tinta-fraca" fontSize="13">
             {d}
           </text>
         ))}
