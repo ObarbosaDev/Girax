@@ -94,3 +94,32 @@ export function PalavraMinusculaChanfrada({ className, titulo }: { className?: s
     </svg>
   );
 }
+
+/**
+ * G em movimento: o G chanfrado inclinado, como se corresse, cortado por frestas finas (as frestas de uma peça
+ * aerodinâmica) e com o ponteiro dourado cruzando a abertura. Desenho próprio, sem inspiração direta em marca existente.
+ */
+export function SimboloMovimento({ className, id = "mov" }: { className?: string; id?: string }) {
+  return (
+    <svg viewBox="0 0 100 100" aria-hidden="true" className={cn("size-full", className)} fill="none">
+      <defs>
+        <mask id={`${id}-fendas`} maskUnits="userSpaceOnUse" x="-20" y="-20" width="140" height="140">
+          <rect x="-20" y="-20" width="140" height="140" fill="#fff" />
+          <path d="M50 0 L40 100 M64 0 L54 100" stroke="#000" strokeWidth="3.4" />
+        </mask>
+      </defs>
+      <g transform="translate(14 0) skewX(-14)">
+        <g mask={`url(#${id}-fendas)`}>
+          <path
+            d="M84 30 L84 24 L70 10 L30 10 L12 28 L12 72 L30 90 L70 90 L88 72 L88 54 L52 54"
+            stroke="currentColor"
+            strokeWidth="19"
+            strokeLinejoin="miter"
+            strokeLinecap="butt"
+          />
+        </g>
+        <path d="M46 56 L86 18" className="stroke-acento" strokeWidth="9" strokeLinecap="butt" />
+      </g>
+    </svg>
+  );
+}
