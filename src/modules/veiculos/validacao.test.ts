@@ -51,6 +51,23 @@ describe("marca e modelo", () => {
   });
 });
 
+describe("tipo do veículo (carroceria)", () => {
+  it("é opcional", () => {
+    expect(aceito(valido).carroceria).toBeUndefined();
+    expect(aceito({ ...valido, carroceria: "" }).carroceria).toBeUndefined();
+  });
+
+  it("aceita cada tipo da lista", () => {
+    for (const c of ["hatch", "sedan", "cupe", "pickup", "camionete", "moto_carenada", "moto_naked", "moto_trail", "caminhao", "onibus"]) {
+      expect(aceito({ ...valido, carroceria: c }).carroceria).toBe(c);
+    }
+  });
+
+  it("recusa um tipo que não existe", () => {
+    expect(erros({ ...valido, carroceria: "foguete" }).carroceria).toBe("Escolha um tipo da lista.");
+  });
+});
+
 describe("ano", () => {
   it("aceita um ano plausível", () => {
     expect(aceito({ ...valido, ano: "2021" }).ano).toBe(2021);

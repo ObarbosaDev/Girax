@@ -1,6 +1,7 @@
 import { z } from "zod";
 // A normalização de placa e telefone é a mesma do diagnóstico (RN-60 e RN-22).
 import { lerKm, normalizarPlaca, telefoneValido } from "@/modules/diagnostico/linha";
+import { CARROCERIAS, type Carroceria } from "./carrocerias";
 
 const ANO_MINIMO = 1950;
 const KM_MAXIMO = 3_000_000;
@@ -20,6 +21,7 @@ export interface DadosDoVeiculo {
   modelo?: string;
   ano?: number;
   km?: number;
+  carroceria?: Carroceria;
   clienteNome?: string;
   clienteTelefone?: string;
 }
@@ -61,6 +63,13 @@ export function validarVeiculo(bruto: Record<string, string>, anoAtual: number):
           error: "Informe só números, como 132.420.",
         })
         .transform((t) => (t === undefined ? undefined : (lerKm(t) as number))),
+      carroceria: z
+        .string()
+        .trim()
+        .optional()
+        .transform((t) => (t ? t : undefined))
+        .refine((t) => t === undefined || (CARROCERIAS as readonly string[]).includes(t), { error: "Escolha um tipo da lista." })
+        .transform((t) => t as Carroceria | undefined),
       clienteNome: textoOpcional(120),
       clienteTelefone: textoOpcional(30),
     })
@@ -94,6 +103,7 @@ export function validarVeiculo(bruto: Record<string, string>, anoAtual: number):
   if (d.modelo) dados.modelo = d.modelo;
   if (d.ano !== undefined) dados.ano = d.ano;
   if (d.km !== undefined) dados.km = d.km;
+  if (d.carroceria) dados.carroceria = d.carroceria;
   if (d.clienteNome) dados.clienteNome = d.clienteNome;
   if (d.clienteTelefone) dados.clienteTelefone = d.clienteTelefone;
   return { ok: true, dados };
