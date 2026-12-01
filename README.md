@@ -24,6 +24,7 @@ Fase 0, de fundação, com a primeira fatia do app funcionando de ponta a ponta.
 
 | Rota | O que é |
 |---|---|
+| `/` | Landing page: o problema, como funciona, o funil honesto e as placas |
 | `/cadastrar`, `/entrar`, `/comecar` | Criar conta, entrar e abrir a oficina (cria a organização e a unidade, e você vira dono) |
 | `/app` | Painel da unidade |
 | `/app/veiculos` e `/app/veiculos/novo` | Lista com busca por placa ou cliente, e registro de veículo (com cliente opcional) |
