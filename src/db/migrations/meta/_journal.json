@@ -36,6 +36,13 @@
       "when": 1795803305821,
       "tag": "0004_acesso_funcoes_seguras",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796097867167,
+      "tag": "0005_veiculo_carroceria",
+      "breakpoints": true
     }
   ]
 }

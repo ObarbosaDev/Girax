@@ -1,0 +1,2 @@
+ALTER TABLE "veiculos" ADD COLUMN "carroceria" text;--> statement-breakpoint
+ALTER TABLE "veiculos" ADD CONSTRAINT "veiculos_carroceria_valida" CHECK ("veiculos"."carroceria" is null or "veiculos"."carroceria" in ('hatch','sedan','cupe','pickup','camionete','moto_carenada','moto_naked','moto_trail','caminhao','onibus'));
