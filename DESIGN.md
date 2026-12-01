@@ -1,13 +1,14 @@
 # DESIGN.md · regras visuais da Girax
 
-> **Status: direção v3, aprovada em 27/11/2026.** Substitui a v1 (grafite chapado com mono em caixa alta), que foi rejeitada como genérica e sem vida. Este arquivo é a lei do visual: toda tela o obedece, e qualquer mudança passa por aqui antes de passar pelo código.
+> **Status: direção v3.1, chapada. Aprovada em 27/11/2026 e corrigida em 30/11/2026.** Substitui a v1 (grafite com mono em caixa alta), rejeitada como genérica e sem vida. A v3 original foi rejeitada em seguida por excesso de degradê: a v3.1 tirou todos. Este arquivo é a lei do visual: toda tela o obedece, e qualquer mudança passa por aqui antes de passar pelo código.
 >
-> Referência renderizada: [`docs/design/proposta/painel.html`](docs/design/proposta/painel.html). A justificativa e o histórico estão em [`docs/design/proposta/README.md`](docs/design/proposta/README.md).
+> Referência viva: as telas do app e a página `/design`. O histórico da proposta está em [`docs/design/proposta/README.md`](docs/design/proposta/README.md).
 
 ## 1. Direção
 
 **Painel de instrumentos de luxo.** A Girax é infraestrutura de receita para o setor automotivo, e quer ser tratada como uma empresa grande. O nome significa *giro*, e o produto mostra dinheiro.
 
+- **Sem gradiente, sem vidro, sem brilho, sem sombra decorativa, sem desfoque.** Só cor sólida e borda de 1 px. Gradiente é o sinal mais óbvio de interface feita por IA, e o fundador o rejeitou de forma explícita. Isto vale para fundos, botões, textos, bordas, ícones e gráficos.
 - **O momento memorável é o hodômetro:** o dinheiro aparece em rodas de dígitos que giram ao carregar, ao lado de um mostrador. É a única animação de show.
 - O resto é quieto e disciplinado: profundidade por camadas e vidro, não por decoração.
 - Evitar os sinais de template: rótulos em caixa alta, mono nos rótulos, textos com ponto do meio, fundo quase preto com um acento só, fileira de cartões iguais.
@@ -18,19 +19,20 @@
 
 | Token | Escuro (padrão) | Claro | Uso |
 |---|---|---|---|
-| `--fundo` | `#0A0B0E` | `#EEF0F2` | Fundo da página |
-| `--superficie` | `#14171C` | `#FFFFFF` | Painéis |
-| `--superficie-2` | `#1B1F25` | `#F5F6F8` | Controles e camadas |
-| `--superficie-3` | `#242932` | `#E9ECEF` | Realce, item ativo |
+| `--fundo` | `#0B0C0F` | `#ECEEF0` | Fundo da página, sempre cor sólida |
+| `--superficie` | `#131519` | `#FFFFFF` | Painéis |
+| `--superficie-2` | `#1A1D22` | `#F4F5F7` | Controles e camadas |
+| `--superficie-3` | `#23272E` | `#E8EBEE` | Realce, item ativo |
 | `--tinta` | `#F5F6F7` | `#0B0D10` | Texto principal |
 | `--tinta-muda` | `#C3CAD2` | `#4A5260` | Texto secundário |
 | `--tinta-fraca` | `#8B94A0` | `#5C6670` | Legendas e dicas |
-| `--linha` | branco 8% | preto 10% | Filete entre blocos |
+| `--linha` | `#262A31` | `#D9DDE1` | Borda de 1 px entre blocos |
+| `--acento` | `#D4AF37` | `#B8932F` | Dourado sólido: botão, marcas, dígitos |
 | `--linha-controle` | `#6B7683` | `#8A929C` | Borda de campo (mínimo 3:1) |
 | `--acento-texto` | `#E3C46A` | `#7A5A0B` | Texto e ícone em dourado |
 | `--sobre-acento` | `#0A0B0D` | `#0A0B0D` | Texto sobre o botão dourado |
 
-O dourado da ação é um degradê de metal: `#F1D27A` a `#C29A33`. O dourado dos números é `#F6E3A1` a `#A8801F`.
+O dourado é sempre **uma cor sólida** (`#D4AF37`), com `#E2C04F` no hover. Texto sobre o botão dourado: preto, 9,7:1.
 
 **O menu lateral e o painel de instrumentos são sempre escuros**, em qualquer tema.
 
@@ -58,9 +60,9 @@ Escuro: texto 16,6:1, prata 10,9:1, `#8B94A0` 5,9:1, dourado 10,6:1, preto sobre
 
 - Ritmo de 8 px. Alvo de toque mínimo de 48 px.
 - **Raios por hierarquia, não um só para tudo:** controles 12 px, painéis 22 px, painel de instrumentos 28 px, placas 6 px.
-- **Vidro líquido** nos chips e controles: borda em degradê de prata (clara no alto e embaixo, transparente no meio), fundo translúcido e brilho interno de 1 px.
-- Sombras só onde algo flutua ou é um painel elevado. Sombra colorida só no botão dourado, no hover.
-- A página tem vida: um halo dourado discreto no canto superior direito e um degradê vertical suave.
+- **Profundidade por camadas de cor sólida**, não por efeito: fundo, painel, controle e realce são quatro tons distintos, separados por borda de 1 px.
+- **Sem sombra, sem vidro e sem desfoque.** Nem mesmo em menu e barra fixa.
+- O fundo da página é uma cor só.
 
 ## 5. Componentes
 
@@ -68,7 +70,7 @@ Referência viva em `/design`. Antes de criar qualquer componente, confira a lis
 
 | Componente | Caminho | Notas |
 |---|---|---|
-| `Botao`, `BotaoLink` | `@/components/ui/button` | Dourado (ação), prata de vidro (secundário), fantasma. 48 px, sentença que diz o resultado, sem seta no fim |
+| `Botao`, `BotaoLink` | `@/components/ui/button` | Dourado sólido (ação), secundário com borda, fantasma. 48 px, sentença que diz o resultado, sem seta no fim |
 | `BotaoDeEnvio` | `@/components/ui/botao-de-envio` | Troca o rótulo enquanto envia |
 | `Cartao` | `@/components/ui/card` | Agrupa **um** bloco. Nunca fileira de cartões iguais |
 | `Selo` | `@/components/ui/badge` | Pílula com ícone e texto |
