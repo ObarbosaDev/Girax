@@ -1,5 +1,6 @@
 import { Icone } from "@/components/ui/icone";
 import { Placa } from "@/components/girax/placa";
+import { ROTULO_DA_CARROCERIA, type Carroceria } from "@/modules/veiculos/carrocerias";
 
 export interface DadosDaFicha {
   placa: string;
@@ -7,6 +8,7 @@ export interface DadosDaFicha {
   modelo: string | null;
   ano: number | null;
   kmAtual: number | null;
+  carroceria?: Carroceria | null;
   clienteNome: string | null;
   clienteTelefone: string | null;
 }
@@ -59,6 +61,10 @@ export function FichaDeVeiculo({ v }: { v: DadosDaFicha }) {
         </div>
 
         <dl className="mt-2 mb-2 text-rotulo">
+          <div className={linha}>
+            <dt className="w-[62px] shrink-0 text-tinta-fraca">Tipo</dt>
+            <dd className="min-w-0 truncate font-semibold text-tinta">{v.carroceria ? ROTULO_DA_CARROCERIA[v.carroceria] : "Não informado"}</dd>
+          </div>
           <div className={linha}>
             <dt className="w-[62px] shrink-0 text-tinta-fraca">Cliente</dt>
             <dd className="min-w-0 truncate font-semibold text-tinta" title={v.clienteNome ?? undefined}>

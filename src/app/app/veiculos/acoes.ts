@@ -8,7 +8,7 @@ import { podeExecutar } from "@/modules/acesso/permissoes";
 import { ErroVeiculo, registrarVeiculo } from "@/modules/veiculos/servico";
 import { validarVeiculo } from "@/modules/veiculos/validacao";
 
-const CAMPOS = ["placa", "marca", "modelo", "ano", "km", "clienteNome", "clienteTelefone"] as const;
+const CAMPOS = ["placa", "marca", "modelo", "ano", "km", "carroceria", "clienteNome", "clienteTelefone"] as const;
 
 /**
  * Registra um veículo na unidade ativa. Refaz o login, o vínculo e a permissão aqui dentro: uma ação

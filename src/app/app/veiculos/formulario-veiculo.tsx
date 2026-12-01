@@ -8,8 +8,10 @@ import { AcoesDoCartao, Cartao, CorpoDoCartao, TituloDoCartao } from "@/componen
 import { Campo } from "@/components/ui/field";
 import { Icone } from "@/components/ui/icone";
 import { Entrada } from "@/components/ui/input";
+import { Selecao } from "@/components/ui/select";
 import { Placa } from "@/components/girax/placa";
 import type { EstadoDoFormulario } from "@/modules/acesso/formularios";
+import { CARROCERIAS, ROTULO_DA_CARROCERIA } from "@/modules/veiculos/carrocerias";
 import { classificarPlaca } from "@/modules/veiculos/placa";
 import { registrarVeiculoAcao } from "./acoes";
 
@@ -83,6 +85,18 @@ export function FormularioVeiculo() {
             </Campo>
             <Campo rotulo="Quilometragem" erro={e?.km}>
               {(p) => <Entrada {...p} name="km" defaultValue={v?.km} inputMode="numeric" placeholder="132.420" />}
+            </Campo>
+            <Campo rotulo="Tipo do veículo" dica="Define o desenho 3D que mostra onde está o problema." erro={e?.carroceria}>
+              {(p) => (
+                <Selecao {...p} name="carroceria" defaultValue={v?.carroceria ?? ""}>
+                  <option value="">Não informado</option>
+                  {CARROCERIAS.map((c) => (
+                    <option key={c} value={c}>
+                      {ROTULO_DA_CARROCERIA[c]}
+                    </option>
+                  ))}
+                </Selecao>
+              )}
             </Campo>
           </div>
 
