@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { FormularioEntrar } from "../formularios";
 import { RedirecionarSeLogado } from "../redirecionar-se-logado";
 
-export const metadata: Metadata = { title: "Entrar · Girax" };
+export const metadata: Metadata = { title: "Entrar | Girax" };
 
 export default function PaginaEntrar() {
   return (

@@ -12,7 +12,7 @@ import { exigirContexto } from "@/lib/sessao";
 import { podeExecutar } from "@/modules/acesso/permissoes";
 import { listarVeiculos, type VeiculoDaLista } from "@/modules/veiculos/servico";
 
-export const metadata: Metadata = { title: "Veículos · Girax" };
+export const metadata: Metadata = { title: "Veículos | Girax" };
 
 const unico = (valor: string | string[] | undefined): string => (Array.isArray(valor) ? (valor[0] ?? "") : (valor ?? ""));
 const descricao = (v: VeiculoDaLista) => [v.marca, v.modelo, v.ano].filter(Boolean).join(" ") || "Sem detalhes";
@@ -36,7 +36,6 @@ export default async function PaginaDeVeiculos({ searchParams }: PageProps<"/app
         acao={
           podeRegistrar ? (
             <BotaoLink href="/app/veiculos/novo">
-              <Icone nome="carro" />
               Registrar veículo
             </BotaoLink>
           ) : null
@@ -57,7 +56,6 @@ export default async function PaginaDeVeiculos({ searchParams }: PageProps<"/app
           <Entrada id="busca" name="q" type="search" defaultValue={busca} placeholder="ABC1D23 ou Maria" autoComplete="off" />
         </div>
         <Botao type="submit" variante="secundario">
-          <Icone nome="busca" />
           Buscar
         </Botao>
         {busca ? (
@@ -81,7 +79,6 @@ export default async function PaginaDeVeiculos({ searchParams }: PageProps<"/app
             acao={
               podeRegistrar ? (
                 <BotaoLink href="/app/veiculos/novo">
-                  <Icone nome="carro" />
                   Registrar o primeiro veículo
                 </BotaoLink>
               ) : null
@@ -91,7 +88,7 @@ export default async function PaginaDeVeiculos({ searchParams }: PageProps<"/app
       ) : (
         <section
           aria-label="Lista de veículos"
-          className="rounded-lg border border-linha bg-superficie p-3 md:p-4"
+          className="painel p-3 md:p-4"
         >
           <p className="mb-1 text-rotulo font-semibold text-tinta-muda">
             {veiculos.length} {veiculos.length === 1 ? "veículo" : "veículos"}

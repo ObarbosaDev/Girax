@@ -61,7 +61,7 @@ export function Conferencia({
               <li key={linha.linha} className="border-b border-linha py-1">
                 <span className="rotulo mr-2 text-tinta">Linha {linha.linha}</span>
                 <span className="rotulo text-ruim">
-                  {linha.motivos.map((m) => ROTULO_DO_MOTIVO[m]).join(" · ")}
+                  {linha.motivos.map((m) => ROTULO_DO_MOTIVO[m]).join(", ")}
                 </span>
                 <p className="truncate text-tinta-fraca" title={linha.original.join(" ; ")}>
                   {linha.original.join(" ; ")}

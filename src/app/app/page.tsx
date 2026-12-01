@@ -8,7 +8,7 @@ import { exigirContexto } from "@/lib/sessao";
 import { podeExecutar } from "@/modules/acesso/permissoes";
 import { contarDaUnidade } from "@/modules/veiculos/servico";
 
-export const metadata: Metadata = { title: "Painel · Girax" };
+export const metadata: Metadata = { title: "Painel | Girax" };
 
 /** Um passo do caminho até o primeiro dinheiro detectado. */
 function Passo({
@@ -26,9 +26,7 @@ function Passo({
 }) {
   return (
     <li className="grid grid-cols-[auto_1fr_auto] items-center gap-2 rounded-md border-t border-linha px-1 py-2 first:border-t-0">
-      <span className="grid size-6 place-items-center rounded-md border border-linha bg-superficie-2 text-acento-texto">
-        <Icone nome={feito ? "check" : icone} className="size-[26px]" />
-      </span>
+      <Icone nome={feito ? "check" : icone} className="size-[26px] text-acento-texto" />
       <div className="min-w-0">
         <p className="font-semibold text-tinta">{titulo}</p>
         <p className="text-rotulo text-tinta-fraca">{texto}</p>
@@ -53,12 +51,10 @@ export default async function PaginaDoPainel() {
         acao={
           <div className="flex flex-wrap gap-1">
             <BotaoLink href="/diagnostico" variante="secundario">
-              <Icone nome="arquivo" />
               Importar CSV
             </BotaoLink>
             {podeRegistrar ? (
               <BotaoLink href="/app/veiculos/novo">
-                <Icone nome="carro" />
                 Registrar veículo
               </BotaoLink>
             ) : null}
@@ -80,22 +76,18 @@ export default async function PaginaDoPainel() {
           <Hodometro valor={totais.veiculos} tipo="inteiro" preencher={4} max={112} className="my-2" />
           <div className="flex flex-wrap gap-3">
             <div className="flex items-center gap-1">
-              <span className="vidro grid size-[36px] place-items-center rounded-sm text-acento-texto">
-                <Icone nome="usuario" />
-              </span>
+              <Icone nome="usuario" className="text-acento-texto" />
               <div>
-                <b className="numeral block text-[17px] leading-5 font-semibold text-tinta">
+                <b className="numeral block text-[17px] leading-[20px] font-semibold text-tinta">
                   {totais.clientes.toLocaleString("pt-BR")}
                 </b>
                 <span className="text-rotulo text-tinta-fraca">clientes cadastrados</span>
               </div>
             </div>
             <div className="flex items-center gap-1">
-              <span className="vidro grid size-[36px] place-items-center rounded-sm text-acento-texto">
-                <Icone nome="whatsapp" />
-              </span>
+              <Icone nome="whatsapp" className="text-acento-texto" />
               <div>
-                <b className="numeral block text-[17px] leading-5 font-semibold text-tinta">
+                <b className="numeral block text-[17px] leading-[20px] font-semibold text-tinta">
                   {totais.veiculosComCliente.toLocaleString("pt-BR")}
                 </b>
                 <span className="text-rotulo text-tinta-fraca">veículos com cliente para chamar</span>
@@ -106,9 +98,8 @@ export default async function PaginaDoPainel() {
         <Mostrador pontosBase={comCliente} rotulo="Veículos com cliente" />
       </section>
 
-      <section className="rounded-lg border border-linha bg-superficie p-3 md:p-4" aria-labelledby="caminho">
-        <h2 id="caminho" className="flex items-center gap-1 text-[18px] leading-6 font-semibold">
-          <Icone nome="moedas" className="text-acento-texto" />
+      <section className="painel p-3 md:p-4" aria-labelledby="caminho">
+        <h2 id="caminho" className="flex items-center gap-1 font-display text-[28px] leading-[28px] font-extrabold">
           O caminho até o primeiro dinheiro detectado
         </h2>
         <p className="mt-[2px] mb-2 text-tinta-fraca">Três passos, e o relatório mostra, em reais, o que está parado.</p>

@@ -40,7 +40,6 @@ export function FormularioEntrar() {
           {(p) => <Entrada {...p} name="senha" type="password" autoComplete="current-password" required />}
         </Campo>
         <BotaoDeEnvio textoEnviando="Entrando…" className="w-full">
-          <Icone nome="painel" />
           Entrar no painel
         </BotaoDeEnvio>
       </form>
@@ -76,7 +75,6 @@ export function FormularioCadastrar() {
           {(p) => <Entrada {...p} name="senha" type="password" autoComplete="new-password" required />}
         </Campo>
         <BotaoDeEnvio textoEnviando="Criando…" className="w-full">
-          <Icone nome="check" />
           Criar minha conta
         </BotaoDeEnvio>
       </form>
@@ -110,7 +108,6 @@ export function FormularioComecar() {
           {(p) => <Entrada {...p} name="unidade" defaultValue={estado.valores?.unidade} required />}
         </Campo>
         <BotaoDeEnvio textoEnviando="Abrindo…" className="w-full">
-          <Icone nome="painel" />
           Abrir o painel da unidade
         </BotaoDeEnvio>
       </form>

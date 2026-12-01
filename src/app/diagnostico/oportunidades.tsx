@@ -44,11 +44,8 @@ function Valor({ oportunidade }: { oportunidade: Oportunidade }) {
 /** O ícone da peça do serviço (DESIGN.md, seção 6). Sem coluna de serviço no arquivo, mostra o carro. */
 function Peca({ oportunidade }: { oportunidade: Oportunidade }) {
   return (
-    <span
-      className="grid size-6 shrink-0 place-items-center rounded-md border border-linha bg-superficie-2 text-acento-texto"
-      title={oportunidade.servico}
-    >
-      <Icone nome={iconeDoServico(oportunidade.servico)} className="size-[26px]" />
+    <span className="shrink-0 text-acento-texto" title={oportunidade.servico}>
+      <Icone nome={iconeDoServico(oportunidade.servico)} className="size-[28px]" />
     </span>
   );
 }
@@ -92,7 +89,7 @@ export function Oportunidades({ itens }: { itens: readonly Oportunidade[] }) {
               <Motivo oportunidade={o} />
             </div>
             <div className="text-right">
-              <p className="text-[17px] leading-6 font-semibold">
+              <p className="text-[17px] leading-[24px] font-semibold">
                 <Valor oportunidade={o} />
               </p>
               <p className="text-rotulo text-tinta-fraca">{idade(o.idadeEmDias)}</p>

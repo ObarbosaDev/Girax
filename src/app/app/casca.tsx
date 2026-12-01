@@ -42,7 +42,6 @@ export async function CascaDoApp({ children }: { children: ReactNode }) {
   const botaoSair = (
     <form action={sair}>
       <Botao type="submit" variante="texto" tamanho="pequeno" aria-label="Sair">
-        <Icone nome="sair" className="size-[18px]" />
         Sair
       </Botao>
     </form>
@@ -74,7 +73,7 @@ export async function CascaDoApp({ children }: { children: ReactNode }) {
         </div>
 
         <div className="flex items-center gap-1 border-t border-linha pt-2">
-          <span className="fundo-ouro grid size-5 shrink-0 place-items-center rounded-full font-bold text-sobre-acento">
+          <span className="fundo-ouro tecla grid size-5 shrink-0 place-items-center font-bold text-sobre-acento [--chanfro:8px]">
             {iniciais(usuario.nome)}
           </span>
           <div className="min-w-0 flex-1">

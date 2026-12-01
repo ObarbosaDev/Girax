@@ -6,7 +6,7 @@ import { exigirContexto } from "@/lib/sessao";
 import { podeExecutar } from "@/modules/acesso/permissoes";
 import { FormularioVeiculo } from "../formulario-veiculo";
 
-export const metadata: Metadata = { title: "Registrar veículo · Girax" };
+export const metadata: Metadata = { title: "Registrar veículo | Girax" };
 
 export default async function PaginaNovoVeiculo() {
   const { unidade } = await exigirContexto();

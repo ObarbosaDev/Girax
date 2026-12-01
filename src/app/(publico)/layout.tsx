@@ -34,9 +34,7 @@ export default function LayoutPublico({ children }: { children: ReactNode }) {
           <ul className="mt-3 flex max-w-[52ch] flex-col gap-1">
             {PROVAS.map((p) => (
               <li key={p.icone} className="flex items-center gap-1 text-tinta-muda">
-                <span className="vidro grid size-5 shrink-0 place-items-center rounded-sm text-acento-texto">
-                  <Icone nome={p.icone} />
-                </span>
+                <Icone nome={p.icone} className="shrink-0 text-acento-texto" />
                 {p.texto}
               </li>
             ))}

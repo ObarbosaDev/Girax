@@ -47,7 +47,7 @@ export function FormularioVeiculo() {
           ) : null}
 
           {/* A placa aparece desenhada pelo tipo enquanto se digita */}
-          <div className="rounded-md border border-linha bg-superficie-2 px-2 py-3" aria-live="polite">
+          <div className="chanfro bg-superficie-2 px-2 py-3 [--chanfro:16px]" aria-live="polite">
             <Placa valor={placa} tamanho="lg" />
             <p className="mt-2 text-rotulo text-tinta-fraca">{legendaDaPlaca(placa)}</p>
           </div>
@@ -118,7 +118,6 @@ export function FormularioVeiculo() {
 
         <AcoesDoCartao>
           <BotaoDeEnvio textoEnviando="Registrando…">
-            <Icone nome="check" />
             Registrar veículo
           </BotaoDeEnvio>
           <BotaoLink href="/app/veiculos" variante="texto">

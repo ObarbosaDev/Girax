@@ -19,11 +19,9 @@ const plural = (n: number, singular: string, pluralForma: string) => (n === 1 ? 
 function Fato({ icone, legenda, children }: { icone: NomeDeIcone; legenda: string; children: ReactNode }) {
   return (
     <div className="flex items-center gap-1">
-      <span className="vidro grid size-[36px] shrink-0 place-items-center rounded-sm text-acento-texto">
-        <Icone nome={icone} />
-      </span>
+      <Icone nome={icone} className="shrink-0 text-acento-texto" />
       <div>
-        <b className="numeral block text-[17px] leading-5 font-semibold text-tinta">{children}</b>
+        <b className="numeral block text-[17px] leading-[20px] font-semibold text-tinta">{children}</b>
         <span className="text-rotulo text-tinta-fraca">{legenda}</span>
       </div>
     </div>
@@ -74,7 +72,7 @@ export function Relatorio({
   return (
     <div className="flex flex-col gap-4">
       <header className="flex flex-wrap items-center gap-2">
-        <h1 className="text-[24px] leading-8 font-semibold">Diagnóstico{exemplo ? "" : `: ${nomeDoArquivo}`}</h1>
+        <h1 className="text-[24px] leading-[32px] font-semibold">Diagnóstico{exemplo ? "" : `: ${nomeDoArquivo}`}</h1>
         {exemplo ? (
           <Selo tom="detectado">
             <Icone nome="escudo" />
@@ -112,10 +110,7 @@ export function Relatorio({
               <p className="flex flex-wrap items-center gap-1 text-tinta-muda">
                 <Icone nome="cofre" className="text-acento-texto" />
                 Dinheiro detectado
-                <span className="vidro inline-flex items-center gap-[6px] rounded-full px-1 text-rotulo text-tinta">
-                  <Icone nome="moedas" className="size-[14px]" />
-                  {r.oportunidades.length} {plural(r.oportunidades.length, "oportunidade", "oportunidades")}
-                </span>
+                <span className="text-tinta">em {r.oportunidades.length} {plural(r.oportunidades.length, "oportunidade", "oportunidades")}</span>
               </p>
               <Hodometro valor={r.detectadoTotal} className="my-2" />
               <div className="flex flex-wrap gap-3">
@@ -138,9 +133,8 @@ export function Relatorio({
           </section>
 
           <div className="grid gap-4 lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)]">
-            <section className="rounded-lg border border-linha bg-superficie p-3 md:p-4" aria-labelledby="t-op">
-              <h2 id="t-op" className="flex items-center gap-1 text-[18px] leading-6 font-semibold">
-                <Icone nome="whatsapp" className="text-acento-texto" />
+            <section className="painel p-3 md:p-4" aria-labelledby="t-op">
+              <h2 id="t-op" className="flex items-center gap-1 font-display text-[28px] leading-[28px] font-extrabold">
                 Oportunidades
               </h2>
               <p className="mb-2 text-tinta-fraca">Do maior valor para o menor.</p>
@@ -148,10 +142,9 @@ export function Relatorio({
             </section>
 
             <div className="flex flex-col gap-4">
-              <section className="rounded-lg border border-linha bg-superficie p-3 md:p-4" aria-labelledby="t-de-onde">
-                <h2 id="t-de-onde" className="flex items-center gap-1 text-[18px] leading-6 font-semibold">
-                  <Icone nome="alta" className="text-acento-texto" />
-                  De onde vem
+              <section className="painel p-3 md:p-4" aria-labelledby="t-de-onde">
+                <h2 id="t-de-onde" className="flex items-center gap-1 font-display text-[28px] leading-[28px] font-extrabold">
+                De onde vem
                 </h2>
                 <div className="mt-1">
                   <Item
@@ -171,10 +164,9 @@ export function Relatorio({
                 </div>
               </section>
 
-              <section className="rounded-lg border border-linha bg-superficie p-3 md:p-4" aria-labelledby="t-periodo">
-                <h2 id="t-periodo" className="flex items-center gap-1 text-[18px] leading-6 font-semibold">
-                  <Icone nome="recibo" className="text-acento-texto" />
-                  No período
+              <section className="painel p-3 md:p-4" aria-labelledby="t-periodo">
+                <h2 id="t-periodo" className="flex items-center gap-1 font-display text-[28px] leading-[28px] font-extrabold">
+                No período
                 </h2>
                 <div className="mt-1">
                   <Item
@@ -198,10 +190,9 @@ export function Relatorio({
         </>
       )}
 
-      <section className="rounded-lg border border-linha bg-superficie p-3 md:p-4" aria-labelledby="t-conf">
-        <h2 id="t-conf" className="flex items-center gap-1 text-[18px] leading-6 font-semibold">
-          <Icone nome="arquivo" className="text-acento-texto" />
-          Conferência da leitura
+      <section className="painel p-3 md:p-4" aria-labelledby="t-conf">
+        <h2 id="t-conf" className="flex items-center gap-1 font-display text-[28px] leading-[28px] font-extrabold">
+                Conferência da leitura
         </h2>
         <div className="mt-2">
           <Conferencia
@@ -215,7 +206,6 @@ export function Relatorio({
 
       <footer className="flex flex-wrap items-center gap-2 print:hidden">
         <Botao variante="secundario" onClick={aoAnalisarOutro}>
-          <Icone nome="arquivo" />
           Analisar outro arquivo
         </Botao>
         <Botao variante="texto" onClick={() => window.print()}>

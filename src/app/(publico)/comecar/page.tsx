@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { exigirUsuario } from "@/lib/sessao";
 import { FormularioComecar } from "../formularios";
 
-export const metadata: Metadata = { title: "Sua oficina · Girax" };
+export const metadata: Metadata = { title: "Sua oficina | Girax" };
 
 /** Só quem está logado chega aqui. A sessão é lida atrás de <Suspense>, como exige o Cache Components. */
 async function ExigirLogin() {

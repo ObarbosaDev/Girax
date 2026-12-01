@@ -24,7 +24,7 @@ export function CabecalhoDaPagina({
     <header className="flex flex-wrap items-center justify-between gap-3">
       <div className="min-w-0">
         <p className="text-rotulo font-medium text-tinta-fraca">{rotulo}</p>
-        <h1 className="truncate text-[24px] leading-8 font-semibold text-tinta" title={titulo}>
+        <h1 className="truncate font-display text-[44px] leading-[44px] font-extrabold text-tinta" title={titulo}>
           {titulo}
         </h1>
       </div>

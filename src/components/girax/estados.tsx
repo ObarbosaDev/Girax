@@ -17,10 +17,8 @@ export function EstadoVazio({
 }) {
   return (
     <section className="flex max-w-[56ch] flex-col items-start gap-2">
-      <span className="vidro grid size-8 place-items-center rounded-md border border-linha bg-superficie-2 text-acento-texto">
-        <Icone nome={icone} className="size-[28px]" />
-      </span>
-      <h2 className="text-[18px] leading-6 font-semibold text-tinta">{titulo}</h2>
+      <Icone nome={icone} className="size-[32px] text-acento-texto" />
+      <h2 className="font-display text-[28px] leading-[28px] font-extrabold text-tinta">{titulo}</h2>
       <p className="text-tinta-muda">{descricao}</p>
       {acao ? <div className="mt-1 flex flex-wrap gap-2">{acao}</div> : null}
     </section>
