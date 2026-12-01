@@ -1,8 +1,10 @@
+import Link from "next/link";
 import { Icone } from "@/components/ui/icone";
 import { Placa } from "@/components/girax/placa";
 import { ROTULO_DA_CARROCERIA, type Carroceria } from "@/modules/veiculos/carrocerias";
 
 export interface DadosDaFicha {
+  id?: string;
   placa: string;
   marca: string | null;
   modelo: string | null;
@@ -80,7 +82,12 @@ export function FichaDeVeiculo({ v }: { v: DadosDaFicha }) {
 
       <div className="flex items-center gap-1 border-t-[3px] border-dashed border-linha-controle px-2 py-[10px] text-rotulo font-semibold text-tinta-muda">
         <Icone nome={v.clienteNome ? "check" : "alerta"} className="size-[18px] text-acento-texto" />
-        {v.clienteNome ? "Pronto para orçamento e lembrete" : "Ligue a um cliente para poder chamar"}
+        <span className="min-w-0 flex-1">{v.clienteNome ? "Pronto para orçamento e lembrete" : "Ligue a um cliente para poder chamar"}</span>
+        {v.id ? (
+          <Link href={`/app/veiculos/${v.id}`} className="shrink-0 font-semibold text-tinta underline decoration-acento decoration-[3px] underline-offset-4 hover:text-acento-texto">
+            Ver em 3D
+          </Link>
+        ) : null}
       </div>
     </article>
   );
