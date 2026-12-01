@@ -1,5 +1,6 @@
 import { useId, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
+import { Icone } from "./icone";
 
 interface PropriedadesDoControle {
   id: string;
@@ -33,9 +34,9 @@ export function Campo({
 
   return (
     <div className={cn("flex flex-col gap-1", className)}>
-      <label htmlFor={id} className="rotulo text-tinta">
+      <label htmlFor={id} className="text-rotulo font-semibold text-tinta">
         {rotulo}
-        {obrigatorio ? <span className="text-acento-texto"> · obrigatório</span> : null}
+        {obrigatorio ? <span className="font-normal text-acento-texto"> (obrigatório)</span> : null}
       </label>
       {children({
         id,
@@ -43,12 +44,13 @@ export function Campo({
         ...(erro ? { "aria-invalid": true as const } : {}),
       })}
       {dica ? (
-        <p id={idDaDica} className="text-tinta-muda">
+        <p id={idDaDica} className="text-rotulo font-normal text-tinta-fraca">
           {dica}
         </p>
       ) : null}
       {erro ? (
-        <p id={idDoErro} className="rotulo text-ruim">
+        <p id={idDoErro} className="flex items-center gap-1 text-rotulo font-medium text-tinta">
+          <Icone nome="alerta" className="size-[16px] text-acento-texto" />
           {erro}
         </p>
       ) : null}
