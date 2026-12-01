@@ -1,0 +1,60 @@
+import { cn } from "@/lib/utils";
+
+/**
+ * Família "bloco": o símbolo é um bloco sólido com o canto inferior direito cortado (a tecla do painel), um G de
+ * traço grosso de pontas redondas e UM ponto dourado no canto superior, como o selo de um mostrador. Cor chapada,
+ * sem degradê. O nome vai em minúsculas, desenhado com o mesmo traço do G.
+ */
+export type TomDoBloco = "grafite" | "ouro" | "prata";
+
+const TONS: Record<TomDoBloco, { bloco: string; g: string; ponto: string }> = {
+  grafite: { bloco: "#14171c", g: "#ffffff", ponto: "#d4af37" },
+  ouro: { bloco: "#d4af37", g: "#0b0c0f", ponto: "#ffffff" },
+  prata: { bloco: "#d9dde1", g: "#0b0c0f", ponto: "#b8932f" },
+};
+
+export function SimboloBloco({ tom = "grafite", className }: { tom?: TomDoBloco; className?: string }) {
+  const t = TONS[tom];
+  return (
+    <svg viewBox="0 0 120 120" aria-hidden="true" className={cn("size-full", className)}>
+      <path d="M0 0 H120 V94 L94 120 H0 Z" fill={t.bloco} />
+      <path d="M79.4 43 A28 28 0 1 0 86 61 L62 61" fill="none" stroke={t.g} strokeWidth="11" strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx="96" cy="26" r="8" fill={t.ponto} />
+    </svg>
+  );
+}
+
+/**
+ * "girax" em minúsculas, de linhas de centro com traço de 11 e pontas redondas, o mesmo traço do G do símbolo.
+ * O pingo do i é o ponto dourado. Largura 236, altura 108.
+ */
+export function PalavraMinuscula({ className, titulo, corDoPingo = "#d4af37" }: { className?: string; titulo?: string; corDoPingo?: string }) {
+  return (
+    <svg
+      viewBox="0 -4 236 108"
+      role={titulo ? "img" : undefined}
+      aria-label={titulo}
+      aria-hidden={titulo ? undefined : true}
+      className={cn("h-auto", className)}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="11"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      {/* g */}
+      <circle cx="24" cy="50" r="19" />
+      <path d="M43 31 V76 Q43 94 24 94 Q12 94 6 86" />
+      {/* i */}
+      <path d="M68 31 V69" />
+      <circle cx="68" cy="9" r="7.5" fill={corDoPingo} stroke="none" />
+      {/* r */}
+      <path d="M92 31 V69 M92 50 Q92 31 112 31" />
+      {/* a */}
+      <circle cx="152" cy="50" r="19" />
+      <path d="M171 31 V69" />
+      {/* x */}
+      <path d="M192 31 L228 69 M228 31 L192 69" />
+    </svg>
+  );
+}
