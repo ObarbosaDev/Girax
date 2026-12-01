@@ -1,40 +1,33 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { Capa, tomDaPosicao } from "@/components/girax/capa";
 import { Dinheiro } from "@/components/girax/dinheiro";
-import { Placa } from "@/components/girax/placa";
-import { Minigrafico } from "@/components/graficos/minigrafico";
-import { valorDoIndicador, variacaoComSinal } from "@/components/graficos/formato";
 import { Icone, type NomeDeIcone } from "@/components/ui/icone";
-import type { Oportunidade } from "@/modules/diagnostico/analisar";
 import { iconeDoServico } from "@/modules/veiculos/icone-do-servico";
-import {
-  variacaoEmPontosBase,
-  type Indicador,
-  type Movimentacao,
-  type TipoDeMovimentacao,
-} from "@/modules/painel/desempenho";
+import type { Movimentacao, TipoDeMovimentacao } from "@/modules/painel/desempenho";
 
-/** Título de uma seção, com o rótulo à esquerda e um atalho opcional à direita. */
+/** Título de uma seção: número da seção em dourado, título à esquerda e um atalho opcional à direita. */
 export function Secao({
   titulo,
   atalho,
   children,
   id,
+  numero,
 }: {
   titulo: string;
   atalho?: { href: string; texto: string };
   children: ReactNode;
   id: string;
+  numero: string;
 }) {
   return (
     <section aria-labelledby={id} className="flex flex-col gap-2">
-      <div className="flex items-end justify-between gap-2">
-        <h2 id={id} className="font-display text-[34px] leading-[36px] font-extrabold text-tinta">
+      <div className="flex items-end justify-between gap-2 border-b-[3px] border-tinta pb-1">
+        <h2 id={id} className="flex items-baseline gap-2 font-display text-[36px] leading-[36px] font-extrabold text-tinta">
+          <span className="text-acento-texto">{numero}</span>
           {titulo}
         </h2>
         {atalho ? (
-          <Link href={atalho.href} className="shrink-0 font-semibold text-acento-texto underline underline-offset-4 hover:text-tinta">
+          <Link href={atalho.href} className="shrink-0 font-semibold text-tinta underline decoration-acento decoration-[3px] underline-offset-4 hover:text-acento-texto">
             {atalho.texto}
           </Link>
         ) : null}
@@ -49,93 +42,55 @@ export function Prateleira({ rotulo, children }: { rotulo: string; children: Rea
   return (
     <ul
       aria-label={rotulo}
-      className="-mx-2 flex snap-x snap-mandatory gap-2 overflow-x-auto px-2 pb-2 md:-mx-4 md:px-4 lg:mx-0 lg:px-0"
+      className="-mx-2 flex snap-x snap-mandatory items-start gap-3 overflow-x-auto px-2 pt-1 pb-3 md:-mx-4 md:px-4 lg:mx-0 lg:px-0"
     >
       {children}
     </ul>
   );
 }
 
-/** Cartão de oportunidade: capa com o ícone do serviço e a placa, e embaixo quem chamar e quanto vale. */
-export function CartaoDeOportunidade({ o, posicao }: { o: Oportunidade; posicao: number }) {
+/** Barra em blocos: 24 quadrados, os primeiros em dourado. Parece o marcador de um painel, não uma barra de progresso. */
+function BarraEmBlocos({ proporcao }: { proporcao: number }) {
+  const cheios = Math.max(1, Math.round(proporcao * 24));
   return (
-    <li className="w-[236px] shrink-0 snap-start">
-      <Link
-        href="/app/oportunidades"
-        className="painel group block bg-superficie transition-transform hover:-translate-y-[2px] focus-visible:outline-offset-4"
-      >
-        <Capa icone={iconeDoServico(o.servico)} tom={tomDaPosicao(posicao)} className="min-h-[132px]">
-          <Placa valor={o.placa} tamanho="sm" />
-        </Capa>
-        <div className="p-2">
-          <p className="truncate font-semibold text-tinta" title={o.cliente}>
-            {o.cliente ?? "Cliente sem nome"}
-          </p>
-          <p className="truncate text-rotulo font-normal text-tinta-fraca">{o.servico ?? "Serviço não informado"}</p>
-          <p className="numeral mt-1 font-display text-[30px] leading-[32px] font-extrabold text-tinta">
-            {o.estimativa ? <span className="text-tinta-fraca">≈ </span> : null}
-            <Dinheiro centavos={o.valor} />
-          </p>
-          <p className="mt-[2px] flex items-center gap-1 text-rotulo font-normal text-tinta-fraca">
-            <Icone nome={o.temContato ? "whatsapp" : "alerta"} className="size-[14px]" />
-            {o.temContato ? `Há ${o.idadeEmDias} dias, pronto para chamar` : "Sem telefone cadastrado"}
-          </p>
-        </div>
-      </Link>
-    </li>
-  );
-}
-
-/** Indicador do mês: valor grande, variação com sinal e seta, e a linha dos últimos 14 dias. */
-export function CartaoDeIndicador({ i }: { i: Indicador }) {
-  const variacao = variacaoEmPontosBase(i.valor, i.anterior);
-  const subiu = (variacao ?? 0) >= 0;
-  return (
-    <div className="painel flex flex-col gap-1 bg-superficie p-2 [--chanfro:14px]">
-      <p className="text-rotulo text-tinta-fraca">{i.rotulo}</p>
-      <p className="numeral font-display text-[32px] leading-[34px] font-extrabold text-tinta">{valorDoIndicador(i.valor, i.formato)}</p>
-      <p className="flex items-center gap-1 text-rotulo font-semibold text-tinta-muda">
-        <Icone nome={subiu ? "alta" : "baixo"} className="size-[16px] text-acento-texto" />
-        {variacaoComSinal(variacao)}
-        <span className="font-normal text-tinta-fraca">no mês</span>
-      </p>
-      <Minigrafico valores={i.serie} />
+    <div className="flex gap-[3px]" aria-hidden="true">
+      {Array.from({ length: 24 }, (_, i) => (
+        <span key={i} className={`h-[14px] flex-1 ${i < cheios ? "bg-acento" : "bg-superficie-3"}`} />
+      ))}
     </div>
   );
 }
 
-const ETAPA_ICONE: Record<string, NomeDeIcone> = {
-  Aguardando: "relogio",
-  "Em execução": "engrenagem",
-  "Aguardando peça": "filtro",
-  Pronto: "check",
-};
-
-/** Cartão de etapa do pátio: o número da fila em destaque sobre uma capa. */
-export function CartaoDeEtapa({ etapa, quantidade, posicao }: { etapa: string; quantidade: number; posicao: number }) {
+/** Linha de ranking: posição em número grande, o serviço com o ícone da peça, a barra em blocos e o valor. */
+export function LinhaDeServico({
+  servico,
+  valor,
+  maximo,
+  posicao,
+  participacao,
+}: {
+  servico: string;
+  valor: number;
+  maximo: number;
+  posicao: number;
+  participacao: string;
+}) {
   return (
-    <div className="painel bg-superficie">
-      <Capa icone={ETAPA_ICONE[etapa] ?? "carro"} tom={tomDaPosicao(posicao + 2)} className="min-h-[104px]">
-        <span className="numeral font-display text-[64px] leading-[56px] font-extrabold">{quantidade}</span>
-      </Capa>
-      <p className="p-2 font-semibold text-tinta">{etapa}</p>
-    </div>
-  );
-}
-
-/** Barra de serviço: miniatura com o ícone, o nome, a barra proporcional ao maior e o valor. */
-export function LinhaDeServico({ servico, valor, maximo, posicao }: { servico: string; valor: number; maximo: number; posicao: number }) {
-  const largura = maximo === 0 ? 0 : Math.max(4, Math.round((valor / maximo) * 100));
-  return (
-    <li className="grid grid-cols-[48px_1fr_auto] items-center gap-2">
-      <Capa icone={iconeDoServico(servico)} tom={tomDaPosicao(posicao)} miniatura className="min-h-0 size-[48px] p-0" />
+    <li className="grid grid-cols-[48px_1fr_auto] items-center gap-2 border-b border-dotted border-linha-controle pb-2 last:border-b-0 last:pb-0">
+      <span className="numeral font-display text-[44px] leading-[44px] font-extrabold text-tinta">{String(posicao + 1).padStart(2, "0")}</span>
       <div className="min-w-0">
-        <p className="truncate font-semibold text-tinta">{servico}</p>
-        <div className="mt-[6px] h-[8px] bg-superficie-3">
-          <div className="h-full bg-acento" style={{ width: `${largura}%` }} />
+        <p className="flex items-center gap-1 font-semibold text-tinta">
+          <Icone nome={iconeDoServico(servico)} className="size-[20px] shrink-0 text-acento-texto" />
+          <span className="truncate">{servico}</span>
+        </p>
+        <div className="mt-1">
+          <BarraEmBlocos proporcao={maximo === 0 ? 0 : valor / maximo} />
         </div>
       </div>
-      <Dinheiro centavos={valor} className="font-semibold text-tinta" />
+      <div className="text-right">
+        <Dinheiro centavos={valor} className="block font-display text-[24px] leading-[24px] font-extrabold text-tinta" />
+        <span className="text-rotulo font-normal text-tinta-fraca">{participacao} do mês</span>
+      </div>
     </li>
   );
 }
@@ -147,21 +102,24 @@ const MOVIMENTO: Record<TipoDeMovimentacao, { icone: NomeDeIcone; texto: string 
   pronto: { icone: "chave", texto: "Pronto para entrega" },
 };
 
-/** Linha do feed de movimentações. */
-export function LinhaDeMovimento({ m }: { m: Movimentacao }) {
+/** Linha da fita de movimento: hora na calha, marca da linha do tempo, descrição e valor. */
+export function LinhaDeMovimento({ m, ultima }: { m: Movimentacao; ultima: boolean }) {
   const tipo = MOVIMENTO[m.tipo];
   return (
-    <li className="grid grid-cols-[48px_1fr_auto] items-center gap-2 py-[10px]">
-      <span className="grid size-[48px] place-items-center bg-superficie-3 text-acento-texto">
-        <Icone nome={tipo.icone} className="size-[24px]" />
+    <li className="grid grid-cols-[64px_20px_1fr_auto] items-start gap-2">
+      <span className="numeral pt-[2px] text-right font-display text-[22px] leading-[24px] font-extrabold text-tinta">{m.hora}</span>
+      <span className="relative flex justify-center self-stretch">
+        <span className={`absolute top-0 w-[3px] bg-tinta ${ultima ? "h-[24px]" : "h-full"}`} aria-hidden="true" />
+        <span className="relative mt-[6px] size-[14px] bg-acento" aria-hidden="true" />
       </span>
-      <div className="min-w-0">
+      <div className="min-w-0 pb-2">
         <p className="truncate font-semibold text-tinta">{m.descricao}</p>
-        <p className="truncate text-rotulo font-normal text-tinta-fraca">
-          {tipo.texto}, {m.placa}, {m.hora}
+        <p className="flex items-center gap-1 truncate text-rotulo font-normal text-tinta-fraca">
+          <Icone nome={tipo.icone} className="size-[14px] shrink-0 text-acento-texto" />
+          {tipo.texto}, {m.placa}
         </p>
       </div>
-      {m.valor === undefined ? null : <Dinheiro centavos={m.valor} className="font-semibold text-tinta" />}
+      {m.valor === undefined ? <span /> : <Dinheiro centavos={m.valor} className="font-display text-[22px] leading-[24px] font-extrabold text-tinta" />}
     </li>
   );
 }
