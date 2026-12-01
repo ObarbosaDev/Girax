@@ -1,27 +1,44 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
 import { Aviso } from "@/components/ui/alert";
 import { BotaoDeEnvio } from "@/components/ui/botao-de-envio";
 import { BotaoLink } from "@/components/ui/button";
 import { AcoesDoCartao, Cartao, CorpoDoCartao, TituloDoCartao } from "@/components/ui/card";
 import { Campo } from "@/components/ui/field";
+import { Icone } from "@/components/ui/icone";
 import { Entrada } from "@/components/ui/input";
+import { Placa } from "@/components/girax/placa";
 import type { EstadoDoFormulario } from "@/modules/acesso/formularios";
+import { classificarPlaca } from "@/modules/veiculos/placa";
 import { registrarVeiculoAcao } from "./acoes";
 
 const ESTADO_INICIAL: EstadoDoFormulario = {};
+
+/** O que dizer sobre a placa conforme ela é digitada. O quinto caractere decide o tipo. */
+function legendaDaPlaca(valor: string): string {
+  const { texto, tipo, valida } = classificarPlaca(valor);
+  if (!texto) return "Digite a placa e o desenho aparece.";
+  if (!tipo) return "Continue digitando. O padrão se decide no quinto caractere.";
+  const nome = tipo === "mercosul" ? "Placa Mercosul" : "Placa prata, do padrão antigo";
+  if (valida) return `${nome}.`;
+  return texto.length < 7 ? `${nome}. Faltam caracteres.` : `${nome}. Há caracteres fora do lugar.`;
+}
 
 /** Formulário de registro de veículo, pensado para o celular: um campo por linha, alvos de 48 px. */
 export function FormularioVeiculo() {
   const [estado, acao] = useActionState(registrarVeiculoAcao, ESTADO_INICIAL);
   const v = estado.valores;
   const e = estado.erros;
+  const [placa, setPlaca] = useState(v?.placa ?? "");
 
   return (
     <form action={acao} noValidate>
       <Cartao destaque>
-        <TituloDoCartao>Dados do veículo</TituloDoCartao>
+        <TituloDoCartao>
+          <Icone nome="carro" className="text-acento-texto" />
+          Dados do veículo
+        </TituloDoCartao>
         <CorpoDoCartao className="flex flex-col gap-3">
           {estado.mensagem ? (
             <Aviso tom="erro" titulo="Não foi possível registrar">
@@ -29,12 +46,19 @@ export function FormularioVeiculo() {
             </Aviso>
           ) : null}
 
+          {/* A placa aparece desenhada pelo tipo enquanto se digita */}
+          <div className="rounded-md border border-linha bg-superficie-2 px-2 py-3" aria-live="polite">
+            <Placa valor={placa} tamanho="lg" />
+            <p className="mt-2 text-rotulo text-tinta-fraca">{legendaDaPlaca(placa)}</p>
+          </div>
+
           <Campo rotulo="Placa" obrigatorio dica="Sete caracteres, com ou sem hífen." erro={e?.placa}>
             {(p) => (
               <Entrada
                 {...p}
                 name="placa"
-                defaultValue={v?.placa}
+                value={placa}
+                onChange={(evento) => setPlaca(evento.target.value)}
                 placeholder="ABC1D23"
                 autoCapitalize="characters"
                 autoComplete="off"
@@ -63,8 +87,11 @@ export function FormularioVeiculo() {
           </div>
 
           <div className="border-t border-linha pt-3">
-            <p className="rotulo text-tinta-muda">Cliente · opcional</p>
-            <p className="mt-1 text-tinta-muda">
+            <p className="flex items-center gap-1 font-semibold text-tinta">
+              <Icone nome="whatsapp" className="text-acento-texto" />
+              Cliente, se quiser
+            </p>
+            <p className="mt-[2px] text-tinta-fraca">
               Com o telefone, o cliente entra na fila para receber o orçamento e os lembretes.
             </p>
           </div>
@@ -90,7 +117,10 @@ export function FormularioVeiculo() {
         </CorpoDoCartao>
 
         <AcoesDoCartao>
-          <BotaoDeEnvio textoEnviando="Registrando…">Registrar veículo</BotaoDeEnvio>
+          <BotaoDeEnvio textoEnviando="Registrando…">
+            <Icone nome="check" />
+            Registrar veículo
+          </BotaoDeEnvio>
           <BotaoLink href="/app/veiculos" variante="texto">
             Cancelar
           </BotaoLink>
