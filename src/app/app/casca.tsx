@@ -8,10 +8,12 @@ import { exigirContexto } from "@/lib/sessao";
 import type { Papel } from "@/modules/acesso/permissoes";
 import { sair } from "./acoes";
 import { Navegacao, type ItemDeNavegacao } from "./navegacao";
+import { BarraSuperior } from "./barra-superior";
 import { SeletorDeUnidade } from "./seletor-de-unidade";
 
 const ITENS: readonly ItemDeNavegacao[] = [
   { href: "/app", rotulo: "Painel", icone: "painel" },
+  { href: "/app/oportunidades", rotulo: "Oportunidades", icone: "moedas" },
   { href: "/app/veiculos", rotulo: "Veículos", icone: "carro" },
   { href: "/diagnostico", rotulo: "Diagnóstico", icone: "arquivo" },
 ];
@@ -103,7 +105,10 @@ export async function CascaDoApp({ children }: { children: ReactNode }) {
         </span>
       </header>
 
-      <div className="min-w-0 flex-1 pb-10 lg:pb-0">{children}</div>
+      <div className="min-w-0 flex-1 pb-10 lg:pb-0">
+        <BarraSuperior />
+        {children}
+      </div>
 
       {/* Celular: barra inferior de vidro, ao alcance do polegar */}
       <div className="fixed inset-x-0 bottom-0 z-10 border-t border-linha bg-superficie lg:hidden">
