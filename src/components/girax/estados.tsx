@@ -1,21 +1,28 @@
 import type { ReactNode } from "react";
+import { Aviso } from "@/components/ui/alert";
 import { Botao } from "@/components/ui/button";
+import { Icone, type NomeDeIcone } from "@/components/ui/icone";
 
-/** Estado vazio: diz por que está vazio e qual é a próxima ação (DESIGN.md, seção 9). */
+/** Estado vazio: ícone, o motivo de estar vazio e a próxima ação (DESIGN.md, seção 10). */
 export function EstadoVazio({
   titulo,
   descricao,
   acao,
+  icone = "carro-lado",
 }: {
   titulo: string;
   descricao: ReactNode;
   acao?: ReactNode;
+  icone?: NomeDeIcone;
 }) {
   return (
-    <section className="max-w-[56ch]">
-      <h2 className="rotulo text-tinta">{titulo}</h2>
-      <p className="mt-2 text-tinta-muda">{descricao}</p>
-      {acao ? <div className="mt-3 flex flex-wrap gap-2">{acao}</div> : null}
+    <section className="flex max-w-[56ch] flex-col items-start gap-2">
+      <span className="vidro grid size-8 place-items-center rounded-md border border-linha bg-superficie-2 text-acento-texto">
+        <Icone nome={icone} className="size-[28px]" />
+      </span>
+      <h2 className="text-[18px] leading-6 font-semibold text-tinta">{titulo}</h2>
+      <p className="text-tinta-muda">{descricao}</p>
+      {acao ? <div className="mt-1 flex flex-wrap gap-2">{acao}</div> : null}
     </section>
   );
 }
@@ -33,16 +40,17 @@ export function EstadoErro({
   rotuloDoBotao?: string;
 }) {
   return (
-    <section role="alert" className="max-w-[56ch] border-l-2 border-ruim pl-3">
-      <h2 className="rotulo text-ruim">{titulo}</h2>
-      <p className="mt-2 text-tinta-muda">{descricao}</p>
+    <div className="flex max-w-[56ch] flex-col gap-2">
+      <Aviso tom="erro" titulo={titulo}>
+        {descricao}
+      </Aviso>
       {aoTentarDeNovo ? (
-        <div className="mt-3">
+        <div>
           <Botao variante="secundario" onClick={aoTentarDeNovo}>
             {rotuloDoBotao}
           </Botao>
         </div>
       ) : null}
-    </section>
+    </div>
   );
 }
