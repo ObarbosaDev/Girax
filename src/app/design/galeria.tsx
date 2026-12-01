@@ -270,7 +270,7 @@ export function Galeria() {
             <Metrica rotulo="Detectado" tom="acento" caracteres={12} className="md:col-span-7">
               <Dinheiro centavos={2515550} />
             </Metrica>
-            <Metrica rotulo="Realizado" tom="bom" contexto="com evidência" caracteres={11} className="md:col-span-5">
+            <Metrica rotulo="Realizado" tom="acento" contexto="com evidência" caracteres={11} className="md:col-span-5">
               <Dinheiro centavos={1160000} />
             </Metrica>
           </div>
