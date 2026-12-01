@@ -8,6 +8,7 @@ import { Entrada } from "@/components/ui/input";
 import { Selecao } from "@/components/ui/select";
 import { Dinheiro } from "@/components/girax/dinheiro";
 import { Placa } from "@/components/girax/placa";
+import { CartaoDeOrcamento } from "@/components/girax/cartoes/cartao-de-orcamento";
 import { formatarPontosBase, type Centavos } from "@/lib/dinheiro";
 import type { MotivoDaOportunidade, Oportunidade } from "@/modules/diagnostico/analisar";
 import {
@@ -64,16 +65,19 @@ function Motivo({ o }: { o: Oportunidade }) {
   );
 }
 
-/** Uma célula do resumo. As células dividem o mesmo painel: separadas por filete, não por caixa. */
-function Celula({ rotulo, destaque, children, legenda }: { rotulo: string; destaque?: boolean; children: ReactNode; legenda?: string }) {
+/** Um mostrador do resumo: bloco escuro de instrumento, com o ícone, o valor grande e a legenda. */
+function Celula({ rotulo, icone, destaque, children, legenda }: { rotulo: string; icone: NomeDeIcone; destaque?: boolean; children: ReactNode; legenda?: string }) {
   return (
-    <div className="min-w-0 px-2 py-2 shadow-[inset_1px_0_0_var(--linha)] md:px-3 first:shadow-none max-xl:odd:shadow-none last:col-span-2 xl:last:col-span-1">
-      <p className="text-rotulo text-tinta-fraca">{rotulo}</p>
-      <p className={cn("numeral font-display text-[24px] leading-[30px] font-extrabold md:text-[30px] md:leading-[34px]", destaque ? "text-acento-texto" : "text-tinta")}>
+    <article data-tema="escuro" className="painel min-w-0 bg-superficie p-2 text-tinta [--chanfro:18px]">
+      <p className="flex items-center justify-between gap-1 text-rotulo font-semibold text-tinta-muda">
+        <span className="truncate">{rotulo}</span>
+        <Icone nome={icone} className="size-[18px] shrink-0 text-acento-texto" />
+      </p>
+      <p className={cn("numeral mt-1 font-display text-[26px] leading-[30px] font-extrabold md:text-[30px] md:leading-[34px]", destaque ? "text-acento-texto" : "text-tinta")}>
         {children}
       </p>
-      {legenda ? <p className="text-rotulo font-normal text-tinta-fraca">{legenda}</p> : null}
-    </div>
+      <p className="text-rotulo font-normal text-tinta-fraca">{legenda ?? " "}</p>
+    </article>
   );
 }
 
@@ -121,20 +125,20 @@ export function PainelDeOportunidades({
   return (
     <div className="flex flex-col gap-3">
       {/* Resumo: um painel só, dividido em células */}
-      <section aria-label="Resumo" className="painel grid grid-cols-2 xl:grid-cols-5">
-        <Celula rotulo="Dinheiro detectado" destaque>
+      <section aria-label="Resumo" className="grid grid-cols-2 gap-2 xl:grid-cols-5">
+        <Celula icone="cifrao" rotulo="Dinheiro detectado" destaque>
           <Dinheiro centavos={resumo.detectado} />
         </Celula>
-        <Celula rotulo="Com telefone" legenda="dá para chamar hoje">
+        <Celula icone="whatsapp" rotulo="Com telefone" legenda="dá para chamar hoje">
           <Dinheiro centavos={resumo.comContato} />
         </Celula>
-        <Celula rotulo="Sem telefone" legenda="falta cadastro">
+        <Celula icone="alerta" rotulo="Sem telefone" legenda="falta cadastro">
           <Dinheiro centavos={resumo.semContato} />
         </Celula>
-        <Celula rotulo="Taxa de aprovação" legenda="aprovados sobre decididos">
+        <Celula icone="check" rotulo="Taxa de aprovação" legenda="aprovados sobre decididos">
           {resumo.taxaDeAprovacao === null ? "Sem dados" : formatarPontosBase(resumo.taxaDeAprovacao)}
         </Celula>
-        <Celula rotulo="Em aberto" legenda={`${resumo.emAberto.quantidade} orçamentos na validade`}>
+        <Celula icone="relogio" rotulo="Em aberto" legenda={`${resumo.emAberto.quantidade} orçamentos na validade`}>
           <Dinheiro centavos={resumo.emAberto.valor} />
         </Celula>
       </section>
@@ -274,64 +278,44 @@ export function PainelDeOportunidades({
         </section>
 
         {/* Detalhe */}
-        <aside aria-label="Detalhe da oportunidade" className="painel self-start p-3 lg:sticky lg:top-3">
+        <aside aria-label="Detalhe da oportunidade" className="flex flex-col gap-2 self-start lg:sticky lg:top-[84px]">
           {selecionada ? (
-            <div className="flex flex-col gap-3">
-              <div className="flex flex-wrap items-start justify-between gap-2">
-                <Placa valor={selecionada.placa} tamanho="lg" />
-                <Motivo o={selecionada} />
-              </div>
-
-              <div>
-                <p className="line-clamp-2 font-display text-[24px] leading-[26px] font-extrabold" title={selecionada.cliente}>{selecionada.cliente ?? "Cliente sem nome"}</p>
-                <p className="numeral mt-[2px] text-tinta-muda">{selecionada.telefone ?? "Sem telefone cadastrado"}</p>
-              </div>
-
-              <dl className="grid grid-cols-2 border-y border-linha py-2">
-                <div>
-                  <dt className="text-rotulo text-tinta-fraca">{selecionada.estimativa ? "Valor estimado" : "Valor do orçamento"}</dt>
-                  <dd className="numeral font-display text-[34px] leading-[38px] font-extrabold text-acento-texto">
-                    <Dinheiro centavos={selecionada.valor} />
-                  </dd>
-                </div>
-                <div className="border-l border-linha pl-3">
-                  <dt className="text-rotulo text-tinta-fraca">{selecionada.tipo === "retorno_vencido" ? "Última revisão" : "Enviado"}</dt>
-                  <dd className="numeral font-display text-[34px] leading-[38px] font-extrabold">há {idade(selecionada.idadeEmDias)}</dd>
-                </div>
-              </dl>
-
-              <div>
+            <>
+              <CartaoDeOrcamento
+                o={selecionada}
+                className="w-full"
+                acao={
+                  link ? (
+                    <BotaoLink href={link} target="_blank" rel="noopener noreferrer" tamanho="pequeno">
+                      Chamar no WhatsApp
+                    </BotaoLink>
+                  ) : (
+                    <span className="text-rotulo font-semibold text-tinta-muda">Sem telefone válido</span>
+                  )
+                }
+              />
+              <div className="painel bg-superficie p-2 [--chanfro:18px]">
                 <p className="flex items-center gap-1 text-rotulo font-semibold text-tinta-muda">
-                  <Icone nome={iconeDoServico(selecionada.servico)} className="size-[16px]" />
-                  {selecionada.servico ?? "Serviço não informado"}
+                  <Icone nome="whatsapp" className="size-[16px] text-acento-texto" />
+                  Mensagem pronta
                 </p>
-                <p className="mt-2 text-rotulo font-semibold text-tinta-muda">Mensagem pronta</p>
                 <p className="mt-1 bg-superficie-2 p-2 text-tinta" data-testid="mensagem">
                   {mensagem}
                 </p>
-              </div>
-
-              <div className="flex flex-wrap gap-2">
-                {link ? (
-                  <BotaoLink href={link} target="_blank" rel="noopener noreferrer">
-                    Chamar no WhatsApp
-                  </BotaoLink>
-                ) : (
-                  <p className="text-tinta-muda">Sem telefone válido. Cadastre o telefone para chamar o cliente.</p>
-                )}
-                <Botao variante="secundario" onClick={copiar}>
+                <Botao variante="secundario" tamanho="pequeno" className="mt-1" onClick={copiar}>
                   {copiada ? "Mensagem copiada" : "Copiar mensagem"}
                 </Botao>
+                {selecionada.estimativa ? (
+                  <p className="mt-1 text-rotulo font-normal text-tinta-fraca">Estimativa: a mediana dos serviços aprovados deste veículo. Não é um orçamento.</p>
+                ) : null}
+                {link ? null : <p className="mt-1 text-tinta-muda">Sem telefone válido. Cadastre o telefone para chamar o cliente.</p>}
               </div>
-              {selecionada.estimativa ? (
-                <p className="text-rotulo font-normal text-tinta-fraca">Estimativa: a mediana dos serviços aprovados deste veículo. Não é um orçamento.</p>
-              ) : null}
-            </div>
+            </>
           ) : (
-            <div>
+            <div className="painel bg-superficie p-3">
               <Icone nome="carro-lado" className="size-[32px] text-acento-texto" />
               <p className="mt-1 font-display text-[28px] leading-[28px] font-extrabold">Escolha uma oportunidade</p>
-              <p className="mt-1 text-tinta-muda">Os detalhes e a mensagem pronta aparecem aqui.</p>
+              <p className="mt-1 text-tinta-muda">O cartão e a mensagem pronta aparecem aqui.</p>
             </div>
           )}
         </aside>
