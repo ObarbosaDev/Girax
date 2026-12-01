@@ -112,6 +112,41 @@ Na interface a placa antiga se chama **prata**, como o fundador pediu.
 - **Mobile primeiro** para o fluxo do mecânico: uma coluna, barra de navegação fixa embaixo, alvos de 48 px.
 - Navegação: menu lateral escuro de 276 px no computador (item ativo com barra dourada), barra inferior no celular. Todos os itens com ícone.
 
+## 8.1 Anatomia das telas (onde fica cada coisa)
+
+Regra de ouro: **cada função tem um lugar fixo e o mesmo em todas as telas**. O usuário aprende uma vez.
+
+**Casca**
+- Menu lateral à esquerda, agrupado por assunto (Operação, Dinheiro, Relacionamento, Gestão), com o grupo atual aberto.
+- Barra superior fixa, três zonas: à esquerda o caminho; no centro a busca global (Ctrl K); à direita a **única ação global primária** da tela (ex.: "Registrar veículo"), o seletor de unidade e o menu da conta. Tema, sair e perfil moram no menu da conta, não soltos na tela.
+
+**Cabeçalho da página** (sempre nesta ordem, de cima para baixo)
+1. Caminho (migalhas).
+2. Linha do título: **título à esquerda; à direita no máximo UMA ação primária e UMA secundária**. Ações a mais vão para o menu "Mais". Nunca duas teclas douradas na mesma tela.
+3. Linha de contexto: período, unidade ou estado, em texto pequeno ao lado do título ou logo abaixo.
+
+**Telas de lista** (Veículos, Oportunidades, Clientes)
+- Barra de ferramentas logo abaixo do cabeçalho: **busca à esquerda, filtros ao lado, ordem e visualização à direita**.
+- Abas só quando as partes são conjuntos diferentes de dados, com a contagem em cada uma.
+- Ao selecionar linhas, a barra de ferramentas é **substituída** pela barra de ações em lote ("3 selecionadas: Chamar, Exportar, Limpar").
+- Colunas: identificador à esquerda, status no meio, **números alinhados à direita**, ação da linha no fim. Cabeçalho fixo ao rolar.
+- Lista e detalhe lado a lado no computador (mestre e detalhe). No celular, o detalhe abre em tela cheia com voltar.
+
+**Painel de detalhe**
+- No topo: identificação e a **ação primária da linha**, à direita. No fim, separadas por um filete: ações destrutivas, em texto, nunca em dourado.
+
+**Formulários**
+- Uma coluna, rótulo acima do campo, dica abaixo. Agrupados por assunto com título de grupo.
+- **Rodapé de ações alinhado à esquerda, junto aos campos**: primária primeiro, "Cancelar" em texto depois. Em formulário longo, o rodapé fica fixo na base da janela.
+- A confirmação de ação destrutiva é uma janela com o nome do que será apagado e o botão que repete a ação ("Apagar veículo ABC1D23"), nunca "OK".
+
+**Painel (dashboard)**
+- De cima para baixo: seletor de período à direita do título; faixa de indicadores; o gráfico principal; prateleiras de ação ("Para chamar hoje"); listas de apoio. Do que exige decisão para o que informa.
+- Cada seção: título à esquerda, "Ver todas" à direita. O clique no indicador leva à lista que o explica.
+
+**Nunca**
+- Botão primário no canto errado de cada tela, ação importante escondida só em menu, a mesma função em dois lugares da mesma tela, rolagem horizontal para achar botão.
+
 ## 9. Conteúdo
 
 Português do Brasil, frases com verbo e rótulos em minúsculas. Nada de lorem ipsum. Fala-se em reais e em resultado, nunca em "inteligência artificial" como argumento. Detectado e realizado nunca se misturam (RN-02). Botões dizem o resultado ("Chamar no WhatsApp"). O erro não pede desculpas: diz o que houve e o que fazer.
