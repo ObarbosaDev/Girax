@@ -1,62 +1,56 @@
 @import "tailwindcss";
 
 /*
- * Tokens da Girax, direção v3. Fonte da verdade: DESIGN.md.
+ * Tokens da Girax, direção v3.1. Fonte da verdade: DESIGN.md.
  * Paleta: preto, grafite, prata, dourado e branco. Nada colorido.
+ * SEM gradiente, SEM vidro, SEM brilho, SEM sombra decorativa: cor sólida e borda de 1 px.
  * Os NOMES dos tokens são estáveis; os valores mudam por tema.
  */
 
 /* ---------- Escuro (padrão) ---------- */
 :root,
 [data-tema="escuro"] {
-  --fundo: #0a0b0e;
-  --superficie: #14171c;
-  --superficie-2: #1b1f25;
-  --superficie-3: #242932;
+  --fundo: #0b0c0f;
+  --superficie: #131519;
+  --superficie-2: #1a1d22;
+  --superficie-3: #23272e;
   --tinta: #f5f6f7;
   --tinta-muda: #c3cad2;
   --tinta-fraca: #8b94a0;
-  --linha: rgba(255, 255, 255, 0.08);
-  --linha-forte: rgba(255, 255, 255, 0.16);
+  --linha: #262a31;
+  --linha-forte: #3a4048;
   --linha-controle: #6b7683;
-  --acento: #d8b24a;
-  --acento-texto: #e3c46a;
-  --acento-suave: rgba(216, 178, 74, 0.12);
-  --sobre-acento: #0a0b0d;
-  --bom: #e3c46a; /* realizado: dourado */
+  --acento: #d4af37; /* dourado sólido */
+  --acento-hover: #e2c04f;
+  --acento-texto: #e0bd52;
+  --acento-suave: #2a2415; /* dourado muito escuro, só para fundos de destaque */
+  --sobre-acento: #0b0c0f;
+  --bom: #e0bd52; /* realizado: dourado */
   --ruim: #f5f6f7; /* recusado: branco, sempre com ícone e texto */
-  --vidro: rgba(255, 255, 255, 0.04);
-  --sombra-painel: 0 24px 50px -22px rgba(0, 0, 0, 0.9), 0 1px 0 rgba(255, 255, 255, 0.06) inset;
-  --pagina:
-    radial-gradient(1100px 520px at 82% -10%, rgba(216, 178, 74, 0.1), transparent 62%),
-    radial-gradient(900px 420px at 0% 0%, rgba(195, 202, 210, 0.06), transparent 60%),
-    linear-gradient(180deg, #0e1014 0%, #0a0b0e 100%);
+  --vidro: #1a1d22;
   color-scheme: dark;
 }
 
 /* ---------- Claro ---------- */
 [data-tema="claro"] {
-  --fundo: #eef0f2;
+  --fundo: #eceef0;
   --superficie: #ffffff;
-  --superficie-2: #f5f6f8;
-  --superficie-3: #e9ecef;
+  --superficie-2: #f4f5f7;
+  --superficie-3: #e8ebee;
   --tinta: #0b0d10;
   --tinta-muda: #4a5260;
   --tinta-fraca: #5c6670;
-  --linha: rgba(11, 13, 16, 0.1);
-  --linha-forte: rgba(11, 13, 16, 0.2);
+  --linha: #d9dde1;
+  --linha-forte: #bcc3ca;
   --linha-controle: #8a929c;
   --acento: #b8932f;
+  --acento-hover: #a98528;
   --acento-texto: #7a5a0b;
-  --acento-suave: rgba(184, 147, 47, 0.14);
-  --sobre-acento: #0a0b0d;
+  --acento-suave: #f3ecd6;
+  --sobre-acento: #0b0c0f;
   --bom: #7a5a0b;
   --ruim: #0b0d10;
-  --vidro: rgba(255, 255, 255, 0.7);
-  --sombra-painel: 0 18px 40px -20px rgba(11, 13, 16, 0.28), 0 1px 0 rgba(255, 255, 255, 0.9) inset;
-  --pagina:
-    radial-gradient(1100px 520px at 82% -10%, rgba(216, 178, 74, 0.14), transparent 62%),
-    linear-gradient(180deg, #f4f5f7 0%, #eef0f2 40%, #e4e7ea 100%);
+  --vidro: #f4f5f7;
   color-scheme: light;
 }
 
@@ -77,6 +71,7 @@
   --color-linha-forte: var(--linha-forte);
   --color-linha-controle: var(--linha-controle);
   --color-acento: var(--acento);
+  --color-acento-hover: var(--acento-hover);
   --color-acento-texto: var(--acento-texto);
   --color-acento-suave: var(--acento-suave);
   --color-sobre-acento: var(--sobre-acento);
@@ -112,12 +107,8 @@
   --radius-2xl: 28px;
   --radius-3xl: 28px;
 
+  /* Sem sombras: a profundidade vem de superfícies em camadas e bordas de 1 px. */
   --shadow-*: initial;
-  --shadow-painel: var(--sombra-painel);
-  --shadow-ouro: 0 1px 0 rgba(255, 255, 255, 0.55) inset, 0 -2px 0 rgba(0, 0, 0, 0.18) inset,
-    0 8px 20px -8px rgba(216, 178, 74, 0.55);
-  --shadow-ouro-alto: 0 1px 0 rgba(255, 255, 255, 0.6) inset, 0 -2px 0 rgba(0, 0, 0, 0.18) inset,
-    0 14px 28px -10px rgba(216, 178, 74, 0.75);
 }
 
 /* ---------- Base ---------- */
@@ -127,8 +118,7 @@ html {
 }
 
 body {
-  background: var(--pagina);
-  background-attachment: fixed;
+  background: var(--fundo);
   color: var(--tinta);
   font-family: var(--font-corpo);
   font-size: 15px;
@@ -157,7 +147,6 @@ body {
 }
 
 /* ---------- Níveis tipográficos prontos ---------- */
-/* Rótulo: minúsculas, sem caixa alta e sem mono (DESIGN.md, seção 3). */
 @utility rotulo {
   font-size: 13px;
   line-height: 20px;
@@ -183,72 +172,21 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-/* ---------- Dourado e vidro ---------- */
+/* ---------- Dourado e prata: sempre cor sólida ---------- */
 @utility fundo-ouro {
-  background: linear-gradient(180deg, #f1d27a 0%, #d8b24a 55%, #c29a33 100%);
+  background: var(--acento);
 }
 
 @utility texto-ouro {
-  background: linear-gradient(180deg, #f6e3a1 0%, #d8b24a 55%, #a8801f 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--acento-texto);
 }
 
 @utility texto-prata {
-  background: linear-gradient(180deg, #ffffff, #c3cad2);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--tinta);
 }
 
-/* Vidro líquido: borda de prata em degradê (DESIGN.md, seção 4). */
+/* Superfície de apoio para chips e controles: cor sólida e borda de 1 px. */
 @utility vidro {
-  position: relative;
-  background: var(--vidro);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  box-shadow: 0 1px 1px rgba(255, 255, 255, 0.1) inset;
-  &::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    padding: 1.2px;
-    pointer-events: none;
-    background: linear-gradient(
-      180deg,
-      rgba(255, 255, 255, 0.5),
-      rgba(255, 255, 255, 0.12) 22%,
-      rgba(255, 255, 255, 0) 42%,
-      rgba(255, 255, 255, 0) 60%,
-      rgba(255, 255, 255, 0.14) 82%,
-      rgba(255, 255, 255, 0.4)
-    );
-    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-  }
-}
-
-/* No tema claro, a borda do vidro passa a ser escura. Menu e painel de instrumentos são sempre escuros. */
-[data-tema="claro"] .vidro::before {
-  background: linear-gradient(
-    180deg,
-    rgba(11, 13, 16, 0.28),
-    rgba(11, 13, 16, 0.06) 30%,
-    rgba(11, 13, 16, 0.06) 70%,
-    rgba(11, 13, 16, 0.24)
-  );
-}
-[data-tema="claro"] [data-tema="escuro"] .vidro::before {
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.5),
-    rgba(255, 255, 255, 0.12) 22%,
-    rgba(255, 255, 255, 0) 42%,
-    rgba(255, 255, 255, 0) 60%,
-    rgba(255, 255, 255, 0.14) 82%,
-    rgba(255, 255, 255, 0.4)
-  );
+  background: var(--superficie-2);
+  border: 1px solid var(--linha-forte);
 }
