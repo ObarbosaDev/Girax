@@ -3,7 +3,7 @@ import { Pool } from "pg";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { criarBanco, type Banco } from "@/db";
 import { organizacoes, unidades } from "@/db/schema";
-import { ErroVeiculo, contarDaUnidade, listarVeiculos, registrarVeiculo } from "./servico";
+import { ErroVeiculo, buscarVeiculo, contarDaUnidade, listarVeiculos, registrarVeiculo } from "./servico";
 
 /** Registro e lista de veículos contra o PostgreSQL real, com o papel limitado da aplicação. */
 
@@ -103,6 +103,30 @@ describe("registrarVeiculo", () => {
     const erro = await erroDe(registrarVeiculo(app.db, crypto.randomUUID(), { placa: "ABC1D23" }));
     expect(erro).toBeDefined();
     expect(erro).not.toBeInstanceOf(ErroVeiculo);
+  });
+});
+
+describe("buscarVeiculo", () => {
+  it("acha o veículo da própria unidade, com o tipo e o cliente", async () => {
+    const u = await novaUnidade();
+    const { id } = await registrarVeiculo(app.db, u, { placa: "BUS1A23", carroceria: "onibus", clienteNome: "Viação Sul" });
+    const v = await buscarVeiculo(app.db, u, id);
+    expect(v?.placa).toBe("BUS1A23");
+    expect(v?.carroceria).toBe("onibus");
+    expect(v?.clienteNome).toBe("Viação Sul");
+  });
+
+  it("não acha veículo de outra unidade (ADR 0002)", async () => {
+    const a = await novaUnidade("A");
+    const b = await novaUnidade("B");
+    const { id } = await registrarVeiculo(app.db, a, { placa: "ISO1A23" });
+    expect(await buscarVeiculo(app.db, b, id)).toBeNull();
+  });
+
+  it("id que não é UUID devolve nulo sem ir ao banco", async () => {
+    const u = await novaUnidade();
+    expect(await buscarVeiculo(app.db, u, "1; drop table veiculos")).toBeNull();
+    expect(await buscarVeiculo(app.db, u, "00000000-0000-0000-0000-000000000000")).toBeNull();
   });
 });
 

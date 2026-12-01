@@ -118,6 +118,33 @@ export async function listarVeiculos(
   ) as Promise<VeiculoDaLista[]>;
 }
 
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+/** Um veículo da unidade pelo id, ou `null` se não existe ou é de outra unidade. Id que não é UUID nem chega ao banco. */
+export async function buscarVeiculo(db: Banco, unidadeId: string, id: string): Promise<VeiculoDaLista | null> {
+  if (!UUID.test(id)) return null;
+  const linhas = (await comUnidade(db, unidadeId, (tx) =>
+    tx
+      .select({
+        id: veiculos.id,
+        placa: veiculos.placa,
+        marca: veiculos.marca,
+        modelo: veiculos.modelo,
+        ano: veiculos.ano,
+        kmAtual: veiculos.kmAtual,
+        carroceria: veiculos.carroceria,
+        clienteNome: clientes.nome,
+        clienteTelefone: clientes.telefone,
+        criadoEm: veiculos.criadoEm,
+      })
+      .from(veiculos)
+      .leftJoin(clientes, eq(veiculos.clienteId, clientes.id))
+      .where(eq(veiculos.id, id))
+      .limit(1),
+  )) as VeiculoDaLista[];
+  return linhas[0] ?? null;
+}
+
 /** Quantidade de veículos, de clientes e de veículos que já têm cliente ligado, na unidade. */
 export async function contarDaUnidade(
   db: Banco,
