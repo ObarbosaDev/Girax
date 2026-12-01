@@ -123,3 +123,29 @@ export function SimboloMovimento({ className, id = "mov" }: { className?: string
     </svg>
   );
 }
+
+/**
+ * G em movimento, versão 2. O topo não fecha: a barra de cima segue em fuga e termina num corte inclinado, como uma
+ * peça aerodinâmica. As duas frestas cortam só as barras de cima e de baixo. O ponteiro dourado deixou de cruzar o G:
+ * ele é a barra do G, uma cunha que aponta para o centro do mostrador. `simples` tira as frestas, para ícone pequeno.
+ */
+export function SimboloMovimentoV2({ className, id = "mov2", simples = false }: { className?: string; id?: string; simples?: boolean }) {
+  return (
+    <svg viewBox="0 0 100 100" aria-hidden="true" className={cn("size-full", className)} fill="none">
+      {simples ? null : (
+        <defs>
+          <mask id={`${id}-fendas`} maskUnits="userSpaceOnUse" x="-20" y="-20" width="160" height="140">
+            <rect x="-20" y="-20" width="160" height="140" fill="#fff" />
+            <path d="M44 0 V100 M58 0 V100" stroke="#000" strokeWidth="3.6" />
+          </mask>
+        </defs>
+      )}
+      <g transform="translate(12 0) skewX(-14)">
+        <g mask={simples ? undefined : `url(#${id}-fendas)`}>
+          <path d="M104 14 L30 14 L12 32 L12 68 L30 86 L70 86 L88 68 L88 62" stroke="currentColor" strokeWidth={simples ? 22 : 19} strokeLinejoin="miter" strokeLinecap="butt" />
+        </g>
+        <path d="M30 52 L88 41 L88 63 Z" className="fill-acento" />
+      </g>
+    </svg>
+  );
+}
