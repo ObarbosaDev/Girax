@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { PalavraMinuscula, PalavraMinusculaChanfrada, SimboloBloco, SimboloMovimento, type TomDoBloco } from "@/components/girax/logo/familia-bloco";
+import { PalavraMinuscula, PalavraMinusculaChanfrada, SimboloBloco, SimboloMovimento, SimboloMovimentoV2, type TomDoBloco } from "@/components/girax/logo/familia-bloco";
 import { PalavraGirax } from "@/components/girax/logo/palavra";
 import {
   SimboloDisco,
@@ -226,6 +226,49 @@ function Movimento() {
   );
 }
 
+
+function MovimentoV2() {
+  return (
+    <section className="flex flex-col gap-2" aria-label="Movimento 2">
+      <div className="border-b-[3px] border-tinta pb-1">
+        <h2 className="font-display text-[34px] leading-[36px] font-extrabold">
+          <span className="text-acento-texto">9</span> G em movimento, versão 2
+        </h2>
+        <p className="max-w-[72ch] text-tinta-muda">
+          O topo não fecha e segue em fuga, com corte inclinado. As frestas só cortam as barras de cima e de baixo. O ponteiro dourado virou a barra do G: uma
+          cunha que aponta para o centro do mostrador. O nome usa o mesmo ângulo de 14 graus do símbolo, em vez de itálico falso. No ícone pequeno entra a
+          versão simples, sem frestas.
+        </p>
+      </div>
+      <div className="grid gap-2 md:grid-cols-2">
+        {(["claro", "escuro"] as const).map((tema) => (
+          <div key={tema} data-tema={tema} className="painel flex min-h-[220px] flex-col justify-between gap-3 bg-superficie p-3 text-tinta [--chanfro:22px]">
+            <div className="flex items-center gap-3">
+              <span className="block shrink-0" style={{ width: 104, height: 104 }}>
+                <SimboloMovimentoV2 id={`m2-${tema}`} />
+              </span>
+              <span className="inline-block -skew-x-[14deg] font-display text-[84px] leading-[84px] font-extrabold tracking-[0.01em]">girax</span>
+            </div>
+            <div className="flex items-end gap-3">
+              {[16, 24].map((t) => (
+                <span key={t} className="block" style={{ width: t, height: t }}>
+                  <SimboloMovimentoV2 simples id={`m2s-${tema}-${t}`} />
+                </span>
+              ))}
+              {[32, 48, 72].map((t) => (
+                <span key={t} className="block" style={{ width: t, height: t }}>
+                  <SimboloMovimentoV2 id={`m2-${tema}-${t}`} />
+                </span>
+              ))}
+              <span className="ml-auto text-rotulo font-normal text-tinta-fraca">16 e 24 px: versão simples</span>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 export default function PaginaDeLogos() {
   return (
     <main className="mx-auto flex max-w-[1100px] flex-col gap-5 px-3 py-5">
@@ -272,6 +315,7 @@ export default function PaginaDeLogos() {
       <FamiliaBloco />
       <OpcoesDeNome />
       <Movimento />
+      <MovimentoV2 />
     </main>
   );
 }
