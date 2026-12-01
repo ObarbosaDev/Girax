@@ -36,6 +36,10 @@ export interface ModeloDoVeiculo {
   /** Linhas soltas, como garfo, balança e quadro das motos. Cada uma é uma lista de pontos (x, y, z). */
   linhas: readonly (readonly Posicao[])[];
   zonas: Partial<Record<ZonaId, Posicao>>;
+  /** Vidros vistos de lado, desenhados nas duas faces. */
+  vidros?: readonly (readonly Ponto2[])[];
+  /** Posições x das frestas das portas, de baixo até a base do vidro. */
+  portas?: readonly number[];
 }
 
 /** Zonas de um carro de passeio, montadas a partir dos eixos e do porte, para nunca ficarem fora do desenho. */
@@ -70,6 +74,8 @@ export const MODELOS: Record<Carroceria, ModeloDoVeiculo> = {
     rodas: [{ x: 1.25, r: 0.33 }, { x: -1.2, r: 0.33 }],
     formas: [{ pontos: HATCH_PERFIL, largura: 1.6 }],
     linhas: [],
+    vidros: [[[-1.6, 1.0], [-1.32, 1.4], [0.05, 1.42], [0.62, 1.0]]],
+    portas: [-0.45],
     zonas: zonasDeCarro({ frente: 1.25, tras: -1.2, r: 0.33, semi: 0.86, capo: 0.86, teto: 1.5, comp: 3.9 }),
   },
   sedan: {
@@ -79,6 +85,8 @@ export const MODELOS: Record<Carroceria, ModeloDoVeiculo> = {
     rodas: [{ x: 1.45, r: 0.34 }, { x: -1.4, r: 0.34 }],
     formas: [{ pontos: SEDAN_PERFIL, largura: 1.7 }],
     linhas: [],
+    vidros: [[[-1.55, 1.02], [-1.0, 1.36], [0.22, 1.36], [0.8, 1.02]]],
+    portas: [-0.6],
     zonas: zonasDeCarro({ frente: 1.45, tras: -1.4, r: 0.34, semi: 0.9, capo: 0.88, teto: 1.42, comp: 4.6 }),
   },
   cupe: {
@@ -88,6 +96,8 @@ export const MODELOS: Record<Carroceria, ModeloDoVeiculo> = {
     rodas: [{ x: 1.4, r: 0.35 }, { x: -1.35, r: 0.35 }],
     formas: [{ pontos: CUPE_PERFIL, largura: 1.74 }],
     linhas: [],
+    vidros: [[[-1.35, 1.0], [-0.7, 1.24], [0.18, 1.26], [0.8, 0.98]]],
+    portas: [-0.2],
     zonas: zonasDeCarro({ frente: 1.4, tras: -1.35, r: 0.35, semi: 0.92, capo: 0.8, teto: 1.32, comp: 4.4 }),
   },
   pickup: {
@@ -97,6 +107,8 @@ export const MODELOS: Record<Carroceria, ModeloDoVeiculo> = {
     rodas: [{ x: 1.4, r: 0.34 }, { x: -1.3, r: 0.34 }],
     formas: [{ pontos: PICKUP_PERFIL, largura: 1.62 }],
     linhas: [],
+    vidros: [[[-0.62, 1.05], [-0.6, 1.4], [0.3, 1.42], [0.78, 1.05]]],
+    portas: [0.05],
     zonas: zonasDeCarro({ frente: 1.4, tras: -1.3, r: 0.34, semi: 0.88, capo: 0.92, teto: 1.48, comp: 4.5 }),
   },
   camionete: {
@@ -106,6 +118,8 @@ export const MODELOS: Record<Carroceria, ModeloDoVeiculo> = {
     rodas: [{ x: 1.7, r: 0.4 }, { x: -1.6, r: 0.4 }],
     formas: [{ pontos: CAMIONETE_PERFIL, largura: 1.9 }],
     linhas: [],
+    vidros: [[[-0.45, 1.22], [-0.43, 1.7], [0.5, 1.72], [0.95, 1.22]]],
+    portas: [0.1],
     zonas: zonasDeCarro({ frente: 1.7, tras: -1.6, r: 0.4, semi: 0.98, capo: 1.17, teto: 1.8, comp: 5.3 }),
   },
   moto_carenada: {
@@ -190,6 +204,8 @@ export const MODELOS: Record<Carroceria, ModeloDoVeiculo> = {
     rodas: [{ x: 3.7, r: 0.5 }, { x: -3.2, r: 0.5 }, { x: -4.3, r: 0.5 }],
     formas: [{ pontos: [[-5.5, 0.7], [-5.5, 3.1], [5.2, 3.1], [5.5, 2.5], [5.5, 0.7]], largura: 2.4 }],
     linhas: [],
+    vidros: [[[-4.9, 1.5], [-4.9, 2.7], [-3.8, 2.7], [-3.8, 1.5]],[[-3.6, 1.5], [-3.6, 2.7], [-2.5, 2.7], [-2.5, 1.5]],[[-2.3, 1.5], [-2.3, 2.7], [-1.2, 2.7], [-1.2, 1.5]],[[-1.0, 1.5], [-1.0, 2.7], [0.1, 2.7], [0.1, 1.5]],[[0.3, 1.5], [0.3, 2.7], [1.4, 2.7], [1.4, 1.5]],[[1.6, 1.5], [1.6, 2.7], [2.7, 2.7], [2.7, 1.5]],[[2.9, 1.5], [2.9, 2.7], [4.0, 2.7], [4.0, 1.5]],[[4.2, 1.5], [4.2, 2.7], [5.3, 2.7], [5.3, 1.5]]],
+    portas: [4.5],
     zonas: {
       freio_diant: [3.7, 0.5, 1.25], freio_tras: [-3.7, 0.5, 1.25],
       suspensao_diant: [3.7, 1.0, 1.1], suspensao_tras: [-3.7, 1.0, 1.1],
@@ -207,6 +223,8 @@ export const MODELOS: Record<Carroceria, ModeloDoVeiculo> = {
       { pontos: [[0.6, 0.8], [0.6, 2.5], [2.3, 2.5], [2.9, 1.7], [3.3, 1.6], [3.3, 0.8]], largura: 2.3 },
     ],
     linhas: [],
+    vidros: [[[1.0, 1.7], [1.0, 2.4], [2.25, 2.4], [2.75, 1.7]]],
+    portas: [1.0],
     zonas: {
       freio_diant: [2.2, 0.5, 1.2], freio_tras: [-2.5, 0.5, 1.2],
       suspensao_diant: [2.2, 1.0, 1.05], suspensao_tras: [-2.5, 1.0, 1.05],
