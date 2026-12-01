@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { PalavraMinuscula, PalavraMinusculaChanfrada, SimboloBloco, SimboloMovimento, SimboloMovimentoV2, type TomDoBloco } from "@/components/girax/logo/familia-bloco";
+import { PalavraMinuscula, PalavraMinusculaChanfrada, PalavraVelocidade, SimboloBloco, SimboloMovimento, SimboloVelocidade, type VarianteDeVelocidade, SimboloMovimentoV2, type TomDoBloco } from "@/components/girax/logo/familia-bloco";
 import { PalavraGirax } from "@/components/girax/logo/palavra";
 import {
   SimboloDisco,
@@ -269,6 +269,55 @@ function MovimentoV2() {
   );
 }
 
+
+function Velocidade() {
+  const variantes: { v: VarianteDeVelocidade; nome: string; nota: string }[] = [
+    { v: "lamina", nome: "10A. Lâmina", nota: "Só o G inclinado, topo em ponta e duas frestas. O mais limpo." },
+    { v: "faixa", nome: "10B. Faixa", nota: "O mesmo G com uma fresta dourada, como a faixa de um carro de corrida." },
+    { v: "bloco", nome: "10C. Bloco inclinado", nota: "O G num bloco em paralelogramo, para ícone de aplicativo e aba." },
+  ];
+  return (
+    <section className="flex flex-col gap-2" aria-label="Velocidade">
+      <div className="border-b-[3px] border-tinta pb-1">
+        <h2 className="font-display text-[34px] leading-[36px] font-extrabold">
+          <span className="text-acento-texto">10</span> Velocidade
+        </h2>
+        <p className="max-w-[72ch] text-tinta-muda">
+          Sem ponteiro. Letra inclinada, quinas afiadas e frestas de peça aerodinâmica, e o nome na mesma inclinação do símbolo.
+          Desenho próprio, pensado para parecer rápido sem imitar marca nenhuma.
+        </p>
+      </div>
+      <div className="grid gap-3 md:grid-cols-3">
+        {variantes.map(({ v, nome, nota }) => (
+          <figure key={v} className="flex flex-col gap-1">
+            {(["claro", "escuro"] as const).map((tema) => (
+              <div key={tema} data-tema={tema} className="painel flex min-h-[150px] flex-col justify-between gap-2 bg-superficie p-3 text-tinta [--chanfro:18px]">
+                <div className="flex items-center gap-2">
+                  <span className="block shrink-0" style={{ width: 84, height: 70 }}>
+                    <SimboloVelocidade variante={v} id={`vel-${v}-${tema}`} />
+                  </span>
+                  <PalavraVelocidade className="w-[170px]" titulo="GIRAX" />
+                </div>
+                <div className="flex items-end gap-2">
+                  {[16, 24, 32, 48].map((t) => (
+                    <span key={t} className="block" style={{ width: t * 1.2, height: t }}>
+                      <SimboloVelocidade variante={v} id={`vel-${v}-${tema}-${t}`} />
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))}
+            <figcaption className="px-1">
+              <span className="font-semibold text-tinta">{nome}</span>
+              <span className="block text-rotulo font-normal text-tinta-fraca">{nota}</span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 export default function PaginaDeLogos() {
   return (
     <main className="mx-auto flex max-w-[1100px] flex-col gap-5 px-3 py-5">
@@ -315,6 +364,7 @@ export default function PaginaDeLogos() {
       <FamiliaBloco />
       <OpcoesDeNome />
       <Movimento />
+      <Velocidade />
       <MovimentoV2 />
     </main>
   );
