@@ -1,4 +1,5 @@
 import { cn } from "@/lib/utils";
+import { GrupoDeLetras } from "./palavra";
 
 /**
  * Família "bloco": o símbolo é um bloco sólido com o canto inferior direito cortado (a tecla do painel), um G de
@@ -145,6 +146,61 @@ export function SimboloMovimentoV2({ className, id = "mov2", simples = false }: 
           <path d="M104 14 L30 14 L12 32 L12 68 L30 86 L70 86 L88 68 L88 62" stroke="currentColor" strokeWidth={simples ? 22 : 19} strokeLinejoin="miter" strokeLinecap="butt" />
         </g>
         <path d="M30 52 L88 41 L88 63 Z" className="fill-acento" />
+      </g>
+    </svg>
+  );
+}
+
+/** Inclinação única da família de velocidade, em graus. Símbolo e nome usam a mesma. */
+export const INCLINACAO = -16;
+
+/** O G de velocidade, desenhado em pé e inclinado depois: quinas afiadas, topo em ponta e frestas finas. */
+const CONTORNO_G =
+  "M104 6 L24 6 L4 26 L4 74 L24 94 L96 94 L96 48 L56 48 L56 62 L76 62 L76 74 L46 74 L34 62 L34 38 L46 26 L90 26 Z";
+
+export type VarianteDeVelocidade = "lamina" | "faixa" | "bloco";
+
+/**
+ * Símbolo de velocidade, sem ponteiro. Três variações do mesmo G:
+ * - lamina: só o G, com duas frestas.
+ * - faixa: o G com a segunda fresta preenchida em dourado, como uma faixa de corrida.
+ * - bloco: o G num bloco inclinado.
+ */
+export function SimboloVelocidade({ variante = "lamina", className, id = "vel" }: { variante?: VarianteDeVelocidade; className?: string; id?: string }) {
+  const g = (cor: string, faixa: boolean) => (
+    <g transform={`translate(${variante === "bloco" ? 22 : 12} ${variante === "bloco" ? 18 : 4}) skewX(${INCLINACAO}) scale(${variante === "bloco" ? 0.68 : 0.9})`}>
+      <g mask={`url(#${id}-fendas)`}>
+        <path d={CONTORNO_G} fill={cor} />
+      </g>
+      {faixa ? <path d="M66 6 L58 94" stroke="#d4af37" strokeWidth="3.4" /> : null}
+    </g>
+  );
+  return (
+    <svg viewBox="0 0 120 100" aria-hidden="true" className={cn("size-full", className)}>
+      <defs>
+        <mask id={`${id}-fendas`} maskUnits="userSpaceOnUse" x="-20" y="-20" width="160" height="160">
+          <rect x="-20" y="-20" width="160" height="160" fill="#fff" />
+          <path d="M58 -10 L50 110 M66 -10 L58 110" stroke="#000" strokeWidth="3.4" />
+        </mask>
+      </defs>
+      {variante === "bloco" ? <path d="M18 0 H120 L102 100 H0 Z" fill="#14171c" /> : null}
+      {g(variante === "bloco" ? "#ffffff" : "currentColor", variante === "faixa" || variante === "bloco")}
+    </svg>
+  );
+}
+
+/** GIRAX em maiúsculas inclinadas no mesmo ângulo do símbolo, com o traço das letras já usadas na marca. */
+export function PalavraVelocidade({ className, titulo }: { className?: string; titulo?: string }) {
+  return (
+    <svg
+      viewBox="-6 0 336 100"
+      role={titulo ? "img" : undefined}
+      aria-label={titulo}
+      aria-hidden={titulo ? undefined : true}
+      className={cn("h-auto", className)}
+    >
+      <g transform={`translate(${Math.tan((-INCLINACAO * Math.PI) / 180) * 50 - 8} 0) skewX(${INCLINACAO})`}>
+        <GrupoDeLetras />
       </g>
     </svg>
   );
