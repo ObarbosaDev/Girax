@@ -20,11 +20,11 @@ function estaAtivo(caminho: string, href: string): boolean {
  * Navegação principal, sempre com ícone. No computador é a lista vertical do menu lateral, com barra
  * dourada no item ativo; no celular é a barra fixa de baixo, com alvos de 48 px ao alcance do polegar.
  */
-export function Navegacao({ itens, variante }: { itens: readonly ItemDeNavegacao[]; variante: "lateral" | "inferior" }) {
+export function Navegacao({ itens, variante }: { itens: readonly ItemDeNavegacao[]; variante: "lateral" | "inferior" | "superior" }) {
   const caminho = usePathname();
 
   return (
-    <nav aria-label="Principal" className={variante === "inferior" ? "grid grid-flow-col auto-cols-fr" : "flex flex-col gap-[2px]"}>
+    <nav aria-label="Principal" className={variante === "inferior" ? "grid grid-flow-col auto-cols-fr" : variante === "superior" ? "flex h-full items-stretch gap-1" : "flex flex-col gap-[2px]"}>
       {itens.map((item) => {
         const ativo = estaAtivo(caminho, item.href);
         return (
@@ -40,6 +40,9 @@ export function Navegacao({ itens, variante }: { itens: readonly ItemDeNavegacao
                 (ativo
                   ? "bg-superficie-3 font-semibold text-tinta before:absolute before:top-[10px] before:bottom-[10px] before:left-0 before:w-[3px] before:rounded-full before:fundo-ouro"
                   : "text-tinta-fraca"),
+              variante === "superior" &&
+                "gap-[8px] border-b-[3px] px-[12px] text-corpo hover:text-tinta",
+              variante === "superior" && (ativo ? "border-acento font-semibold text-tinta" : "border-transparent text-tinta-muda"),
               variante === "inferior" && "h-8 flex-col justify-center gap-[2px] text-[12px]",
               variante === "inferior" && (ativo ? "text-tinta" : "text-tinta-fraca"),
             )}
