@@ -1,8 +1,8 @@
 import { cn } from "@/lib/utils";
 
 /**
- * Marca da Girax: o arco de um mostrador com o traço da leitura (DESIGN.md e tese, cap. 17).
- * Lê-se como um G e como um instrumento de precisão. O traço usa o acento; o arco usa a cor do texto.
+ * Marca da Girax: o arco de um mostrador com o traço da leitura. Lê-se como um G e como um instrumento
+ * de precisão. O arco usa a cor do texto; o traço usa o dourado.
  */
 export function Marca({ tamanho = 32, className }: { tamanho?: number; className?: string }) {
   return (
@@ -24,17 +24,17 @@ export function Marca({ tamanho = 32, className }: { tamanho?: number; className
         strokeDasharray="176 56"
         transform="rotate(128 50 50)"
       />
-      <line x1="50" y1="50" x2="80" y2="26" stroke="var(--acento)" strokeWidth="9" strokeLinecap="round" />
+      <line x1="50" y1="50" x2="80" y2="26" stroke="#d8b24a" strokeWidth="9" strokeLinecap="round" />
     </svg>
   );
 }
 
-/** Marca com o nome ao lado. */
+/** Marca com o nome ao lado. O nome em prata de metal. */
 export function MarcaComNome({ className }: { className?: string }) {
   return (
     <span className={cn("inline-flex items-center gap-1", className)}>
-      <Marca tamanho={32} />
-      <span className="metrica text-tinta" style={{ fontSize: 24, lineHeight: "24px" }}>
+      <Marca tamanho={36} />
+      <span className="metrica texto-prata" style={{ fontSize: 30, lineHeight: "30px", letterSpacing: "0.02em" }}>
         GIRAX
       </span>
     </span>
