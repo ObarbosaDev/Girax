@@ -8,6 +8,7 @@ import { Entrada } from "@/components/ui/input";
 import { Selecao } from "@/components/ui/select";
 import { Dinheiro } from "@/components/girax/dinheiro";
 import { Placa } from "@/components/girax/placa";
+import { ProjecaoDoVeiculo } from "@/components/girax/projecao/projecao-do-veiculo";
 import { CartaoDeOrcamento } from "@/components/girax/cartoes/cartao-de-orcamento";
 import { formatarPontosBase, type Centavos } from "@/lib/dinheiro";
 import type { MotivoDaOportunidade, Oportunidade } from "@/modules/diagnostico/analisar";
@@ -294,6 +295,7 @@ export function PainelDeOportunidades({
                   )
                 }
               />
+              <ProjecaoDoVeiculo servico={selecionada.servico} />
               <div className="painel bg-superficie p-2 [--chanfro:18px]">
                 <p className="flex items-center gap-1 text-rotulo font-semibold text-tinta-muda">
                   <Icone nome="whatsapp" className="size-[16px] text-acento-texto" />
