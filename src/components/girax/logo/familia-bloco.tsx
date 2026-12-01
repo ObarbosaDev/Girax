@@ -58,3 +58,39 @@ export function PalavraMinuscula({ className, titulo, corDoPingo = "#d4af37" }: 
     </svg>
   );
 }
+
+/**
+ * "girax" em minúsculas de cantos chanfrados: as curvas viram octógonos e as pontas são cortadas retas, a mesma
+ * linguagem da tecla e do canto cortado do painel. Uma diagonal do x é o ponteiro dourado e o pingo do i é um quadrado.
+ */
+export function PalavraMinusculaChanfrada({ className, titulo }: { className?: string; titulo?: string }) {
+  return (
+    <svg
+      viewBox="0 -4 236 108"
+      role={titulo ? "img" : undefined}
+      aria-label={titulo}
+      aria-hidden={titulo ? undefined : true}
+      className={cn("h-auto", className)}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="12"
+      strokeLinejoin="miter"
+      strokeLinecap="butt"
+    >
+      {/* g */}
+      <path d="M15 31 H33 L43 41 V59 L33 69 H15 L5 59 V41 Z" />
+      <path d="M43 31 V82 L33 92 H13 L6 85" />
+      {/* i */}
+      <path d="M68 31 V69" />
+      <rect x="61" y="0" width="14" height="14" className="fill-acento" stroke="none" />
+      {/* r */}
+      <path d="M92 69 V31 M92 49 L110 31 H118" />
+      {/* a */}
+      <path d="M143 31 H161 L171 41 V59 L161 69 H143 L133 59 V41 Z" />
+      <path d="M171 31 V69" />
+      {/* x */}
+      <path d="M192 31 L228 69" />
+      <path d="M228 31 L192 69" className="stroke-acento" />
+    </svg>
+  );
+}
