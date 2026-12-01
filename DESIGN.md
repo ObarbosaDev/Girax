@@ -116,9 +116,13 @@ Na interface a placa antiga se chama **prata**, como o fundador pediu.
 
 Regra de ouro: **cada função tem um lugar fixo e o mesmo em todas as telas**. O usuário aprende uma vez.
 
-**Casca**
-- Menu lateral à esquerda, agrupado por assunto (Operação, Dinheiro, Relacionamento, Gestão), com o grupo atual aberto.
-- Barra superior fixa, três zonas: à esquerda o caminho; no centro a busca global (Ctrl K); à direita a **única ação global primária** da tela (ex.: "Registrar veículo"), o seletor de unidade e o menu da conta. Tema, sair e perfil moram no menu da conta, não soltos na tela.
+**Casca (computador)**
+- **Navegação no topo, sem menu lateral.** Uma barra escura e fixa: à esquerda a marca e, logo ao lado, os links (ícone e texto, o ativo com a barra dourada embaixo); à direita a busca global (Ctrl K), a unidade, a ação "Registrar veículo" e o menu da conta (iniciais). Tema e sair moram no menu da conta.
+- A barra tem **uma ação global, em tecla secundária**. A chamada principal fica no corpo da tela, em dourado: assim a tela nunca tem duas teclas douradas.
+- No celular: barra de cima com a marca e a conta, barra de baixo com os links.
+
+**Abertura de tela de entrada (Painel)**
+- Coluna centralizada: etiqueta (com "Hoje" em dourado e o contexto), título grande com **uma palavra em dourado**, subtítulo de uma frase, e a chamada principal com uma ação secundária ao lado. Logo abaixo, o bloco escuro de instrumentos como imagem de destaque.
 
 **Cabeçalho da página** (sempre nesta ordem, de cima para baixo)
 1. Caminho (migalhas).
