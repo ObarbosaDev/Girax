@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { PalavraMinuscula, PalavraMinusculaChanfrada, SimboloBloco, type TomDoBloco } from "@/components/girax/logo/familia-bloco";
+import { PalavraMinuscula, PalavraMinusculaChanfrada, SimboloBloco, SimboloMovimento, type TomDoBloco } from "@/components/girax/logo/familia-bloco";
 import { PalavraGirax } from "@/components/girax/logo/palavra";
 import {
   SimboloDisco,
@@ -190,6 +190,42 @@ function OpcoesDeNome() {
   );
 }
 
+
+function Movimento() {
+  return (
+    <section className="flex flex-col gap-2" aria-label="Movimento">
+      <div className="border-b-[3px] border-tinta pb-1">
+        <h2 className="font-display text-[34px] leading-[36px] font-extrabold">
+          <span className="text-acento-texto">8</span> G em movimento
+        </h2>
+        <p className="max-w-[72ch] text-tinta-muda">
+          O G chanfrado inclinado, como se corresse, cortado por frestas finas de peça aerodinâmica, com o ponteiro dourado cruzando a abertura.
+          Desenho próprio: a ideia é velocidade, não a forma de nenhuma marca existente.
+        </p>
+      </div>
+      <div className="grid gap-2 md:grid-cols-2">
+        {(["claro", "escuro"] as const).map((tema) => (
+          <div key={tema} data-tema={tema} className="painel flex min-h-[200px] flex-col justify-between gap-3 bg-superficie p-3 text-tinta [--chanfro:22px]">
+            <div className="flex items-center gap-3">
+              <span className="block shrink-0" style={{ width: 96, height: 96 }}>
+                <SimboloMovimento id={`mov-${tema}`} />
+              </span>
+              <span className="font-display text-[84px] leading-[84px] font-extrabold tracking-[0.01em] italic">girax</span>
+            </div>
+            <div className="flex items-end gap-3">
+              {[16, 24, 32, 48, 72].map((t) => (
+                <span key={t} className="block" style={{ width: t, height: t }}>
+                  <SimboloMovimento id={`mov-${tema}-${t}`} />
+                </span>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 export default function PaginaDeLogos() {
   return (
     <main className="mx-auto flex max-w-[1100px] flex-col gap-5 px-3 py-5">
@@ -235,6 +271,7 @@ export default function PaginaDeLogos() {
       />
       <FamiliaBloco />
       <OpcoesDeNome />
+      <Movimento />
     </main>
   );
 }
