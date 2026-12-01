@@ -98,14 +98,14 @@
 
   --spacing: 8px;
 
-  /* Raios por hierarquia: controles 12, painéis 22, painel de instrumentos 28. */
-  --radius-xs: 6px;
-  --radius-sm: 12px;
-  --radius-md: 14px;
-  --radius-lg: 22px;
-  --radius-xl: 28px;
-  --radius-2xl: 28px;
-  --radius-3xl: 28px;
+  /* Raio zero em tudo. A forma própria da Girax é o canto chanfrado (utilitários `chanfro`, `tecla` e `painel`). */
+  --radius-xs: 0;
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-xl: 0;
+  --radius-2xl: 0;
+  --radius-3xl: 0;
 
   /* Sem sombras: a profundidade vem de superfícies em camadas e bordas de 1 px. */
   --shadow-*: initial;
@@ -185,8 +185,27 @@ body {
   color: var(--tinta);
 }
 
-/* Superfície de apoio para chips e controles: cor sólida e borda de 1 px. */
+/* Superfície de apoio para chips: cor sólida, sem borda. */
 @utility vidro {
   background: var(--superficie-2);
-  border: 1px solid var(--linha-forte);
+}
+
+/*
+ * Forma própria da Girax: o canto chanfrado, como o recorte de uma chapa estampada.
+ * Só funciona com elementos preenchidos e SEM borda (a borda não acompanha o corte), por isso os
+ * painéis e botões se separam por tom de cor, nunca por contorno.
+ */
+@utility chanfro {
+  clip-path: polygon(0 0, calc(100% - var(--chanfro, 20px)) 0, 100% var(--chanfro, 20px), 100% 100%, 0 100%);
+}
+
+/* Tecla: o corte fica no canto inferior direito. */
+@utility tecla {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--chanfro, 10px)), calc(100% - var(--chanfro, 10px)) 100%, 0 100%);
+}
+
+/* Painel: superfície preenchida com o canto superior direito cortado. */
+@utility painel {
+  background: var(--superficie);
+  clip-path: polygon(0 0, calc(100% - var(--chanfro, 22px)) 0, 100% var(--chanfro, 22px), 100% 100%, 0 100%);
 }

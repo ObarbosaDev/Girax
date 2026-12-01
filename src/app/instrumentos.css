@@ -8,10 +8,10 @@
 .instrumentos {
   position: relative;
   overflow: hidden;
-  border-radius: 28px;
   color: #f5f6f7;
   background: #101216;
-  border: 1px solid #2a2f36;
+  /* Canto superior direito cortado, a forma da marca. Sem borda: ela não acompanha o corte. */
+  clip-path: polygon(0 0, calc(100% - 40px) 0, 100% 40px, 100% 100%, 0 100%);
 }
 
 /* ===== Hodômetro: o dinheiro gira, como o nome da marca ===== */
