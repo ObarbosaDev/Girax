@@ -33,6 +33,9 @@ jobs:
       DATABASE_MIGRATION_URL: postgres://girax:girax_dev@localhost:5433/girax
       DATABASE_URL_TESTE: postgres://girax_app:girax_app_dev@localhost:5433/girax_teste
       DATABASE_MIGRATION_URL_TESTE: postgres://girax:girax_dev@localhost:5433/girax_teste
+      # Valores só para a CI compilar e testar. Não são segredos reais e nunca valem fora daqui.
+      BETTER_AUTH_SECRET: valor-somente-para-a-integracao-continua-0000
+      BETTER_AUTH_URL: http://localhost:3000
 
     steps:
       - uses: actions/checkout@v4
