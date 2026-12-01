@@ -1,4 +1,4 @@
-import { count, desc, eq, ilike, or, type SQL } from "drizzle-orm";
+import { count, desc, eq, ilike, isNotNull, or, type SQL } from "drizzle-orm";
 import { comUnidade, type Banco } from "@/db";
 import { clientes, veiculos } from "@/db/schema";
 import type { DadosDoVeiculo } from "./validacao";
@@ -114,14 +114,15 @@ export async function listarVeiculos(
   );
 }
 
-/** Quantidade de veículos e de clientes da unidade. */
+/** Quantidade de veículos, de clientes e de veículos que já têm cliente ligado, na unidade. */
 export async function contarDaUnidade(
   db: Banco,
   unidadeId: string,
-): Promise<{ veiculos: number; clientes: number }> {
+): Promise<{ veiculos: number; clientes: number; veiculosComCliente: number }> {
   return comUnidade(db, unidadeId, async (tx) => {
     const [v] = await tx.select({ total: count() }).from(veiculos);
     const [c] = await tx.select({ total: count() }).from(clientes);
-    return { veiculos: v.total, clientes: c.total };
+    const [vc] = await tx.select({ total: count() }).from(veiculos).where(isNotNull(veiculos.clienteId));
+    return { veiculos: v.total, clientes: c.total, veiculosComCliente: vc.total };
   });
 }

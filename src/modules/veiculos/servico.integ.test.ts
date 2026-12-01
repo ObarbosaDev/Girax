@@ -70,7 +70,7 @@ describe("registrarVeiculo", () => {
       clienteNome: "Maria Souza",
       clienteTelefone: "(27) 99876-5432",
     });
-    expect(await contarDaUnidade(app.db, u)).toEqual({ veiculos: 1, clientes: 1 });
+    expect(await contarDaUnidade(app.db, u)).toEqual({ veiculos: 1, clientes: 1, veiculosComCliente: 1 });
   });
 
   it("recusa placa repetida na mesma unidade, com um erro que a tela entende", async () => {
@@ -180,7 +180,7 @@ describe("listarVeiculos", () => {
 
 describe("contarDaUnidade", () => {
   it("unidade nova tem zero", async () => {
-    expect(await contarDaUnidade(app.db, await novaUnidade())).toEqual({ veiculos: 0, clientes: 0 });
+    expect(await contarDaUnidade(app.db, await novaUnidade())).toEqual({ veiculos: 0, clientes: 0, veiculosComCliente: 0 });
   });
 
   it("conta só a própria unidade", async () => {
@@ -190,7 +190,15 @@ describe("contarDaUnidade", () => {
     await registrarVeiculo(app.db, a, { placa: "BBB2B22" });
     await registrarVeiculo(app.db, b, { placa: "CCC3C33" });
 
-    expect(await contarDaUnidade(app.db, a)).toEqual({ veiculos: 2, clientes: 1 });
-    expect(await contarDaUnidade(app.db, b)).toEqual({ veiculos: 1, clientes: 0 });
+    expect(await contarDaUnidade(app.db, a)).toEqual({ veiculos: 2, clientes: 1, veiculosComCliente: 1 });
+    expect(await contarDaUnidade(app.db, b)).toEqual({ veiculos: 1, clientes: 0, veiculosComCliente: 0 });
+  });
+
+  it("conta quantos veículos já têm cliente ligado", async () => {
+    const u = await novaUnidade();
+    await registrarVeiculo(app.db, u, { placa: "AAA1A11", clienteNome: "Com cliente" });
+    await registrarVeiculo(app.db, u, { placa: "BBB2B22", clienteNome: "Outro cliente" });
+    await registrarVeiculo(app.db, u, { placa: "CCC3C33" });
+    expect(await contarDaUnidade(app.db, u)).toEqual({ veiculos: 3, clientes: 2, veiculosComCliente: 2 });
   });
 });
