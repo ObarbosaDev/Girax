@@ -6,7 +6,7 @@ import { Botao } from "@/components/ui/button";
 type Tema = "escuro" | "claro";
 
 function lerTema(): Tema {
-  return document.documentElement.dataset.tema === "claro" ? "claro" : "escuro";
+  return document.documentElement.dataset.tema === "escuro" ? "escuro" : "claro";
 }
 
 function assinar(aoMudar: () => void): () => void {
@@ -15,9 +15,9 @@ function assinar(aoMudar: () => void): () => void {
   return () => observador.disconnect();
 }
 
-/** Troca entre o tema escuro (padrão) e o claro, e guarda a escolha neste navegador. Só texto, sem ícone. */
+/** Troca entre o tema claro (padrão) e o escuro, e guarda a escolha neste navegador. Só texto, sem ícone. */
 export function AlternarTema({ className }: { className?: string }) {
-  const tema = useSyncExternalStore<Tema>(assinar, lerTema, () => "escuro");
+  const tema = useSyncExternalStore<Tema>(assinar, lerTema, () => "claro");
   const proximo: Tema = tema === "escuro" ? "claro" : "escuro";
 
   function trocar() {

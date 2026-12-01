@@ -25,14 +25,14 @@ export const metadata: Metadata = {
   description: "Infraestrutura de receita para o aftermarket automotivo.",
 };
 
-/** Aplica o tema salvo antes da primeira pintura, para a página não piscar. O padrão é o escuro. */
+/** Aplica o tema salvo antes da primeira pintura, para a página não piscar. O padrão é o claro. */
 const SCRIPT_DO_TEMA = `try{var t=localStorage.getItem("girax-tema");if(t==="claro"||t==="escuro")document.documentElement.dataset.tema=t}catch(e){}`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="pt-BR"
-      data-tema="escuro"
+      data-tema="claro"
       suppressHydrationWarning
       className={`${display.variable} ${interface_.variable} h-full`}
     >

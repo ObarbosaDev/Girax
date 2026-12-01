@@ -33,7 +33,7 @@
 
 /* ---------- Claro ---------- */
 [data-tema="claro"] {
-  --fundo: #eceef0;
+  --fundo: #f5f6f7;
   --superficie: #ffffff;
   --superficie-2: #f4f5f7;
   --superficie-3: #e8ebee;
@@ -60,24 +60,6 @@
   --color-transparent: transparent;
   --color-current: currentColor;
 
-  --color-fundo: var(--fundo);
-  --color-superficie: var(--superficie);
-  --color-superficie-2: var(--superficie-2);
-  --color-superficie-3: var(--superficie-3);
-  --color-tinta: var(--tinta);
-  --color-tinta-muda: var(--tinta-muda);
-  --color-tinta-fraca: var(--tinta-fraca);
-  --color-linha: var(--linha);
-  --color-linha-forte: var(--linha-forte);
-  --color-linha-controle: var(--linha-controle);
-  --color-acento: var(--acento);
-  --color-acento-hover: var(--acento-hover);
-  --color-acento-texto: var(--acento-texto);
-  --color-acento-suave: var(--acento-suave);
-  --color-sobre-acento: var(--sobre-acento);
-  --color-bom: var(--bom);
-  --color-ruim: var(--ruim);
-  --color-vidro: var(--vidro);
 
   /* Duas famílias. Mono e serifa saíram (DESIGN.md, seção 3). */
   --font-display: var(--fonte-display), sans-serif;
@@ -109,6 +91,31 @@
 
   /* Sem sombras: a profundidade vem de superfícies em camadas e bordas de 1 px. */
   --shadow-*: initial;
+}
+
+/*
+ * As cores usam `inline` para a utilidade ler `var(--superficie)` na hora de usar. Sem isso, o valor é resolvido na raiz
+ * e herdado, e um bloco escuro dentro de uma página clara (o menu, os instrumentos) ficaria claro.
+ */
+@theme inline {
+  --color-fundo: var(--fundo);
+  --color-superficie: var(--superficie);
+  --color-superficie-2: var(--superficie-2);
+  --color-superficie-3: var(--superficie-3);
+  --color-tinta: var(--tinta);
+  --color-tinta-muda: var(--tinta-muda);
+  --color-tinta-fraca: var(--tinta-fraca);
+  --color-linha: var(--linha);
+  --color-linha-forte: var(--linha-forte);
+  --color-linha-controle: var(--linha-controle);
+  --color-acento: var(--acento);
+  --color-acento-hover: var(--acento-hover);
+  --color-acento-texto: var(--acento-texto);
+  --color-acento-suave: var(--acento-suave);
+  --color-sobre-acento: var(--sobre-acento);
+  --color-bom: var(--bom);
+  --color-ruim: var(--ruim);
+  --color-vidro: var(--vidro);
 }
 
 /* ---------- Base ---------- */
