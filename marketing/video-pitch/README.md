@@ -85,7 +85,7 @@ capítulo apareçam na posição global correta.
 4. O âmbar só aparece onde existe dinheiro ou valor. O vermelho aparece uma única
    vez, na cena 6.1.
 5. Nenhuma marca de terceiros desenhada como logo. Concorrentes só em mono pequena.
-6. Nenhum gradiente, glow, sombra suave, canto arredondado grande ou ícone de IA.
+6. Nenhum gradiente, glow, sombra suave, canto arredondado grande ou ícone genérico.
 7. Toda cena tem algo em movimento contínuo.
 
 ## Áudio

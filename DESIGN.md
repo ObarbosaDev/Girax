@@ -8,7 +8,7 @@
 
 **Painel de instrumentos de luxo.** A Girax é infraestrutura de receita para o setor automotivo, e quer ser tratada como uma empresa grande. O nome significa *giro*, e o produto mostra dinheiro.
 
-- **Sem gradiente, sem vidro, sem brilho, sem sombra decorativa, sem desfoque.** Só cor sólida e borda de 1 px. Gradiente é o sinal mais óbvio de interface feita por IA, e o fundador o rejeitou de forma explícita. Isto vale para fundos, botões, textos, bordas, ícones e gráficos.
+- **Sem gradiente, sem vidro, sem brilho, sem sombra decorativa, sem desfoque.** Só cor sólida e borda de 1 px. Gradiente é o recurso mais batido das interfaces genéricas, e o fundador o rejeitou de forma explícita. Isto vale para fundos, botões, textos, bordas, ícones e gráficos.
 - **O momento memorável é o hodômetro:** o dinheiro aparece em rodas de dígitos que giram ao carregar, ao lado de um mostrador. É a única animação de show.
 - O resto é quieto e disciplinado: profundidade por camadas e vidro, não por decoração.
 - Evitar os sinais de template: rótulos em caixa alta, mono nos rótulos, textos com ponto do meio, fundo quase preto com um acento só, fileira de cartões iguais.
@@ -59,7 +59,10 @@ Escuro: texto 16,6:1, prata 10,9:1, `#8B94A0` 5,9:1, dourado 10,6:1, preto sobre
 ## 4. Forma, espaço e profundidade
 
 - Ritmo de 8 px. Alvo de toque mínimo de 48 px.
-- **Raios por hierarquia, não um só para tudo:** controles 12 px, painéis 22 px, painel de instrumentos 28 px, placas 6 px.
+- **A forma própria da Girax é o canto chanfrado**, como o recorte de uma chapa estampada. **Raio zero em tudo** (as placas têm o raio da peça real). Painéis cortam o canto superior direito, teclas e etiquetas cortam o inferior direito.
+- **Sem borda em painel, tecla e etiqueta**: a borda não acompanha o corte. Eles se separam do fundo só por tom de cor.
+- **O campo é uma leitura de instrumento**: faixa preenchida com a linha embaixo, sem caixa em volta. A linha vira dourada no foco.
+- **Títulos em Big Shoulders**, a voz condensada da marca: títulos de tela, de painel e de seção. O texto corrido e os rótulos ficam em Instrument Sans.
 - **Profundidade por camadas de cor sólida**, não por efeito: fundo, painel, controle e realce são quatro tons distintos, separados por borda de 1 px.
 - **Sem sombra, sem vidro e sem desfoque.** Nem mesmo em menu e barra fixa.
 - O fundo da página é uma cor só.
@@ -70,10 +73,10 @@ Referência viva em `/design`. Antes de criar qualquer componente, confira a lis
 
 | Componente | Caminho | Notas |
 |---|---|---|
-| `Botao`, `BotaoLink` | `@/components/ui/button` | Dourado sólido (ação), secundário com borda, fantasma. 48 px, sentença que diz o resultado, sem seta no fim |
+| `Botao`, `BotaoLink` | `@/components/ui/button` | A **tecla**: retângulo com o canto cortado e rótulo em tipo condensado, **sem ícone e sem contorno**. Dourado sólido (ação), grafite (secundário) ou só texto. 48 px, sentença que diz o resultado, sem seta no fim |
 | `BotaoDeEnvio` | `@/components/ui/botao-de-envio` | Troca o rótulo enquanto envia |
-| `Cartao` | `@/components/ui/card` | Agrupa **um** bloco. Nunca fileira de cartões iguais |
-| `Selo` | `@/components/ui/badge` | Pílula com ícone e texto |
+| `Cartao` | `@/components/ui/card` | Painel cortado, sem borda. Agrupa **um** bloco. Nunca fileira de painéis iguais |
+| `Selo` | `@/components/ui/badge` | Etiqueta retangular com o canto cortado, ícone e texto |
 | `Aviso` | `@/components/ui/alert` | Painel com ícone, título e texto |
 | `Entrada`, `AreaDeTexto`, `Campo`, `Selecao`, `CaixaDeMarcar` | `@/components/ui/*` | Borda de 3:1, foco com anel dourado |
 | `Tabela`, `Esqueleto` | `@/components/ui/*` | |
@@ -104,7 +107,7 @@ Na interface a placa antiga se chama **prata**, como o fundador pediu.
 
 ## 8. Layout
 
-- **Proibido:** fileira de cartões iguais, hero todo centralizado, sombra translúcida em tudo, caixa em volta de tudo, ícone em círculo colorido como decoração.
+- **Proibido:** fileira de painéis iguais, hero todo centralizado, sombra, caixa em volta de tudo, ícone dentro de quadradinho como decoração, botão arredondado com ícone, pílula, canto arredondado.
 - **Preferido:** um painel de instrumentos escuro como protagonista, listas com divisores finos e a ação principal em dourado, colunas assimétricas.
 - **Mobile primeiro** para o fluxo do mecânico: uma coluna, barra de navegação fixa embaixo, alvos de 48 px.
 - Navegação: menu lateral escuro de 276 px no computador (item ativo com barra dourada), barra inferior no celular. Todos os itens com ícone.
