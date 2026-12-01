@@ -20,7 +20,37 @@ export interface Desempenho {
   porServico: { servico: string; valor: Centavos }[];
   funil: { etapa: string; quantidade: number }[];
   ordensPorEtapa: { etapa: string; quantidade: number }[];
+  /** Faixa de indicadores no topo, cada um com a série dos últimos 14 dias. */
+  indicadores: Indicador[];
+  /** Atendimentos por dia da semana (segunda a sábado) e hora (8h às 17h). */
+  calor: number[][];
+  movimentacoes: Movimentacao[];
 }
+
+export type FormatoDoIndicador = "dinheiro" | "inteiro" | "percentual";
+
+export interface Indicador {
+  id: string;
+  rotulo: string;
+  formato: FormatoDoIndicador;
+  /** Dinheiro em centavos, inteiro como está, percentual em pontos-base. */
+  valor: number;
+  anterior: number;
+  serie: number[];
+}
+
+export type TipoDeMovimentacao = "recebido" | "aprovado" | "entrada" | "pronto";
+
+export interface Movimentacao {
+  hora: string;
+  tipo: TipoDeMovimentacao;
+  placa: string;
+  descricao: string;
+  valor?: Centavos;
+}
+
+export const HORAS_DO_CALOR = [8, 9, 10, 11, 12, 13, 14, 15, 16, 17] as const;
+export const DIAS_DO_CALOR = ["Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"] as const;
 
 /** Gerador pseudoaleatório com semente (mulberry32): o exemplo não muda a cada carregamento. */
 function semente(inicio: number): () => number {
@@ -68,7 +98,45 @@ export function gerarDesempenhoDeExemplo(hoje: Date): Desempenho {
   const executados = Math.round(aprovados * 0.93);
   const recebidos = Math.round(executados * 0.9);
 
+  const ultimos = (v: readonly number[]) => v.slice(-14);
+  const serie = (base: number, oscilacao: number) =>
+    Array.from({ length: 14 }, () => Math.round(base + (aleatorio() - 0.5) * 2 * oscilacao));
+  const faturamentoHoje = corrente[corrente.length - 1] ?? 0;
+  const faturamentoOntem = corrente[corrente.length - 2] ?? mesAnterior[mesAnterior.length - 1] ?? 0;
+
+  const indicadores: Indicador[] = [
+    { id: "faturamento", rotulo: "Faturamento do dia", formato: "dinheiro", valor: faturamentoHoje, anterior: faturamentoOntem, serie: ultimos(corrente.length >= 14 ? corrente : [...mesAnterior, ...corrente]) },
+    { id: "ticket", rotulo: "Ticket médio", formato: "dinheiro", valor: 118_500, anterior: 109_800, serie: serie(114_000, 9_000) },
+    { id: "aprovacao", rotulo: "Taxa de aprovação", formato: "percentual", valor: 6_500, anterior: 6_100, serie: serie(6_300, 500) },
+    { id: "abertas", rotulo: "Ordens em aberto", formato: "inteiro", valor: 19, anterior: 22, serie: serie(20, 4) },
+    { id: "retornos", rotulo: "Retornos vencidos", formato: "inteiro", valor: 38, anterior: 33, serie: serie(35, 5) },
+    { id: "ocupacao", rotulo: "Ocupação da agenda", formato: "percentual", valor: 7_800, anterior: 7_400, serie: serie(7_600, 600) },
+  ];
+
+  const calor = DIAS_DO_CALOR.map((_, d) =>
+    HORAS_DO_CALOR.map((h) => {
+      const pico = h === 9 || h === 10 || h === 14 || h === 15 ? 5 : 2;
+      return d === 5 && h > 12 ? 0 : Math.floor(aleatorio() * pico) + (h === 12 ? 0 : 1);
+    }),
+  );
+
+  const movimentacoes: Movimentacao[] = [
+    { hora: "17:42", tipo: "recebido", placa: "RTY7U89", descricao: "Suspensão dianteira", valor: 480_000 },
+    { hora: "17:15", tipo: "pronto", placa: "GHJ8K12", descricao: "Embreagem completa" },
+    { hora: "16:50", tipo: "aprovado", placa: "KLM8N90", descricao: "Freios traseiros", valor: 135_000 },
+    { hora: "16:20", tipo: "entrada", placa: "UIO1P23", descricao: "Revisão dos 60 mil km" },
+    { hora: "15:48", tipo: "recebido", placa: "QWE4R56", descricao: "Troca de óleo e filtros", valor: 62_000 },
+    { hora: "15:10", tipo: "aprovado", placa: "ASD5F67", descricao: "Ar-condicionado", valor: 94_500 },
+    { hora: "14:36", tipo: "entrada", placa: "ZXC6V78", descricao: "Barulho na direção" },
+    { hora: "13:58", tipo: "pronto", placa: "BNM7L89", descricao: "Alinhamento e balanceamento" },
+    { hora: "11:24", tipo: "recebido", placa: "PLM8K90", descricao: "Injeção eletrônica", valor: 215_000 },
+    { hora: "10:05", tipo: "aprovado", placa: "OKN9J01", descricao: "Amortecedores", valor: 310_000 },
+  ];
+
   return {
+    indicadores,
+    calor,
+    movimentacoes,
     mes: corrente,
     mesAnterior,
     meta: 4_500_000,

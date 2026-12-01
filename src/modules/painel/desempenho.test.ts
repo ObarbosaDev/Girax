@@ -43,6 +43,37 @@ describe("gerarDesempenhoDeExemplo", () => {
   });
 });
 
+describe("indicadores, calor e movimentações", () => {
+  const d = gerarDesempenhoDeExemplo(HOJE);
+
+  it("cada indicador tem 14 pontos e números inteiros", () => {
+    expect(d.indicadores.length).toBeGreaterThanOrEqual(6);
+    for (const i of d.indicadores) {
+      expect(i.serie).toHaveLength(14);
+      expect(Number.isInteger(i.valor) && Number.isInteger(i.anterior)).toBe(true);
+    }
+  });
+
+  it("o mapa de calor tem 6 dias por 10 horas, sem negativos", () => {
+    expect(d.calor).toHaveLength(6);
+    for (const dia of d.calor) {
+      expect(dia).toHaveLength(10);
+      for (const n of dia) expect(n).toBeGreaterThanOrEqual(0);
+    }
+  });
+
+  it("as movimentações vêm da mais recente para a mais antiga", () => {
+    const horas = d.movimentacoes.map((m) => m.hora);
+    expect([...horas].sort().reverse()).toEqual(horas);
+  });
+
+  it("só movimentação de dinheiro tem valor", () => {
+    for (const m of d.movimentacoes) {
+      expect(m.valor !== undefined).toBe(m.tipo === "recebido" || m.tipo === "aprovado");
+    }
+  });
+});
+
 describe("acumular", () => {
   it("soma corrida", () => {
     expect(acumular([100, 0, 250])).toEqual([100, 100, 350]);
