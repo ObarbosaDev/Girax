@@ -1,40 +1,60 @@
 "use client";
 
-import { Botao } from "@/components/ui/button";
+import type { ReactNode } from "react";
 import { Selo } from "@/components/ui/badge";
+import { Botao } from "@/components/ui/button";
+import { Icone, type NomeDeIcone } from "@/components/ui/icone";
 import { Dinheiro } from "@/components/girax/dinheiro";
 import { EstadoVazio } from "@/components/girax/estados";
-import { Metrica } from "@/components/girax/metrica";
-import { formatar, formatarPontosBase } from "@/lib/dinheiro";
+import { Hodometro, Mostrador } from "@/components/girax/hodometro";
 import type { Relatorio as DadosDoRelatorio } from "@/modules/diagnostico/analisar";
 import type { LinhaRejeitada } from "@/modules/diagnostico/importar";
 import { Conferencia } from "./conferencia";
 import { Oportunidades } from "./oportunidades";
 
 const data = (d: Date) => new Intl.DateTimeFormat("pt-BR", { timeZone: "UTC" }).format(d);
+const plural = (n: number, singular: string, pluralForma: string) => (n === 1 ? singular : pluralForma);
 
-/** Linha de uma lista de valores: rótulo à esquerda, número à direita. Sem caixas. */
-function Item({
-  rotulo,
-  detalhe,
-  children,
-}: {
-  rotulo: string;
-  detalhe?: string;
-  children: React.ReactNode;
-}) {
+/** Um dado do resumo: ícone, valor e uma legenda que diz o que é. */
+function Fato({ icone, legenda, children }: { icone: NomeDeIcone; legenda: string; children: ReactNode }) {
   return (
-    <div className="flex items-baseline justify-between gap-3 border-b border-linha py-2">
-      <dt className="min-w-0">
-        <span className="block">{rotulo}</span>
-        {detalhe ? <span className="rotulo block text-tinta-fraca">{detalhe}</span> : null}
-      </dt>
-      <dd className="numeral shrink-0 text-right">{children}</dd>
+    <div className="flex items-center gap-1">
+      <span className="vidro grid size-[36px] shrink-0 place-items-center rounded-sm text-acento-texto">
+        <Icone nome={icone} />
+      </span>
+      <div>
+        <b className="numeral block text-[17px] leading-5 font-semibold text-tinta">{children}</b>
+        <span className="text-rotulo text-tinta-fraca">{legenda}</span>
+      </div>
     </div>
   );
 }
 
-const plural = (n: number, singular: string, pluralForma: string) => (n === 1 ? singular : pluralForma);
+/** Linha de uma lista de valores: ícone e rótulo à esquerda, número à direita. */
+function Item({
+  icone,
+  rotulo,
+  detalhe,
+  children,
+}: {
+  icone: NomeDeIcone;
+  rotulo: string;
+  detalhe?: string;
+  children: ReactNode;
+}) {
+  return (
+    <div className="flex items-center justify-between gap-2 border-t border-linha py-2 first:border-t-0">
+      <div className="flex min-w-0 items-center gap-1">
+        <Icone nome={icone} className="text-tinta-fraca" />
+        <div className="min-w-0">
+          <p className="text-tinta">{rotulo}</p>
+          {detalhe ? <p className="text-rotulo text-tinta-fraca">{detalhe}</p> : null}
+        </div>
+      </div>
+      <p className="numeral shrink-0 text-right font-semibold">{children}</p>
+    </div>
+  );
+}
 
 export function Relatorio({
   relatorio,
@@ -52,12 +72,17 @@ export function Relatorio({
   const r = relatorio;
 
   return (
-    <div className="flex flex-col gap-8 md:gap-12">
+    <div className="flex flex-col gap-4">
       <header className="flex flex-wrap items-center gap-2">
-        <p className="rotulo text-tinta-muda">Diagnóstico{exemplo ? "" : ` · ${nomeDoArquivo}`}</p>
-        {exemplo ? <Selo tom="detectado">Dados de exemplo · fictícios</Selo> : null}
+        <h1 className="text-[24px] leading-8 font-semibold">Diagnóstico{exemplo ? "" : `: ${nomeDoArquivo}`}</h1>
+        {exemplo ? (
+          <Selo tom="detectado">
+            <Icone nome="escudo" />
+            Dados de exemplo, fictícios
+          </Selo>
+        ) : null}
         {r.periodo ? (
-          <p className="rotulo text-tinta-fraca">
+          <p className="text-rotulo text-tinta-fraca">
             {data(r.periodo.inicio)} a {data(r.periodo.fim)}
           </p>
         ) : null}
@@ -65,6 +90,7 @@ export function Relatorio({
 
       {r.oportunidades.length === 0 ? (
         <EstadoVazio
+          icone="moedas"
           titulo="Nenhum dinheiro detectado neste arquivo"
           descricao={
             <>
@@ -75,90 +101,108 @@ export function Relatorio({
           }
         />
       ) : (
-        <section className="flex flex-col gap-6 md:gap-8">
-          <div>
-            <Metrica
-              caracteres={formatar(r.detectadoTotal).length}
-              rotulo="Dinheiro detectado"
-              destaque
-              tom="acento"
-              contexto={
-                <>
-                  em {r.oportunidades.length} {plural(r.oportunidades.length, "oportunidade", "oportunidades")}.
-                  Valor detectado, <strong className="font-normal text-tinta">não receita garantida</strong>.
-                </>
-              }
-            >
-              <Dinheiro centavos={r.detectadoTotal} />
-            </Metrica>
-          </div>
+        <>
+          {/* O momento memorável: o dinheiro gira */}
+          <section
+            data-tema="escuro"
+            aria-label="Dinheiro detectado"
+            className="instrumentos grid items-center gap-4 px-3 pt-4 pb-5 md:px-5 lg:grid-cols-[minmax(0,1fr)_270px] lg:gap-5"
+          >
+            <div className="min-w-0">
+              <p className="flex flex-wrap items-center gap-1 text-tinta-muda">
+                <Icone nome="cofre" className="text-acento-texto" />
+                Dinheiro detectado
+                <span className="vidro inline-flex items-center gap-[6px] rounded-full px-1 text-rotulo text-tinta">
+                  <Icone nome="moedas" className="size-[14px]" />
+                  {r.oportunidades.length} {plural(r.oportunidades.length, "oportunidade", "oportunidades")}
+                </span>
+              </p>
+              <Hodometro valor={r.detectadoTotal} className="my-2" />
+              <div className="flex flex-wrap gap-3">
+                <Fato icone="whatsapp" legenda="com telefone, dá para chamar hoje">
+                  <Dinheiro centavos={r.comContato} />
+                </Fato>
+                <Fato icone="recibo" legenda="sem telefone, falta cadastro">
+                  <Dinheiro centavos={r.semContato} />
+                </Fato>
+                <Fato icone="chave" legenda="retornos vencidos, estimativa">
+                  <Dinheiro centavos={r.retornosVencidos.valor} />
+                </Fato>
+              </div>
+              <p className="mt-3 flex max-w-[56ch] gap-1 text-rotulo font-normal text-tinta-fraca">
+                <Icone nome="escudo" className="mt-[2px] size-[16px] text-tinta-muda" />É dinheiro detectado, não receita
+                garantida. Só entra no caixa o que o cliente aprova e paga.
+              </p>
+            </div>
+            <Mostrador pontosBase={r.taxaDeAprovacao} rotulo="Taxa de aprovação" />
+          </section>
 
-          <div className="grid gap-6 lg:grid-cols-12 lg:gap-8">
-          <div className="min-w-0 lg:col-span-5">
-            <h2 className="rotulo text-tinta-muda">De onde vem</h2>
-            <dl className="mt-1">
-              <Item
-                rotulo="Orçamentos perdidos"
-                detalhe={`${r.orcamentosPerdidos.quantidade} ${plural(r.orcamentosPerdidos.quantidade, "orçamento", "orçamentos")}`}
-              >
-                <Dinheiro centavos={r.orcamentosPerdidos.valor} />
-              </Item>
-              <Item
-                rotulo="Retornos vencidos"
-                detalhe={`${r.retornosVencidos.quantidade} ${plural(r.retornosVencidos.quantidade, "veículo", "veículos")} · estimativa`}
-              >
-                <Dinheiro centavos={r.retornosVencidos.valor} />
-              </Item>
-              <Item rotulo="Com telefone" detalhe="dá para trabalhar hoje">
-                <Dinheiro centavos={r.comContato} />
-              </Item>
-              <Item rotulo="Sem telefone" detalhe="falta cadastro">
-                <Dinheiro centavos={r.semContato} />
-              </Item>
-            </dl>
-          </div>
+          <div className="grid gap-4 lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)]">
+            <section className="rounded-lg border border-linha bg-superficie p-3 md:p-4" aria-labelledby="t-op">
+              <h2 id="t-op" className="flex items-center gap-1 text-[18px] leading-6 font-semibold">
+                <Icone nome="whatsapp" className="text-acento-texto" />
+                Oportunidades
+              </h2>
+              <p className="mb-2 text-tinta-fraca">Do maior valor para o menor.</p>
+              <Oportunidades itens={r.oportunidades} />
+            </section>
 
-          <div className="min-w-0 lg:col-span-5 lg:col-start-8">
-            <h2 className="rotulo text-tinta-muda">No período</h2>
-            <dl className="mt-1">
-              <Item rotulo="Taxa de aprovação" detalhe="aprovados sobre decididos">
-                {r.taxaDeAprovacao === null ? (
-                  <span className="text-tinta-muda">Dados insuficientes</span>
-                ) : (
-                  formatarPontosBase(r.taxaDeAprovacao)
-                )}
-              </Item>
-              <Item
-                rotulo="Aprovado"
-                detalhe={`${r.aprovados.quantidade} ${plural(r.aprovados.quantidade, "serviço", "serviços")}`}
-              >
-                <Dinheiro centavos={r.aprovados.valor} />
-              </Item>
-              <Item
-                rotulo="Em aberto"
-                detalhe={`${r.emAberto.quantidade} ${plural(r.emAberto.quantidade, "orçamento", "orçamentos")} ainda dentro da validade`}
-              >
-                <Dinheiro centavos={r.emAberto.valor} />
-              </Item>
-            </dl>
+            <div className="flex flex-col gap-4">
+              <section className="rounded-lg border border-linha bg-superficie p-3 md:p-4" aria-labelledby="t-de-onde">
+                <h2 id="t-de-onde" className="flex items-center gap-1 text-[18px] leading-6 font-semibold">
+                  <Icone nome="alta" className="text-acento-texto" />
+                  De onde vem
+                </h2>
+                <div className="mt-1">
+                  <Item
+                    icone="x"
+                    rotulo="Orçamentos perdidos"
+                    detalhe={`${r.orcamentosPerdidos.quantidade} ${plural(r.orcamentosPerdidos.quantidade, "orçamento", "orçamentos")}`}
+                  >
+                    <Dinheiro centavos={r.orcamentosPerdidos.valor} />
+                  </Item>
+                  <Item
+                    icone="relogio"
+                    rotulo="Retornos vencidos"
+                    detalhe={`${r.retornosVencidos.quantidade} ${plural(r.retornosVencidos.quantidade, "veículo", "veículos")}, estimativa`}
+                  >
+                    <Dinheiro centavos={r.retornosVencidos.valor} />
+                  </Item>
+                </div>
+              </section>
+
+              <section className="rounded-lg border border-linha bg-superficie p-3 md:p-4" aria-labelledby="t-periodo">
+                <h2 id="t-periodo" className="flex items-center gap-1 text-[18px] leading-6 font-semibold">
+                  <Icone nome="recibo" className="text-acento-texto" />
+                  No período
+                </h2>
+                <div className="mt-1">
+                  <Item
+                    icone="check"
+                    rotulo="Aprovado"
+                    detalhe={`${r.aprovados.quantidade} ${plural(r.aprovados.quantidade, "serviço", "serviços")}`}
+                  >
+                    <Dinheiro centavos={r.aprovados.valor} />
+                  </Item>
+                  <Item
+                    icone="relogio"
+                    rotulo="Em aberto"
+                    detalhe={`${r.emAberto.quantidade} ${plural(r.emAberto.quantidade, "orçamento", "orçamentos")} dentro da validade`}
+                  >
+                    <Dinheiro centavos={r.emAberto.valor} />
+                  </Item>
+                </div>
+              </section>
+            </div>
           </div>
-          </div>
-        </section>
+        </>
       )}
 
-      {r.oportunidades.length > 0 ? (
-        <section>
-          <h2 className="rotulo text-tinta-muda">
-            Oportunidades · {r.oportunidades.length}, da maior para a menor
-          </h2>
-          <div className="mt-2">
-            <Oportunidades itens={r.oportunidades} />
-          </div>
-        </section>
-      ) : null}
-
-      <section>
-        <h2 className="rotulo text-tinta-muda">Conferência da leitura</h2>
+      <section className="rounded-lg border border-linha bg-superficie p-3 md:p-4" aria-labelledby="t-conf">
+        <h2 id="t-conf" className="flex items-center gap-1 text-[18px] leading-6 font-semibold">
+          <Icone nome="arquivo" className="text-acento-texto" />
+          Conferência da leitura
+        </h2>
         <div className="mt-2">
           <Conferencia
             totalDeLinhas={leitura.totalDeLinhas}
@@ -169,14 +213,16 @@ export function Relatorio({
         </div>
       </section>
 
-      <footer className="flex flex-wrap items-center gap-3 border-t border-linha pt-4 print:hidden">
+      <footer className="flex flex-wrap items-center gap-2 print:hidden">
         <Botao variante="secundario" onClick={aoAnalisarOutro}>
+          <Icone nome="arquivo" />
           Analisar outro arquivo
         </Botao>
         <Botao variante="texto" onClick={() => window.print()}>
           Imprimir ou salvar em PDF
         </Botao>
-        <p className="max-w-[56ch] text-tinta-fraca">
+        <p className="flex max-w-[56ch] items-center gap-1 text-rotulo font-normal text-tinta-fraca">
+          <Icone nome="escudo" className="size-[16px]" />
           Tudo foi calculado neste computador. O arquivo não foi enviado nem gravado.
         </p>
       </footer>
