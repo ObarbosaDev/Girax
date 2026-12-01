@@ -34,8 +34,20 @@ function temWebGL(): boolean {
  * cada peça do serviço. O tipo do veículo troca o desenho inteiro, e as peças marcadas seguem o desenho. A lista
  * escrita embaixo diz o mesmo que o 3D, para quem não enxerga a cena.
  */
-export function ProjecaoDoVeiculo({ servico, inicial = "hatch" }: { servico: string | undefined; inicial?: Carroceria }) {
+export function ProjecaoDoVeiculo({
+  servico: servicoRecebido,
+  inicial = "hatch",
+  catalogo,
+}: {
+  servico?: string;
+  inicial?: Carroceria;
+  /** Com o catálogo, aparece o seletor "Marcar serviço" e o desenho marca a peça escolhida. */
+  catalogo?: readonly string[];
+}) {
   const [carroceria, setCarroceria] = useState<Carroceria>(inicial);
+  const [escolhido, setEscolhido] = useState<string>("");
+  const servico = catalogo ? escolhido || undefined : servicoRecebido;
+  const idServico = useId();
   const idSeletor = useId();
   const movimento = useSyncExternalStore(assinarMovimento, semMovimentoReduzido, () => false);
   const webgl = useSyncExternalStore(
@@ -65,6 +77,22 @@ export function ProjecaoDoVeiculo({ servico, inicial = "hatch" }: { servico: str
           </Selecao>
         </div>
       </div>
+
+      {catalogo ? (
+        <div className="mt-1">
+          <label htmlFor={idServico} className="mb-[2px] block text-rotulo font-semibold text-tinta-muda">
+            Marcar serviço
+          </label>
+          <Selecao id={idServico} value={escolhido} onChange={(e) => setEscolhido(e.target.value)} className="h-5 text-rotulo">
+            <option value="">Nenhum</option>
+            {catalogo.map((c) => (
+              <option key={c} value={c}>
+                {c}
+              </option>
+            ))}
+          </Selecao>
+        </div>
+      ) : null}
 
       <div className="relative mt-1 aspect-[4/3] w-full bg-[#0b0c0f] sm:aspect-[16/10]">
         {webgl ? (

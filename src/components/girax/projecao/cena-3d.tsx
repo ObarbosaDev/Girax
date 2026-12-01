@@ -132,7 +132,7 @@ export function Cena3D({ carroceria, zonas, movimento }: { carroceria: Carroceri
   const moto = modelo.tipo === "moto";
   const larguraRoda = moto ? 0.16 : modelo.tipo === "caminhao" ? 0.34 : 0.24;
   // Moto é pequena na cena e ônibus e caminhão são longos: a câmera se ajusta para o desenho caber no quadro como o de um carro.
-  const alcance = moto ? modelo.comprimento * 0.78 : modelo.comprimento > 6 ? modelo.comprimento * 1.2 : modelo.comprimento;
+  const alcance = moto ? modelo.comprimento * 0.95 : modelo.comprimento > 6 ? modelo.comprimento * 1.2 : modelo.comprimento;
   const tamanhoDaGrade = Math.ceil(alcance * 1.5);
 
   return (
