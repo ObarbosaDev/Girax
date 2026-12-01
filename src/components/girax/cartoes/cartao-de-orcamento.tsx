@@ -1,4 +1,6 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
+import { cn } from "@/lib/utils";
 import { BotaoLink } from "@/components/ui/button";
 import { Icone } from "@/components/ui/icone";
 import { Dinheiro } from "@/components/girax/dinheiro";
@@ -31,10 +33,10 @@ const linha = "flex items-baseline gap-1 border-b border-dotted border-linha-con
  * pontilhadas, carimbo de dias parado, total em quadro duplo, código de barras e canhoto com picote para chamar.
  * O valor estimado (retorno vencido) leva "≈" e o carimbo diz "estimado", porque estimativa não é orçamento (RN-88).
  */
-export function CartaoDeOrcamento({ o }: { o: Oportunidade }) {
+export function CartaoDeOrcamento({ o, acao, className }: { o: Oportunidade; acao?: ReactNode; className?: string }) {
   const numero = String(o.linha).padStart(4, "0");
   return (
-    <article className="painel relative w-[312px] shrink-0 snap-start bg-superficie [--chanfro:28px]">
+    <article className={cn("painel relative bg-superficie [--chanfro:28px]", className ?? "w-[312px] shrink-0 snap-start")}>
       <div className="flex items-center justify-between bg-tinta px-2 py-[10px] text-fundo">
         <span className="font-display text-[22px] leading-[22px] font-extrabold tracking-[0.06em]">
           {o.estimativa ? "RETORNO" : "ORÇAMENTO"} Nº {numero}
@@ -97,7 +99,7 @@ export function CartaoDeOrcamento({ o }: { o: Oportunidade }) {
             <Icone nome={o.temContato ? "whatsapp" : "alerta"} className="size-[18px] text-acento-texto" />
             {o.temContato ? "Pronto para chamar" : "Cadastrar telefone"}
           </p>
-          {o.temContato ? (
+          {acao ?? (o.temContato ? (
             <BotaoLink href="/app/oportunidades" tamanho="pequeno">
               Chamar
             </BotaoLink>
@@ -105,7 +107,7 @@ export function CartaoDeOrcamento({ o }: { o: Oportunidade }) {
             <Link href="/app/oportunidades" className="font-semibold text-acento-texto underline underline-offset-4">
               Ver
             </Link>
-          )}
+          ))}
         </div>
       </div>
     </article>
