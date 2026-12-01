@@ -4,16 +4,16 @@ import { cn } from "@/lib/utils";
 import { Icone, type NomeDeIcone } from "./icone";
 
 /**
- * Aviso em linha: painel com ícone, título e texto. O tom nunca é só cor: o ícone e o título dizem o que é
- * (DESIGN.md, seção 2). `erro` usa role="alert"; os demais, role="status".
+ * Aviso em linha: uma barra grossa à esquerda, ícone, título e texto. O tom nunca é só cor: o ícone e o título
+ * dizem o que é (DESIGN.md, seção 2). `erro` usa role="alert"; os demais, role="status".
  */
-const estilos = cva("grid grid-cols-[auto_1fr] gap-2 rounded-md border p-2", {
+const estilos = cva("grid grid-cols-[auto_1fr] gap-2 border-l-[4px] bg-superficie-2 p-2", {
   variants: {
     tom: {
-      informacao: "border-linha-forte bg-superficie-2",
-      atencao: "border-acento/40 bg-acento-suave",
-      erro: "border-tinta-fraca bg-superficie-2",
-      sucesso: "border-acento/40 bg-acento-suave",
+      informacao: "border-linha-forte",
+      atencao: "border-acento",
+      erro: "border-tinta",
+      sucesso: "border-acento",
     },
   },
   defaultVariants: { tom: "informacao" },
