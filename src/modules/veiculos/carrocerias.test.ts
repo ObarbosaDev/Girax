@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { CARROCERIAS, MODELOS, ROTULO_DA_CARROCERIA, zonasPresentes } from "./carrocerias";
+import { readFileSync } from "node:fs";
 import { zonasDoServico } from "./zonas";
 
 describe("modelos de veículo", () => {
@@ -66,5 +67,14 @@ describe("modelos de veículo", () => {
 
   it("serviço de ar-condicionado numa moto não marca nada", () => {
     expect(zonasDoServico("Ar-condicionado", zonasPresentes("moto_carenada"))).toEqual([]);
+  });
+});
+
+describe("restrição do banco", () => {
+  it("a lista da restrição do banco é igual à lista do código", () => {
+    const sql = readFileSync("src/db/schema/veiculos.ts", "utf-8");
+    const trecho = /in \(([^)]*)\)/.exec(sql.slice(sql.indexOf("veiculos_carroceria_valida")))?.[1] ?? "";
+    const noBanco = [...trecho.matchAll(/'([a-z_]+)'/g)].map((m) => m[1]).sort();
+    expect(noBanco).toEqual([...CARROCERIAS].sort());
   });
 });

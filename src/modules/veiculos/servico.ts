@@ -1,6 +1,7 @@
 import { count, desc, eq, ilike, isNotNull, or, type SQL } from "drizzle-orm";
 import { comUnidade, type Banco } from "@/db";
 import { clientes, veiculos } from "@/db/schema";
+import type { Carroceria } from "./carrocerias";
 import type { DadosDoVeiculo } from "./validacao";
 
 export type CodigoErroVeiculo = "placa_duplicada";
@@ -20,6 +21,7 @@ export interface VeiculoDaLista {
   modelo: string | null;
   ano: number | null;
   kmAtual: number | null;
+  carroceria: Carroceria | null;
   clienteNome: string | null;
   clienteTelefone: string | null;
   criadoEm: Date;
@@ -64,6 +66,7 @@ export async function registrarVeiculo(
           modelo: dados.modelo,
           ano: dados.ano,
           kmAtual: dados.km,
+          carroceria: dados.carroceria,
         })
         .returning({ id: veiculos.id, placa: veiculos.placa });
       return veiculo;
@@ -101,6 +104,7 @@ export async function listarVeiculos(
         modelo: veiculos.modelo,
         ano: veiculos.ano,
         kmAtual: veiculos.kmAtual,
+        carroceria: veiculos.carroceria,
         clienteNome: clientes.nome,
         clienteTelefone: clientes.telefone,
         criadoEm: veiculos.criadoEm,
@@ -111,7 +115,7 @@ export async function listarVeiculos(
       .where(termo ? (condicoes.length > 0 ? or(...condicoes) : undefined) : undefined)
       .orderBy(desc(veiculos.criadoEm))
       .limit(opcoes.limite ?? 100),
-  );
+  ) as Promise<VeiculoDaLista[]>;
 }
 
 /** Quantidade de veículos, de clientes e de veículos que já têm cliente ligado, na unidade. */

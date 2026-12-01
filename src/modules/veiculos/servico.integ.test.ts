@@ -106,6 +106,24 @@ describe("registrarVeiculo", () => {
   });
 });
 
+describe("tipo do veículo", () => {
+  it("grava e devolve o tipo na lista", async () => {
+    const u = await novaUnidade();
+    await registrarVeiculo(app.db, u, { placa: "MOT1A23", carroceria: "moto_trail" });
+    await registrarVeiculo(app.db, u, { placa: "SEM1A23" });
+    const lista = await listarVeiculos(app.db, u);
+    expect(lista.find((v) => v.placa === "MOT1A23")?.carroceria).toBe("moto_trail");
+    expect(lista.find((v) => v.placa === "SEM1A23")?.carroceria).toBeNull();
+  });
+
+  it("o banco recusa um tipo fora da lista", async () => {
+    const u = await novaUnidade();
+    const erro = await erroDe(registrarVeiculo(app.db, u, { placa: "ERR1A23", carroceria: "foguete" as never }));
+    expect(erro).toBeDefined();
+    expect(erro).not.toBeInstanceOf(ErroVeiculo);
+  });
+});
+
 describe("listarVeiculos", () => {
   it("mostra só os veículos da própria unidade (ADR 0002)", async () => {
     const a = await novaUnidade("A");
