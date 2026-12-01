@@ -7,6 +7,20 @@ import { obterBanco } from "@/db/app";
 import { exigirContexto } from "@/lib/sessao";
 import { podeExecutar } from "@/modules/acesso/permissoes";
 import { contarDaUnidade } from "@/modules/veiculos/servico";
+import { GraficoDeLinha } from "@/components/graficos/grafico-de-linha";
+import { analisar, dataDeHoje } from "@/modules/diagnostico/analisar";
+import { gerarCsvDeExemplo } from "@/modules/diagnostico/exemplo";
+import { importarCsv } from "@/modules/diagnostico/importar";
+import { gerarDesempenhoDeExemplo } from "@/modules/painel/desempenho";
+import {
+  CartaoDeEtapa,
+  CartaoDeIndicador,
+  CartaoDeOportunidade,
+  LinhaDeMovimento,
+  LinhaDeServico,
+  Prateleira,
+  Secao,
+} from "./painel-secoes";
 
 export const metadata: Metadata = { title: "Painel | Girax" };
 
@@ -41,13 +55,20 @@ export default async function PaginaDoPainel() {
   const totais = await contarDaUnidade(obterBanco(), unidade.unidadeId);
   const podeRegistrar = podeExecutar(unidade.papel, "registrar_veiculo_diagnostico");
   const primeiroNome = usuario.nome.split(/\s+/)[0];
+  const hoje = dataDeHoje();
+  const leitura = importarCsv(gerarCsvDeExemplo(hoje));
+  const oportunidades = leitura.ok ? analisar(leitura.aceitas, { hoje }).oportunidades.filter((o) => o.temContato).slice(0, 8) : [];
+  const desempenho = gerarDesempenhoDeExemplo(hoje);
+  const maiorServico = desempenho.porServico[0]?.valor ?? 0;
+  const hora = new Date().getHours();
+  const saudacao = hora < 12 ? "Bom dia" : hora < 18 ? "Boa tarde" : "Boa noite";
   const comCliente = totais.veiculos === 0 ? null : Math.round((totais.veiculosComCliente * 10_000) / totais.veiculos);
 
   return (
-    <Pagina>
+    <Pagina className="max-w-[1440px]">
       <CabecalhoDaPagina
         rotulo={unidade.nome}
-        titulo={`Olá, ${primeiroNome}`}
+        titulo={`${saudacao}, ${primeiroNome}`}
         acao={
           <div className="flex flex-wrap gap-1">
             <BotaoLink href="/diagnostico" variante="secundario">
@@ -97,6 +118,55 @@ export default async function PaginaDoPainel() {
         </div>
         <Mostrador pontosBase={comCliente} rotulo="Veículos com cliente" />
       </section>
+
+      <Secao id="chamar" titulo="Para chamar hoje" atalho={{ href: "/app/oportunidades", texto: "Ver todas" }}>
+        <Prateleira rotulo="Oportunidades com telefone">
+          {oportunidades.map((o, i) => (
+            <CartaoDeOportunidade key={`${o.placa}-${o.linha}`} o={o} posicao={i} />
+          ))}
+        </Prateleira>
+        <p className="text-rotulo font-normal text-tinta-fraca">Dados de exemplo, calculados pelo mesmo motor do diagnóstico.</p>
+      </Secao>
+
+      <Secao id="mes" titulo="Seu mês">
+        <div className="grid gap-2 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
+          <div className="painel bg-superficie p-3">
+            <p className="mb-1 font-semibold text-tinta">Faturamento por dia</p>
+            <GraficoDeLinha atual={desempenho.mes} anterior={desempenho.mesAnterior} />
+          </div>
+          <div className="grid grid-cols-2 gap-2">
+            {desempenho.indicadores.map((i) => (
+              <CartaoDeIndicador key={i.id} i={i} />
+            ))}
+          </div>
+        </div>
+      </Secao>
+
+      <Secao id="patio" titulo="Pátio agora">
+        <div className="grid grid-cols-2 gap-2 md:grid-cols-4">
+          {desempenho.ordensPorEtapa.map((e, i) => (
+            <CartaoDeEtapa key={e.etapa} etapa={e.etapa} quantidade={e.quantidade} posicao={i} />
+          ))}
+        </div>
+      </Secao>
+
+      <div className="grid gap-4 lg:grid-cols-2">
+        <Secao id="servicos" titulo="O que mais fatura">
+          <ul className="painel flex flex-col gap-2 bg-superficie p-3">
+            {desempenho.porServico.slice(0, 6).map((s, i) => (
+              <LinhaDeServico key={s.servico} servico={s.servico} valor={s.valor} maximo={maiorServico} posicao={i} />
+            ))}
+          </ul>
+        </Secao>
+        <Secao id="movimento" titulo="Movimento de hoje">
+          <ul className="painel divide-y divide-linha bg-superficie px-3 py-1">
+            {desempenho.movimentacoes.slice(0, 6).map((m) => (
+              <LinhaDeMovimento key={`${m.hora}-${m.placa}`} m={m} />
+            ))}
+          </ul>
+        </Secao>
+      </div>
+      <p className="text-rotulo font-normal text-tinta-fraca">Gráficos, pátio e movimento são dados de exemplo até o orçamento e a ordem de serviço existirem no Girax.</p>
 
       <section className="painel p-3 md:p-4" aria-labelledby="caminho">
         <h2 id="caminho" className="flex items-center gap-1 font-display text-[28px] leading-[28px] font-extrabold">
